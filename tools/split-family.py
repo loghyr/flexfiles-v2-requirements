@@ -38,6 +38,19 @@ SCOPES = {
  'mojette': 'specifies the systematic and non-systematic Mojette Transform encodings for the Flexible File Version 2 Layout Type',
 }
 
+CONSISTENCY_SCOPE = (
+ 'The consistency goal of the flexible file v2 layout is RAID\n'
+ 'consistency across the shards that make up an encoded stripe, not\n'
+ 'POSIX write ordering across arbitrary application writes.\n'
+)
+OLD_SCOPE_START = (
+ 'Scope note: the consistency goal of flexible file v2\n'
+ 'layout is RAID consistency across the shards that make\n'
+ 'up an encoded stripe, not POSIX write ordering across\n'
+ 'arbitrary application writes.  The protocol does not'
+)
+CORE_SCOPES = ('requirements', 'layout', 'chunks')
+
 def repo(k): return 'flexfiles-v2-' + k
 
 def draft(k): return 'draft-haynes-nfsv4-' + repo(k)
@@ -196,7 +209,8 @@ def main():
   'chunks': [('encoding types defined in this document -- i.e., every',
               'encoding types named by the layout -- i.e., every')],
   'encoding-registry': [('wire format revision in this document:', 'wire format revision in the Reed-Solomon specification:')],
-  'requirements': [('The CHUNK operation set in this draft', 'The CHUNK operation set in the protocol family'),
+  'requirements': [(OLD_SCOPE_START, CONSISTENCY_SCOPE+'\nThe protocol does not'),
+                   ('The CHUNK operation set in this draft', 'The CHUNK operation set in the protocol family'),
                    ('protocol that this draft defines;', 'protocol used by the layout binding;'),
                    ('described in the per-encoding sections of this document.', 'described in the encoding companion specifications.'),
                    ('in this document, performed without any change to the wire', 'described in the companion specification, performed without any change to the wire'),
@@ -213,6 +227,15 @@ def main():
    if old==new:continue
    if old not in docs[k]:raise ValueError(('missing editorial source',k,old))
    docs[k]=docs[k].replace(old,new)
+ # Present the consistency boundary before protocol mechanisms. The
+ # detailed discussion remains in Motivation, following this summary.
+ for k in CORE_SCOPES:
+  if k=='requirements':
+   assert docs[k].count(CONSISTENCY_SCOPE+'\n')==1
+   docs[k]=docs[k].replace(CONSISTENCY_SCOPE+'\n','',1)
+  opening,rest=docs[k].split('# Introduction\n\n',1)
+  lead,rest=rest.split('\n\n',1)
+  docs[k]=opening+'# Introduction\n\n'+lead+'\n\n'+CONSISTENCY_SCOPE+'\n'+rest
  for k in ('layout','chunks'):
   note='# XDR Assembly\n\nThe layout and chunk declarations are interdependent. Extract the\nsentinel-marked declarations from both {{'+ref('layout')+'}} and\n{{'+ref('chunks')+'}} and insert them into the appropriate\nparts of the NFSv4.2 XDR in {{RFC7863}}. Order declarations by their\ntype dependencies before compilation; concatenating either draft\nto the base file is insufficient. The operation and callback\ndispatch blocks amend existing unions rather than define new ones.\nThe trusted stateid protocol supplies its own declarations and\ndispatch amendments in {{I-D.haynes-nfsv4-trusted-stateids}}.\n\n'
   note=note.replace('{{'+ref(k)+'}}', 'this document')
@@ -297,6 +320,8 @@ def main():
   f['normative']={x:nf[x] for x in sorted(nf)};f['informative']={x:inf[x] for x in sorted(inf)}
   header=yaml.safe_dump(f,sort_keys=False,allow_unicode=False,width=75).replace('date: DATE','date: {DATE}')
   intro='--- abstract\n\nThis document '+SCOPES[k]+'.\nIt is part of a family of specifications extending Parallel NFS\n(pNFS), which separates metadata management from data access.\n\n--- note_Note_to_Readers\n\nThis is an individual submission and does not reflect Working Group\nconsensus. Source and discussion information appear above.\n\n--- middle\n\n'
+  if k in CORE_SCOPES:
+   intro=intro.replace('--- note_Note_to_Readers', CONSISTENCY_SCOPE+'\n--- note_Note_to_Readers',1)
   out=dest/(repo(k)+suffix);out.mkdir(exist_ok=True)
   # Trim existing source trailing whitespace without changing code tokens.
   result='---\n'+header+'\n'+intro+re.sub(r'\{\{[?!]([^{}]+)\}\}',r'{{\1}}',docs[k])

@@ -5,6 +5,10 @@
   "document": "draft-haynes-nfsv4-flexfiles-v2-requirements",
   "editorial_rewrites": [
     [
+      "Scope note: the consistency goal of flexible file v2\nlayout is RAID consistency across the shards that make\nup an encoded stripe, not POSIX write ordering across\narbitrary application writes.  The protocol does not",
+      "The consistency goal of the flexible file v2 layout is RAID\nconsistency across the shards that make up an encoded stripe, not\nPOSIX write ordering across arbitrary application writes.\n\nThe protocol does not"
+    ],
+    [
       "The CHUNK operation set in this draft",
       "The CHUNK operation set in the protocol family"
     ],

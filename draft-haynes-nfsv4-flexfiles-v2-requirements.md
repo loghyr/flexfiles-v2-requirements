@@ -91,6 +91,10 @@ This document records the requirements, motivation, use cases, and design ration
 It is part of a family of specifications extending Parallel NFS
 (pNFS), which separates metadata management from data access.
 
+The consistency goal of the flexible file v2 layout is RAID
+consistency across the shards that make up an encoded stripe, not
+POSIX write ordering across arbitrary application writes.
+
 --- note_Note_to_Readers
 
 This is an individual submission and does not reflect Working Group
@@ -102,6 +106,10 @@ consensus. Source and discussion information appear above.
 
 Parallel NFS (pNFS) separates file metadata management from data
 access on storage devices. This document records the requirements, motivation, use cases, and design rationale for the Flexible File Version 2 Layout Type family.
+
+The consistency goal of the flexible file v2 layout is RAID
+consistency across the shards that make up an encoded stripe, not
+POSIX write ordering across arbitrary application writes.
 
 This Informational document explains the design requirements.
 Protocol definitions and their implementation requirements are
@@ -297,10 +305,7 @@ happen while the file remains readable.  The deployment
 cases that drive the allowance are catalogued in
 {{sec-use-cases}}.
 
-Scope note: the consistency goal of flexible file v2
-layout is RAID consistency across the shards that make
-up an encoded stripe, not POSIX write ordering across
-arbitrary application writes.  The protocol does not
+The protocol does not
 attempt to make overlapping application writes from
 different clients atomic; that is the province of file
 locking ({{Section 12 of RFC8881}}) and of application-level

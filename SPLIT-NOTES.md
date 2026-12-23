@@ -63,21 +63,21 @@ an implementation interoperability result or a fresh full protocol review.
 
 | Document | Pages |
 | --- | ---: |
-| Requirements and Rationale | 23 |
-| Layout | 90 |
-| Chunk Substrate and Operations | 188 |
+| Requirements and Rationale | 24 |
+| Layout | 91 |
+| Chunk Substrate and Operations | 189 |
 | Encoding Framework and Registry | 17 |
 | Reed-Solomon Vandermonde | 10 |
 | Mojette Transform | 10 |
-| Six extracted drafts | 338 |
+| Six extracted drafts | 341 |
 | Trusted Stateids | 35 |
 | Proxy Server | 76 |
 | Delta Writes | 31 |
-| Complete family | 480 |
+| Complete family | 483 |
 
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
-review group is 278 pages; the encoding review group is 37 pages.
+review group is 280 pages; the encoding review group is 37 pages.
 
 ## Publication wording
 
@@ -87,3 +87,13 @@ revision and hashes remain unchanged. The source maps record the
 wording rules, and the family checker applies them when comparing
 source paragraphs. Use --source-revision c3bf1ac8c101 to check the
 recorded baseline after edits to the parent working document.
+
+## Early consistency scope
+
+Requirements, Layout, and Chunks state the RAID stripe consistency
+goal and its distinction from POSIX application write ordering in
+both the abstract and introduction. Motivation retains the longer
+explanation of application coordination, locking, and shard agreement.
+The retained parent source presents the same boundary early. These
+changes move and summarize existing scope rather than change protocol
+requirements. The extraction generator preserves this presentation.
