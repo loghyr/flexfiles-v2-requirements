@@ -54,3 +54,30 @@ section ownership and hashes. The historical split supplied the
 boundaries; the extracted protocol text comes from the current source.
 Operation numbers, error values, flags, and wire declarations are
 preserved. See [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Extraction validation
+
+With all ten repositories checked out as siblings, compare them
+with the recorded parent source:
+
+```sh
+python3 tools/check-family.py .. \
+  --source ../flexfiles-v2/draft-haynes-nfsv4-flexfiles-v2.md \
+  --source-revision c3bf1ac8c101
+```
+
+This checks source paragraph coverage, unchanged XDR, independent
+requirements references, and matching text/PDF page counts.
+Four IANA paragraphs or tables are reshaped to distribute registrations.
+The archived concern notes in DESIGN-NOTES.md retain author discussion
+material outside the proposed drafts.
+
+`tools/split-family.py SOURCE.md DESTINATION_ROOT
+--source-revision c3bf1ac8c101` reproduces the
+extraction into ten sibling directories. It requires PyYAML and
+replaces the generated draft and source-map files; it is not a build
+step.
+
+The source revision pins the original extraction baseline even after
+the parent working document changes. Publication-wording rules are
+recorded in each source map and in tools/publication-wording.json.
