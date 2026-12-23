@@ -28,7 +28,6 @@ author:
   organization: Hammerspace
   email: loghyr@gmail.com
 normative:
-  RFC8435: null
   RFC8881: null
 informative:
   I-D.haynes-nfsv4-flexfiles-v2-chunks:
@@ -83,6 +82,7 @@ informative:
     target: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/lib/raid6
     date: false
   RFC7942: null
+  RFC8435: null
 submissiontype: IETF
 
 --- abstract

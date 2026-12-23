@@ -239,6 +239,8 @@ def main():
                    ('defined in this document at low parity counts, verified by',
                     'described in the companion specifications at low parity counts, verified by')],
  }
+ citation_rewrites=json.loads(Path(__file__).with_name('rfc8435-rewrites.json').read_text())
+ for k,changes in citation_rewrites.items():editorial.setdefault(k,[]).extend(changes)
  for k,changes in editorial.items():
   for old,new in changes:
    if old==new:continue
@@ -327,6 +329,8 @@ def main():
    if family:definition['display']={'requirements':'REQUIREMENTS','layout':'LAYOUT','chunks':'CHUNKS','encoding-registry':'ENCODINGS','rs-vandermonde':'RS','mojette':'MOJETTE'}[family]
    normative=(tag in front['normative'] or family is not None or '{{!'+tag+'}}' in docs[k])
    if (k=='requirements' and tag.startswith('I-D.')) or (family and tag not in main):normative=False
+   # V2 defines its own behavior; remaining v1 references are background.
+   if tag=='RFC8435':normative=False
    # Non-normative discussion of the proxy and implementation experience.
    if tag.endswith('-requirements') or tag.endswith('-proxy-server'):normative=False
    (nf if normative else inf)[tag]=definition

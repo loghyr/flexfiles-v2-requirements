@@ -48,7 +48,7 @@ Creating author GitHub repositories does not adopt or submit drafts.
 - All 664 nonblank sentinel XDR lines are unchanged across the split.
 - Source paragraph coverage is complete after recorded ownership
   rewrites, except four explicitly reshaped IANA paragraphs/tables.
-- All 275 numbered rendered anchor locations agree with the section
+- All 278 numbered rendered anchor locations agree with the section
   numbers used to construct cross-document references.
 - Requirements has only published RFCs as normative references.
 - Regenerating the extraction reproduces all six drafts and source maps.
@@ -65,19 +65,19 @@ an implementation interoperability result or a fresh full protocol review.
 | --- | ---: |
 | Requirements and Rationale | 24 |
 | Layout | 91 |
-| Chunk Substrate and Operations | 189 |
+| Chunk Substrate and Operations | 188 |
 | Encoding Framework and Registry | 17 |
 | Reed-Solomon Vandermonde | 10 |
 | Mojette Transform | 10 |
-| Six extracted drafts | 341 |
+| Six extracted drafts | 340 |
 | Trusted Stateids | 35 |
 | Proxy Server | 76 |
 | Delta Writes | 31 |
-| Complete family | 483 |
+| Complete family | 482 |
 
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
-review group is 280 pages; the encoding review group is 37 pages.
+review group is 279 pages; the encoding review group is 37 pages.
 
 ## Publication wording
 
@@ -107,3 +107,25 @@ removes the appendix. The draft displays an explicit RFC Editor
 instruction. The retained parent uses the same treatment. The
 publication-cleanup check removes both the observation and reference
 and retains the surrounding client-side encoding rationale.
+
+## Local authority for v2 behavior
+
+The Layout document defines the loose and tight coupling locking
+models, including client OPEN/share enforcement, backend state
+associations, and fencing of conflicting access. Its device
+addressing and striping sections define the v2 behavior directly.
+Chunks defines the PASSTHROUGH operation set and its NFSv3, NFSv4,
+and NFSv4.2 distinctions without importing another layout model.
+
+RFC 8435 references in v2 are informative background or v1
+compatibility context. The standalone Trusted Stateids document
+continues to cite RFC 8435 normatively for its independent v1 binding.
+The base NFSv3 operation reference, RFC 1813, is explicit and
+normative where PASSTHROUGH uses it. Formal document relationship
+metadata is unchanged.
+
+The independent reference-migration review found no important
+remaining regression after client-state enforcement and older
+PASSTHROUGH versions were made explicit. Wire declarations are
+unchanged, source checks pass, and the extraction reproduces the
+revised documents and their recorded rewrites.
