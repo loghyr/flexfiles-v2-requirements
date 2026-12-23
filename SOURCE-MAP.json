@@ -9,6 +9,10 @@
       "The consistency goal of the flexible file v2 layout is RAID\nconsistency across the shards that make up an encoded stripe, not\nPOSIX write ordering across arbitrary application writes.\n\nThe protocol does not"
     ],
     [
+      "choice to client-side erasure coding.  Benchmark\nmeasurements summarized in {{sec-implementation-status}}\nconfirm that the resulting overhead is competitive with\nserver-side encoding on realistic workloads and that the\nencoding compute scales with the writer population rather\nthan with the data-server count.",
+      "choice to client-side erasure coding.\n\n<cref anchor=\"cref-implementation-evidence\">\nRFC Editor: Remove this implementation evidence before publication,\ntogether with the Implementation Status section.\nBenchmark\nmeasurements summarized in <xref target=\"sec-implementation-status\"/>\nconfirm that the resulting overhead is competitive with\nserver-side encoding on realistic workloads and that the\nencoding compute scales with the writer population rather\nthan with the data-server count.\n</cref>"
+    ],
+    [
       "The CHUNK operation set in this draft",
       "The CHUNK operation set in the protocol family"
     ],

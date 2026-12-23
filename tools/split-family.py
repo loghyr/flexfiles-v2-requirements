@@ -50,6 +50,22 @@ OLD_SCOPE_START = (
  'arbitrary application writes.  The protocol does not'
 )
 CORE_SCOPES = ('requirements', 'layout', 'chunks')
+BENCHMARK_CLAIM = (
+ 'Benchmark\n'
+ 'measurements summarized in {{sec-implementation-status}}\n'
+ 'confirm that the resulting overhead is competitive with\n'
+ 'server-side encoding on realistic workloads and that the\n'
+ 'encoding compute scales with the writer population rather\n'
+ 'than with the data-server count.'
+)
+BENCHMARK_COMMENT = (
+ '<cref anchor="cref-implementation-evidence">\n'
+ 'RFC Editor: Remove this implementation evidence before publication,\n'
+ 'together with the Implementation Status section.\n'
+ + BENCHMARK_CLAIM.replace('{{sec-implementation-status}}', '<xref target="sec-implementation-status"/>') + '\n</cref>'
+)
+BENCHMARK_CONTEXT = 'choice to client-side erasure coding.  '+BENCHMARK_CLAIM
+BENCHMARK_REPLACEMENT = 'choice to client-side erasure coding.\n\n'+BENCHMARK_COMMENT
 
 def repo(k): return 'flexfiles-v2-' + k
 
@@ -210,6 +226,7 @@ def main():
               'encoding types named by the layout -- i.e., every')],
   'encoding-registry': [('wire format revision in this document:', 'wire format revision in the Reed-Solomon specification:')],
   'requirements': [(OLD_SCOPE_START, CONSISTENCY_SCOPE+'\nThe protocol does not'),
+                   (BENCHMARK_CONTEXT, BENCHMARK_REPLACEMENT),
                    ('The CHUNK operation set in this draft', 'The CHUNK operation set in the protocol family'),
                    ('protocol that this draft defines;', 'protocol used by the layout binding;'),
                    ('described in the per-encoding sections of this document.', 'described in the encoding companion specifications.'),

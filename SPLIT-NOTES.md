@@ -97,3 +97,13 @@ explanation of application coordination, locking, and shard agreement.
 The retained parent source presents the same boundary early. These
 changes move and summarize existing scope rather than change protocol
 requirements. The extraction generator preserves this presentation.
+
+## Removable implementation evidence
+
+The benchmark observation in Motivation and its reference to
+Implementation Status are contained in one editorial cref comment.
+RFC production removes the complete comment, while removeInRFC
+removes the appendix. The draft displays an explicit RFC Editor
+instruction. The retained parent uses the same treatment. The
+publication-cleanup check removes both the observation and reference
+and retains the surrounding client-side encoding rationale.
