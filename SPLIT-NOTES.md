@@ -70,10 +70,10 @@ an implementation interoperability result or a fresh full protocol review.
 | Reed-Solomon Vandermonde | 10 |
 | Mojette Transform | 10 |
 | Six extracted drafts | 340 |
-| Trusted Stateids | 35 |
+| Trusted Stateids | 36 |
 | Proxy Server | 76 |
 | Delta Writes | 31 |
-| Complete family | 482 |
+| Complete family | 483 |
 
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
@@ -129,3 +129,27 @@ remaining regression after client-state enforcement and older
 PASSTHROUGH versions were made explicit. Wire declarations are
 unchanged, source checks pass, and the extraction reproduces the
 revised documents and their recorded rewrites.
+
+## Dedicated control-purpose negotiation
+
+Trusted Stateids defines EXCHGID4_FLAG_USE_PNFS_CONTROL at
+0x00400000. V2 imports it for metadata-server control identities,
+including escrow operations. Requests select the data-server role
+and exclude metadata-server/non-pNFS role requests; dual-role
+server replies remain permitted. Purpose and feature properties
+are fixed for a confirmed clientid and all of its sessions, and
+control and ordinary identities use distinct client owners/clientids.
+
+Imported trusted-stateid operations also require their existing
+feature bit. Escrow-only control does not thereby require trusted
+client data grants or the trusted-stateid feature; escrow's own
+issuer, scope, proof, epoch, and error-selection rules remain.
+Missing control purpose produces PERM; escrow issuer/scope failures
+retain ACCESS. No flag substitutes for authenticated issuer policy.
+
+Only the new flag constant changes extracted XDR, in the control
+protocol document. Existing values, structures, operation numbers,
+errors, data grants, and their lifetime/withdrawal rules are unchanged.
+The local allocation scan, complete RFC 7863 compilation, source
+checks, family collision ledger, extraction reproduction, and scoped
+independent review pass.

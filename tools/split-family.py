@@ -239,8 +239,9 @@ def main():
                    ('defined in this document at low parity counts, verified by',
                     'described in the companion specifications at low parity counts, verified by')],
  }
- citation_rewrites=json.loads(Path(__file__).with_name('rfc8435-rewrites.json').read_text())
- for k,changes in citation_rewrites.items():editorial.setdefault(k,[]).extend(changes)
+ for filename in ('rfc8435-rewrites.json', 'control-flag-rewrites.json'):
+  replacements=json.loads(Path(__file__).with_name(filename).read_text())
+  for k,changes in replacements.items():editorial.setdefault(k,[]).extend(changes)
  for k,changes in editorial.items():
   for old,new in changes:
    if old==new:continue
