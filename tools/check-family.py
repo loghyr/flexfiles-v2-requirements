@@ -12,7 +12,8 @@ import re
 import subprocess
 from pathlib import Path
 
-KINDS=('requirements','layout','chunks','encoding-registry','rs-vandermonde','mojette')
+KINDS=('requirements','layout','chunks','encoding-registry','rs-vandermonde','mojette',
+       'passthrough','replicated','xor-parity','linux-md-raid')
 
 
 def xdr(text):
@@ -79,7 +80,7 @@ def main():
  if old!=combined:
   errors.append('XDR differs: missing '+str(old-combined)+'; added '+str(combined-old))
  if errors:print('\n'.join(errors));return 1
- print('All '+str(sum(old.values()))+' nonblank XDR lines preserved; six-draft total '+str(total)+' pages')
+ print('All '+str(sum(old.values()))+' nonblank XDR lines preserved; '+str(len(KINDS))+'-draft total '+str(total)+' pages')
  return 0
 
 

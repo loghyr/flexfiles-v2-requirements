@@ -42,17 +42,6 @@ informative:
     target: https://github.com/loghyr/flexfiles-v2-chunks
     display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-delta-writes: null
-  I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
-    title: Encoding Framework and Registry for the Flexible File Version 2 Layout
-      Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-encoding-registry
-    display: ENCODINGS
   I-D.haynes-nfsv4-flexfiles-v2-layout:
     title: The Flexible File Version 2 Layout Type
     author:
@@ -63,6 +52,16 @@ informative:
     date: '2026-12-23'
     target: https://github.com/loghyr/flexfiles-v2-layout
     display: LAYOUT
+  I-D.haynes-nfsv4-flexfiles-v2-linux-md-raid:
+    title: Linux md RAID Encoding for the Flexible File Version 2 Layout Type
+    author:
+    - ins: T. Haynes
+      name: Thomas Haynes
+    seriesinfo:
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-linux-md-raid-00
+    date: '2026-12-23'
+    target: https://github.com/loghyr/flexfiles-v2-linux-md-raid
+    display: LINUX-MD
   I-D.haynes-nfsv4-flexfiles-v2-mojette:
     title: Mojette Transform Encodings for the Flexible File Version 2 Layout
       Type
@@ -616,7 +615,7 @@ byte-for-byte:
   FFV2_ENCODING_RS_VANDERMONDE emit byte-identical output for
   the same (k, data) input, provided RS_VANDERMONDE uses the
   hand-crafted P + Q parity rows the encoding specifications define (see
-  {{Section 5 of I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}).
+  {{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-linux-md-raid}}).
 - At m >= 3: the encoders diverge; RS_VANDERMONDE reverts to
   normalized-Vandermonde bottom rows and no cross-encoder
   byte-identity holds.

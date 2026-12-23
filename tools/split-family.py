@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the current flexible-file draft into the author's six split repos.
+"""Extract the current flexible-file draft into the author's ten split repos.
 
 Run with SOURCE.md and DESTINATION_ROOT. Repository directories are created by
 this tool's caller. Source ownership is recorded before reference rewriting.
@@ -17,7 +17,18 @@ from pathlib import Path
 import yaml
 
 KINDS = ('requirements', 'layout', 'chunks', 'encoding-registry',
-         'rs-vandermonde', 'mojette')
+         'rs-vandermonde', 'mojette', 'passthrough', 'replicated',
+         'xor-parity', 'linux-md-raid')
+ENCODINGS = ('rs-vandermonde', 'mojette', 'passthrough', 'replicated',
+             'xor-parity', 'linux-md-raid')
+VALUES = {
+ 'rs-vandermonde': '4 (FFV2_ENCODING_RS_VANDERMONDE)',
+ 'mojette': '2 (FFV2_ENCODING_MOJETTE_SYSTEMATIC) and\n3 (FFV2_ENCODING_MOJETTE_NON_SYSTEMATIC)',
+ 'passthrough': '1 (FFV2_ENCODING_PASSTHROUGH)',
+ 'replicated': '5 (FFV2_ENCODING_REPLICATED)',
+ 'xor-parity': '6 (FFV2_ENCODING_XOR_PARITY)',
+ 'linux-md-raid': '7 (FFV2_ENCODING_LINUX_MD_RAID)',
+}
 TITLES = {
  'requirements': 'Requirements and Rationale for the Flexible File Version 2 Layout Type',
  'layout': 'The Flexible File Version 2 Layout Type',
@@ -25,17 +36,27 @@ TITLES = {
  'encoding-registry': 'Encoding Framework and Registry for the Flexible File Version 2 Layout Type',
  'rs-vandermonde': 'Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type',
  'mojette': 'Mojette Transform Encodings for the Flexible File Version 2 Layout Type',
+ 'passthrough': 'PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type',
+ 'replicated': 'REPLICATED Encoding for the Flexible File Version 2 Layout Type',
+ 'xor-parity': 'XOR Parity Encoding for the Flexible File Version 2 Layout Type',
+ 'linux-md-raid': 'Linux md RAID Encoding for the Flexible File Version 2 Layout Type',
 }
 ABBREVS = {'requirements':'Flexible File v2 Requirements', 'layout':'Flexible File v2 Layout',
  'chunks':'Flexible File v2 Chunks', 'encoding-registry':'Encoding Framework',
- 'rs-vandermonde':'RS Vandermonde Encoding', 'mojette':'Mojette Encodings'}
+ 'rs-vandermonde':'RS Vandermonde Encoding', 'mojette':'Mojette Encodings',
+ 'passthrough':'PASSTHROUGH Encoding', 'replicated':'REPLICATED Encoding',
+ 'xor-parity':'XOR Parity Encoding', 'linux-md-raid':'Linux md RAID Encoding'}
 SCOPES = {
  'requirements': 'records the requirements, motivation, use cases, and design rationale for the Flexible File Version 2 Layout Type family',
- 'layout': 'specifies the Flexible File Version 2 Layout Type, device addressing, coupling, layout lifecycle, and the PASSTHROUGH and REPLICATED encodings',
+ 'layout': 'specifies the Flexible File Version 2 Layout Type, device addressing, coupling, and layout lifecycle',
  'chunks': 'specifies the chunk substrate, consistency model, data operations, escrow operations, repair callback, and integrity mechanisms used by the Flexible File Version 2 Layout Type',
- 'encoding-registry': 'specifies the encoding framework and registry, mixing of encoding types, XOR parity, and Linux md RAID encoding for the Flexible File Version 2 Layout Type',
+ 'encoding-registry': 'specifies the encoding framework and registry, mixing of encoding types, and comparison of encodings for the Flexible File Version 2 Layout Type',
  'rs-vandermonde': 'specifies the Reed-Solomon Vandermonde encoding for the Flexible File Version 2 Layout Type',
  'mojette': 'specifies the systematic and non-systematic Mojette Transform encodings for the Flexible File Version 2 Layout Type',
+ 'passthrough': 'specifies the PASSTHROUGH encoding for the Flexible File Version 2 Layout Type',
+ 'replicated': 'specifies the REPLICATED encoding for the Flexible File Version 2 Layout Type',
+ 'xor-parity': 'specifies the exclusive OR (XOR) parity encoding for the Flexible File Version 2 Layout Type',
+ 'linux-md-raid': 'specifies the Linux md RAID encoding for the Flexible File Version 2 Layout Type',
 }
 
 CONSISTENCY_SCOPE = (
@@ -123,9 +144,13 @@ def main():
    source_defs+=s; continue
   if h1=='Client-Side Protection Modes' and level==2:
    shift=1
-   if title in ('Client-Side Mirroring','FFV2_ENCODING_PASSTHROUGH','FFV2_ENCODING_REPLICATED','Comparison of Encoding Types'):owner='layout'
+   if title=='Client-Side Mirroring':owner='layout'
+   elif title=='FFV2_ENCODING_PASSTHROUGH':owner='passthrough'
+   elif title=='FFV2_ENCODING_REPLICATED':owner='replicated'
    elif title in ('Client-Side Erasure Coding','Handling write holes'):owner='chunks'
-   elif title in ('Mixing of Encoding Types','FFV2_ENCODING_XOR_PARITY','FFV2_ENCODING_LINUX_MD_RAID'):owner='encoding-registry'
+   elif title in ('Mixing of Encoding Types','Comparison of Encoding Types'):owner='encoding-registry'
+   elif title=='FFV2_ENCODING_XOR_PARITY':owner='xor-parity'
+   elif title=='FFV2_ENCODING_LINUX_MD_RAID':owner='linux-md-raid'
    elif title.startswith('Reed-Solomon Vandermonde Encoding'):owner='rs-vandermonde'
    elif title.startswith('Mojette Transform Encoding'):owner='mojette'
    else:raise ValueError(('unmapped protection mode',title))
@@ -176,7 +201,10 @@ def main():
   if k!='layout':
    intro=f'# Introduction\n\nParallel NFS (pNFS) separates file metadata management from data\naccess on storage devices. This document {SCOPES[k]}.\n\n'
    if k=='requirements':intro+='This Informational document explains the design requirements.\nProtocol definitions and their implementation requirements are\nspecified in the companion Standards Track documents. References\nto those documents describe the design and do not gate publication\nof this requirements document.\n\n'
+   elif k=='passthrough':intro+='The layout and device addressing are specified in\n{{'+ref('layout')+'}}. The ordinary NFS data-access\nprofile is specified in {{sec-passthrough-data-ops}}.\nThat profile does not require CHUNK operations for PASSTHROUGH.\n\n'
    else:intro+='The layout and chunk protocol are specified in\n{{'+ref('layout')+'}} and\n{{'+ref('chunks')+'}}.\n\n'
+   if k in ENCODINGS:intro+='The encoding framework and registry are specified in\n{{'+ref('encoding-registry')+'}}.\n\n'
+   if k in ('xor-parity','linux-md-raid'):intro+='In this document, k is the number of data shards and m is the\nnumber of parity shards in an encoded stripe.\n\n'
    content=intro+content
   # Avoid a self-reference in the chunks introduction.
   if k=='chunks':content=content.replace('The layout and chunk protocol are specified in\n{{'+ref('layout')+'}} and\n{{'+ref('chunks')+'}}.', 'The layout, device addressing, and trusted stateid binding are\nspecified in {{'+ref('layout')+'}}.')
@@ -191,12 +219,16 @@ def main():
     stop=content.index('# IANA Considerations',start)
     sec=content[start:stop]
     content=content[:start]+'# Security Considerations\n\nThe access-control and transport-security requirements in\n{{'+ref('layout')+'}} apply to data operations in this document.\n\n'+sec+content[stop:]
-   if k in ('encoding-registry','rs-vandermonde','mojette'):
+   if k in ('encoding-registry', *ENCODINGS):
     sec='''# Security Considerations\n\nAn encoding provides redundancy against data loss. It does not\nauthenticate a writer or establish the integrity of reconstructed\ndata. The chunk checksum, authorization, and repair validation\nrequirements in {{'''+ref('chunks')+'''}} and\n{{'''+ref('layout')+'''}} apply to each encoding defined here.\nAn implementation validates the layout's geometry and bounds\nbefore allocating buffers or processing encoded data.\n\n'''
+    if k=='passthrough':
+     sec='''# Security Considerations\n\nPASSTHROUGH has no chunk checksum or chunk envelope. The transport\nsecurity, coupling, and access-control requirements in {{'''+ref('layout')+'''}}\napply to its ordinary READ, WRITE, and COMMIT operations. Replica\nselection does not authenticate a writer or establish the integrity\nof a replica's bytes.\n\n'''
+    elif k=='encoding-registry':
+     sec=sec.replace('apply to each encoding defined here.', 'apply to chunked encodings. PASSTHROUGH retains the ordinary\nNFS data-access and security rules specified by the layout.')
     if '# IANA Considerations' in content:content=content.replace('# IANA Considerations',sec+'# IANA Considerations',1)
     else:content+=sec
-   if k in ('rs-vandermonde','mojette'):
-    vals='4 (FFV2_ENCODING_RS_VANDERMONDE)' if k=='rs-vandermonde' else '2 (FFV2_ENCODING_MOJETTE_SYSTEMATIC) and\n3 (FFV2_ENCODING_MOJETTE_NON_SYSTEMATIC)'
+   if k in ENCODINGS:
+    vals=VALUES[k]
     content+='# IANA Considerations\n\nThis document supplies the encoding specification for values\n'+vals+'\nin the registry established by\n{{'+ref('encoding-registry')+'}}. The registry\ndocument contains the initial assignment table.\n\n'
    content+='--- back\n\n# Acknowledgments\n{:numbered="false"}\n\nThe contributors to the original flexible file v2 layout draft\nmade these specifications possible. The full acknowledgments\nappear in {{'+ref('requirements')+'}}.\n\n'
    if k=='mojette':content+='The Mojette Transform specification was contributed by Pierre\nEvenou, drawing on the work of Nicolas Normand, Benoit Parrein,\nand the discrete geometry research group at the University of Nantes.\n\n'
@@ -221,10 +253,16 @@ def main():
     'chunk operations specified in {{sec-new-ops}}.'),
    ('the IANA registry established by\n   this document)',
     'the encoding registry in {{tbl-coding-ranges}})'),
+   ('encoding types this document defines fall into two groups:',
+    'encoding types selected by this layout fall into two groups:'),
+   ('See the individual encoding sections\n   for the mathematical constructions',
+    'See the individual encoding specifications\n   for the mathematical constructions'),
   ],
   'chunks': [('encoding types defined in this document -- i.e., every',
               'encoding types named by the layout -- i.e., every')],
-  'encoding-registry': [('wire format revision in this document:', 'wire format revision in the Reed-Solomon specification:')],
+  'encoding-registry': [('wire format revision in this document:', 'wire format revision in the Reed-Solomon specification:'),
+                        ('the chunked\nMIRRORED (see {{sec-encoding-replicated}})',
+                         'the chunked\nREPLICATED (see {{sec-encoding-replicated}})')],
   'requirements': [(OLD_SCOPE_START, CONSISTENCY_SCOPE+'\nThe protocol does not'),
                    (BENCHMARK_CONTEXT, BENCHMARK_REPLACEMENT),
                    ('The CHUNK operation set in this draft', 'The CHUNK operation set in the protocol family'),
@@ -242,10 +280,14 @@ def main():
  for filename in ('rfc8435-rewrites.json', 'control-flag-rewrites.json'):
   replacements=json.loads(Path(__file__).with_name(filename).read_text())
   for k,changes in replacements.items():editorial.setdefault(k,[]).extend(changes)
- for k,changes in editorial.items():
+ pending=editorial;editorial={}
+ for preferred,changes in pending.items():
   for old,new in changes:
    if old==new:continue
-   if old not in docs[k]:raise ValueError(('missing editorial source',k,old))
+   candidates=[preferred] if old in docs[preferred] else [k for k in KINDS if old in docs[k]]
+   if len(candidates)!=1:raise ValueError(('ambiguous or missing editorial source',preferred,candidates,old))
+   k=candidates[0]
+   editorial.setdefault(k,[]).append((old,new))
    docs[k]=docs[k].replace(old,new)
  # Present the consistency boundary before protocol mechanisms. The
  # detailed discussion remains in Motivation, following this summary.
@@ -266,8 +308,11 @@ def main():
   if '| FFV2_ENCODING_' not in line or 'RFCTBD10' not in line:continue
   if 'MOJETTE' in line:authority='mojette'
   elif 'RS_VANDERMONDE' in line:authority='rs-vandermonde'
-  elif 'PASSTHROUGH' in line or 'REPLICATED' in line:authority='layout'
-  else:authority=None
+  elif 'PASSTHROUGH' in line:authority='passthrough'
+  elif 'REPLICATED' in line:authority='replicated'
+  elif 'XOR_PARITY' in line:authority='xor-parity'
+  elif 'LINUX_MD_RAID' in line:authority='linux-md-raid'
+  else:raise ValueError(('unmapped encoding registration',line))
   rows[i]=line.replace('RFCTBD10','{{'+ref(authority)+'}}' if authority else 'This document')
  docs['encoding-registry']=''.join(rows)
  # Make the chunk-owned allocation requests explicit in its IANA section.
@@ -327,11 +372,14 @@ def main():
    family=next((v for v in KINDS if tag==ref(v)),None)
    if family:
     definition={'title':TITLES[family],'author':[{'ins':'T. Haynes','name':'Thomas Haynes'}], 'seriesinfo':{'Internet-Draft':draft(family)+'-00'}, 'date':'2026-12-23', 'target':'https://github.com/loghyr/'+repo(family)}
-   if family:definition['display']={'requirements':'REQUIREMENTS','layout':'LAYOUT','chunks':'CHUNKS','encoding-registry':'ENCODINGS','rs-vandermonde':'RS','mojette':'MOJETTE'}[family]
+   if family:definition['display']={'requirements':'REQUIREMENTS','layout':'LAYOUT','chunks':'CHUNKS','encoding-registry':'ENCODINGS','rs-vandermonde':'RS','mojette':'MOJETTE','passthrough':'PASSTHROUGH','replicated':'REPLICATED','xor-parity':'XOR','linux-md-raid':'LINUX-MD'}[family]
    normative=(tag in front['normative'] or family is not None or '{{!'+tag+'}}' in docs[k])
    if (k=='requirements' and tag.startswith('I-D.')) or (family and tag not in main):normative=False
    # V2 defines its own behavior; remaining v1 references are background.
    if tag=='RFC8435':normative=False
+   # The layout still requires NFSv3 access and COMMIT semantics even
+   # though the PASSTHROUGH encoding definition has moved.
+   if tag=='RFC1813' and k=='layout':normative=True
    # Non-normative discussion of the proxy and implementation experience.
    if tag.endswith('-requirements') or tag.endswith('-proxy-server'):normative=False
    (nf if normative else inf)[tag]=definition

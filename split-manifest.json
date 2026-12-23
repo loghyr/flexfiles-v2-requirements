@@ -475,103 +475,103 @@
   },
   {
     "heading": "FFV2_ENCODING_PASSTHROUGH",
-    "owner": "layout",
+    "owner": "passthrough",
     "level": 2,
     "sha256": "4ec057ac72f35585097dfd6739062f8593f18bb0ab50929adfe575b9102412a0"
   },
   {
     "heading": "FFV2_ENCODING_REPLICATED",
-    "owner": "layout",
+    "owner": "replicated",
     "level": 2,
     "sha256": "64e4c9f4a47c49fc8933d3bae423a0165f576ec9f908ae34d08b66854637b9ab"
   },
   {
     "heading": "FFV2_ENCODING_XOR_PARITY",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 2,
     "sha256": "b6026ee9de8ca3ee963cb57e84327d2a134030d9d8dbd3ec701d6c6ae9fa4b2e"
   },
   {
     "heading": "Overview",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 3,
     "sha256": "a0a406b8efcb66fcbfa5e5b95e9eb6915ccecb85c8aa4369b7404b571fdd6759"
   },
   {
     "heading": "Encoding",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 3,
     "sha256": "6624fb2706e9c4b8fa2d7c2f4bcfaeed96413d07829efdb9faa55129ae856715"
   },
   {
     "heading": "Recovery",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 3,
     "sha256": "7e25f56cdaae172678ee5263b57da3b23f4f64612c14b07527c5f1b1f2b557f4"
   },
   {
     "heading": "Interoperability",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 3,
     "sha256": "e8a6808778ba765c807f86b8967495f60c9fceccca724171c47a2a9b49cff0af"
   },
   {
     "heading": "XOR_PARITY Interoperability Test Vectors",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 3,
     "sha256": "57d53a258c233610eda37732d8c132b0f1a2aab5b33399e624f9c3698c578f00"
   },
   {
     "heading": "XOR_PARITY Shard Sizes",
-    "owner": "encoding-registry",
+    "owner": "xor-parity",
     "level": 3,
     "sha256": "2d783c8799cbb300656a8b9087e1b38ae77b2a2b7534d786d4c7987fb960d46f"
   },
   {
     "heading": "FFV2_ENCODING_LINUX_MD_RAID",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 2,
     "sha256": "ea808d4a292ed80f785e5568834c147b225f348c5b4e4e710dacad1fb6b3f4c9"
   },
   {
     "heading": "Overview",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "53e83498a515ddd88de2b12bff50eb944d34a853e3a81482dddc3eebbbc3a9db"
   },
   {
     "heading": "LINUX_MD_RAID Galois Field Arithmetic",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "11daaef4b2f4d2724d79e644f776d7ac4ed0a1d73002e69e82ec30d9ac923fa3"
   },
   {
     "heading": "LINUX_MD_RAID Encoding",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "6dfa1a53714461b25af5c241a55d130b9a1c6b1fd2f4e94d89dcd7ac6555db93"
   },
   {
     "heading": "LINUX_MD_RAID Recovery",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "7d6d1caeebab7c511b433ea623dd4dc27d3a4ac0c4a2ad93c2387ecfad57abbb"
   },
   {
     "heading": "LINUX_MD_RAID Interoperability",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "ea561677c1a2d4ae2dba9f96ce462bbff2a0e06d68e3937aabefaeec597263ca"
   },
   {
     "heading": "LINUX_MD_RAID Interoperability Test Vectors",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "9b1f73a60696fbf2a6711b29892a8ad4d134d351a50cf940e738dbffc6b1abf4"
   },
   {
     "heading": "LINUX_MD_RAID Shard Sizes",
-    "owner": "encoding-registry",
+    "owner": "linux-md-raid",
     "level": 3,
     "sha256": "f10c55d56ce6d82834fb11d90a8991de921d7fc171cd4c92261d33aa02831efc"
   },
@@ -721,7 +721,7 @@
   },
   {
     "heading": "Comparison of Encoding Types",
-    "owner": "layout",
+    "owner": "encoding-registry",
     "level": 2,
     "sha256": "9d24583532c188fabb7e40fc124cd41608d534d5016b3ca01afa798ec3117500"
   },

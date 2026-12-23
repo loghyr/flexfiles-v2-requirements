@@ -12,14 +12,17 @@ available for comparison.
   appendix, and full acknowledgments. Family references are informative
   so that this document can advance first.
 - Layout: coupling and the trusted stateid v2 binding, addressing,
-  layout XDR and lifecycle, striping, mirroring, PASSTHROUGH and
-  REPLICATED, layout security, and layout-related registrations.
+  layout XDR and lifecycle, striping, mirroring, layout security,
+  and layout-related registrations.
 - Chunks: consistency model, chunk lifecycle, all 15 CHUNK and escrow
   operations, repair callback, errors, chunk data-file attribute,
   checksum and proof-profile registries, and their security rules.
-- Encoding Framework: composition, registry policy and initial table,
-  XOR parity, and Linux md RAID.
+- Encoding Framework: composition, encoding comparison, registry
+  policy, and the initial assignment table.
 - Reed-Solomon and Mojette: their current encoding specifications.
+- PASSTHROUGH, REPLICATED, XOR Parity, and Linux md RAID: one
+  encoding specification per document. The existing Mojette document
+  continues to specify its paired systematic and non-systematic forms.
 - Trusted Stateids: the independently usable RFC 8435 extension, with
   operations 89, 90, and 91 unchanged.
 
@@ -30,9 +33,9 @@ not a claim of working-group consensus.
 ## Review and publication
 
 Requirements goes first. Layout and Chunks are one coordinated review
-group; Encoding Framework, Reed-Solomon, and Mojette are another.
+group; Encoding Framework and the six encoding specifications are another.
 Each document can use a different IESG telechat. Necessary normative
-references currently connect all five Standards Track split drafts
+references currently connect all nine Standards Track split drafts
 into a single publication cluster. Separating that cluster requires
 additional dependency work; references have not been demoted to hide it.
 
@@ -43,7 +46,7 @@ Creating author GitHub repositories does not adopt or submit drafts.
 
 ## Validation
 
-- All six drafts build as paginated text, HTML, and PDF.
+- All ten drafts build as paginated text, HTML, and PDF.
 - Each PDF has the same page count as its RFC text rendering.
 - All 664 nonblank sentinel XDR lines are unchanged across the split.
 - Source paragraph coverage is complete after recorded ownership
@@ -51,7 +54,7 @@ Creating author GitHub repositories does not adopt or submit drafts.
 - All 278 numbered rendered anchor locations agree with the section
   numbers used to construct cross-document references.
 - Requirements has only published RFCs as normative references.
-- Regenerating the extraction reproduces all six drafts and source maps.
+- Regenerating the extraction reproduces all ten drafts and source maps.
 - Independent migration review found no missing protocol prose. Its
   important findings about ownership, reference classification, and
   cross-draft XDR assembly were corrected and checked.
@@ -64,20 +67,24 @@ an implementation interoperability result or a fresh full protocol review.
 | Document | Pages |
 | --- | ---: |
 | Requirements and Rationale | 24 |
-| Layout | 91 |
-| Chunk Substrate and Operations | 188 |
-| Encoding Framework and Registry | 17 |
+| Layout | 89 |
+| Chunk Substrate and Operations | 189 |
+| Encoding Framework and Registry | 12 |
 | Reed-Solomon Vandermonde | 10 |
 | Mojette Transform | 10 |
-| Six extracted drafts | 340 |
+| PASSTHROUGH | 5 |
+| REPLICATED | 5 |
+| XOR Parity | 7 |
+| Linux md RAID | 7 |
+| Ten extracted drafts | 358 |
 | Trusted Stateids | 36 |
 | Proxy Server | 76 |
 | Delta Writes | 31 |
-| Complete family | 483 |
+| Complete family | 501 |
 
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
-review group is 279 pages; the encoding review group is 37 pages.
+review group is 278 pages; the encoding review group is 56 pages.
 
 ## Publication wording
 
@@ -153,3 +160,30 @@ errors, data grants, and their lifetime/withdrawal rules are unchanged.
 The local allocation scan, complete RFC 7863 compilation, source
 checks, family collision ledger, extraction reproduction, and scoped
 independent review pass.
+
+## Separate remaining encoding specifications
+
+The PASSTHROUGH and REPLICATED definitions move from Layout to
+individual encoding documents. XOR parity and Linux md RAID move
+from Encoding Framework and Registry to individual documents.
+The comparison of encodings moves from Layout into the framework.
+The registry points to the owning specification for every initial
+value. Values 1 through 7 and all XDR declarations are unchanged.
+
+The extraction tool routes recorded editorial rewrites to the new
+owners and recalculates cross-document section references. Layout
+retains its normative NFSv3 reference. PASSTHROUGH imports the
+ordinary NFS operation profile from Chunks without requiring CHUNK
+operations, and its security text does not claim chunk integrity.
+
+The ten-document extraction reproduces byte for byte, preserves all
+source paragraphs after the recorded rewrites and four IANA reshapes,
+and preserves all 664 nonblank sentinel XDR lines. All ten builds
+and source checks pass, text/PDF pagination agrees, and all 278
+numbered rendered anchors match the extraction's section map.
+Independent migration review found no important remaining issue.
+
+Compared with the previous six-document split, Layout decreases by
+2 pages and Encoding Framework and Registry by 5 pages. Chunks gains
+1 page of reference overhead. The four new documents total 24 pages;
+the extracted family therefore increases from 340 to 358 pages.

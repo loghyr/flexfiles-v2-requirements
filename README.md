@@ -23,10 +23,11 @@ It does not submit a draft or publish a website.
 ## Family and review sequence
 
 Requirements and Rationale goes first. Layout and Chunks form a
-coordinated review group; Encoding Registry, Reed-Solomon, and
-Mojette form another. Documents may be scheduled on different IESG
-telechats. Actual normative references determine publication holds
-and can connect these editorial groups into a larger publication cluster.
+coordinated review group. Encoding Framework and Registry and the
+individual encoding specifications form another. Documents may be
+scheduled on different IESG telechats. Actual normative references
+determine publication holds and can connect these editorial groups
+into a larger publication cluster.
 
 - [Requirements and Rationale for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-requirements)
 - [The Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-layout)
@@ -34,6 +35,10 @@ and can connect these editorial groups into a larger publication cluster.
 - [Encoding Framework and Registry for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-encoding-registry)
 - [Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-rs-vandermonde)
 - [Mojette Transform Encodings for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-mojette)
+- [PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-passthrough)
+- [REPLICATED Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-replicated)
+- [XOR Parity Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-xor-parity)
+- [Linux md RAID Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-linux-md-raid)
 - [pNFS Trusted Stateid Control Protocol](https://github.com/loghyr/trusted-stateids)
 
 The existing [proxy](https://github.com/ietf-wg-nfsv4/flexfiles-v2-proxy-server)
@@ -49,30 +54,3 @@ section ownership and hashes. The historical split supplied the
 boundaries; the extracted protocol text comes from the current source.
 Operation numbers, error values, flags, and wire declarations are
 preserved. See [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Extraction validation
-
-With all six repositories checked out as siblings, compare them
-with the recorded parent source:
-
-```sh
-python3 tools/check-family.py .. \
-  --source ../flexfiles-v2/draft-haynes-nfsv4-flexfiles-v2.md \
-  --source-revision c3bf1ac8c101
-```
-
-This checks source paragraph coverage, unchanged XDR, independent
-requirements references, and matching text/PDF page counts.
-Four IANA paragraphs or tables are reshaped to distribute registrations.
-The archived concern notes in DESIGN-NOTES.md retain author discussion
-material outside the proposed drafts.
-
-`tools/split-family.py SOURCE.md DESTINATION_ROOT
---source-revision c3bf1ac8c101` reproduces the
-extraction into six sibling directories. It requires PyYAML and
-replaces the generated draft and source-map files; it is not a build
-step.
-
-The source revision pins the original extraction baseline even after
-the parent working document changes. Publication-wording rules are
-recorded in each source map and in tools/publication-wording.json.
