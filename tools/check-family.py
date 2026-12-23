@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Verify the split against its source and compare text/PDF page counts.
+
+Usage: python3 tools/check-family.py ROOT --source PARENT.md
+Use --work-suffix=-split-12 for extraction worktrees.
+"""
+import argparse
+import collections
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+KINDS=('requirements','layout','chunks','encoding-registry','rs-vandermonde','mojette')
+
+
+def xdr(text):
+ return collections.Counter(re.sub(r'^\s*/// ?', '',line) for line in text.splitlines()
+  if re.match(r'^\s*///',line) and re.sub(r'^\s*/// ?', '',line).strip())
+
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ ap.add_argument('root',type=Path);ap.add_argument('--source',type=Path,required=True)
+ ap.add_argument('--work-suffix',default='');args=ap.parse_args()
+ source=args.source.read_text();combined=collections.Counter(); errors=[];total=0
+ for kind in KINDS:
+  name='flexfiles-v2-'+kind;repo=args.root/(name+args.work_suffix)
+  draft=repo/('draft-haynes-nfsv4-'+name+'.md');s=draft.read_text()
+  manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
+  if hashlib.sha256(source.encode()).hexdigest()!=manifest['source_sha256']:
+   errors.append(name+': source differs from recorded extraction revision')
+  combined+=xdr(s)
+  subprocess.run(['python3',str(repo/'tools/check-source.py'),str(draft)],check=True)
+  if kind=='requirements':
+   norm=s.split('normative:\n',1)[1].split('informative:\n',1)[0]
+   if re.search(r'^  I-D\.',norm,re.M):errors.append('requirements has a normative draft dependency')
+  txt=draft.with_suffix('.txt');pdf=draft.with_suffix('.pdf')
+  if txt.exists() and pdf.exists():
+   pages=max(map(int,re.findall(r'\[Page (\d+)\]',txt.read_text())))
+   info=subprocess.check_output(['pdfinfo',str(pdf)],text=True)
+   pdfpages=int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1])
+   if pages!=pdfpages:errors.append(name+': inconsistent text/PDF pages')
+   total+=pages;print(name+': '+str(pages)+' RFC pages')
+ # Every source paragraph survives after recorded ownership rewrites, apart
+ # from the four explicitly reshaped IANA paragraphs/tables.
+ def normalize(part):
+  part=re.sub(r'\{\{[^{}]+\}\}', '<REF>', part)
+  part=re.sub(r'(?m)^#+ .*?(?:\n|$)|^--- back(?:\n|$)|^\{:[^\n]+\}(?:\n|$)', '', part)
+  return re.sub(r'\s+', ' ', part).strip()
+ expected=source.split('--- middle\n',1)[1]
+ actual=[]
+ for kind in KINDS:
+  repo=args.root/('flexfiles-v2-'+kind+args.work_suffix)
+  manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
+  for oldtext,newtext in manifest.get('editorial_rewrites',[]):
+   expected=expected.replace(oldtext,newtext)
+  actual.append(next(repo.glob('draft-*.md')).read_text().split('--- middle\n',1)[1])
+ actual.append((args.root/('flexfiles-v2-requirements'+args.work_suffix)/'DESIGN-NOTES.md').read_text())
+ def paragraphs(text):
+  return collections.Counter(normalize(x) for x in text.split('\n\n') if normalize(x))
+ missing=paragraphs(expected)-paragraphs('\n\n'.join(actual))
+ exceptions=('This document requests IANA to allocate two attribute numbers',
+  '| Attribute Number | Attribute Name', 'This document defines seven encoding types:',
+  '| Encoding Type Name | Value | RFC')
+ for part,count in missing.items():
+  if not any(part.startswith(prefix) for prefix in exceptions):
+   errors.append('source paragraph missing: '+part[:160])
+ print('Source paragraph coverage checked; '+str(sum(missing.values()))+' IANA paragraphs reshaped')
+ old=xdr(source)
+ if old!=combined:
+  errors.append('XDR differs: missing '+str(old-combined)+'; added '+str(combined-old))
+ if errors:print('\n'.join(errors));return 1
+ print('All '+str(sum(old.values()))+' nonblank XDR lines preserved; six-draft total '+str(total)+' pages')
+ return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,182 @@
+{
+  "source": "draft-haynes-nfsv4-flexfiles-v2.md",
+  "source_commit": "c3bf1ac8c101",
+  "source_sha256": "c537369c8c9b3f78aaa03dd55b7e40583ec9dfe8cefeb5a1b0482d2b968b62f3",
+  "document": "draft-haynes-nfsv4-flexfiles-v2-requirements",
+  "editorial_rewrites": [
+    [
+      "The CHUNK operation set in this draft",
+      "The CHUNK operation set in the protocol family"
+    ],
+    [
+      "protocol that this draft defines;",
+      "protocol used by the layout binding;"
+    ],
+    [
+      "described in the per-encoding sections of this document.",
+      "described in the encoding companion specifications."
+    ],
+    [
+      "in this document, performed without any change to the wire",
+      "described in the companion specification, performed without any change to the wire"
+    ],
+    [
+      "hand-crafted P + Q parity rows this document defines",
+      "hand-crafted P + Q parity rows the encoding specifications define"
+    ],
+    [
+      "this document defines, was benchmarked",
+      "the chunk specification defines, was benchmarked"
+    ],
+    [
+      "The remaining encoders in this document",
+      "The remaining encoders in the family"
+    ],
+    [
+      "across the encoders defined in this document.",
+      "across the encoders described in the companion specifications."
+    ],
+    [
+      "defined in this document at low parity counts, verified by",
+      "described in the companion specifications at low parity counts, verified by"
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "Motivation",
+      "owner": "requirements",
+      "level": 1,
+      "sha256": "433bba69f3a5d81ab7d93b826293a0505f4aa0e9d15fa140ac0a92e324394d25"
+    },
+    {
+      "heading": "Use Cases",
+      "owner": "requirements",
+      "level": 1,
+      "sha256": "e728a0d276f96b6dd7ba3684852b5c2c3c4a26aa9199e7d94da4da16fb30e758"
+    },
+    {
+      "heading": "Implementation Status",
+      "owner": "requirements",
+      "level": 1,
+      "sha256": "4e7c0dc1bdd1a40442f919052b42d0a62bee7ea78c2c2590f66a71187b7dbc20"
+    },
+    {
+      "heading": "reffs (metadata server, data server, and ec_demo client)",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "c3483f7a1c67692bb90f10f409e00fe3b4f01b1ec2c9a4e831cba85b137ba35d"
+    },
+    {
+      "heading": "Linux kernel flexible file v2 client",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "32764d48fa4b9bb5b8a8eb9ab6c17a8d983e11e6c1ce394fd09ed6b7f3f6b9d7"
+    },
+    {
+      "heading": "Interoperability and Benchmarks",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "e238e1ed539ff78bbe0fdd45a50b4cfce2aa7974a00d4cc204e2dd9cbc061670"
+    },
+    {
+      "heading": "Algorithm cost",
+      "owner": "requirements",
+      "level": 3,
+      "sha256": "1fa440e82a6ca772c7e2cce2bd1a0c55947391b6a704290ca96234ee0acf9e1e"
+    },
+    {
+      "heading": "Wire compatibility across encoders",
+      "owner": "requirements",
+      "level": 3,
+      "sha256": "93075da64c662a074f0351cadc732aa8b74e1e842bb227ff45edc4dbe6f8d1e2"
+    },
+    {
+      "heading": "Transmit cost -- three-host real-network sweep",
+      "owner": "requirements",
+      "level": 3,
+      "sha256": "a6480f28fb6a58da37cdd4811b07422f7d3dd4a01c2f3783c82530b1469e6484"
+    },
+    {
+      "heading": "Cost of fault tolerance -- single-shard repair",
+      "owner": "requirements",
+      "level": 3,
+      "sha256": "170403a51e86a144b18e988361c5e837d64e517dea9fcb3ba363134d0ab94df0"
+    },
+    {
+      "heading": "Encoder-family trade-offs",
+      "owner": "requirements",
+      "level": 3,
+      "sha256": "b7c3385297f135ffd076531888149fdd659fa3c88117d871147041c6870589bb"
+    },
+    {
+      "heading": "Architectural Implication: Cost of Fault Tolerance",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "3c904160b6ed71760d7603f8d78d19902bd8862a8b9f411c545cec00bc551805"
+    },
+    {
+      "heading": "Design Rationale: Rejected Alternatives",
+      "owner": "requirements",
+      "level": 1,
+      "sha256": "1484d2442b7cb30feb23cb8bfb2f9623ea567fc93e66397aaf3a28c202a55102"
+    },
+    {
+      "heading": "Proprietary Projection Header Inside Opaque Payload",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "abe1cb328e2df94c6e009c249a00578b9fb5c0cc15f1daf839f7789acb727a9d"
+    },
+    {
+      "heading": "Per-Client Swap Files with metadata server MAPPING_RECALL",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "de98261f04438d1f2867e52aec2bd2d58b582c61bccd23960de2bbe6efd1e310"
+    },
+    {
+      "heading": "Server-Side Byte-Range Lock Manager per File",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "7d27281188a2211b4811ff1a84e108cddc3dd304310ca3b1192ea67b29741d32"
+    },
+    {
+      "heading": "Modified Two-Touch Paxos on Each Chunk",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "0b959814e545746061ba68d689e40d323a96d66802518406cc7eb1e44ee7ac28"
+    },
+    {
+      "heading": "Automatic Commit of Empty Chunks",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "40841765ba9dfe4d07c5af87ff390f950fc14f7051aac0b9fdaeccecdf9592b8"
+    },
+    {
+      "heading": "Global Clock or Wall-Clock-Based Generation Counter",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "5eb711871b1aa6680e32aeaf72f52a1962a0c8962d3fc906e4932c96a8805517"
+    },
+    {
+      "heading": "Layout-Level Generation Counter",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "a528c54584cc734df5a5eab2cea133eb9f5b1fac1b89c7ced3c81a3b064022ef"
+    },
+    {
+      "heading": "Declustered RAID with Dynamic Parity Mapping",
+      "owner": "requirements",
+      "level": 2,
+      "sha256": "855ed66a68b650e234965b476f618d43d8c7a45b76ed3594ff8b6086a193fae8"
+    },
+    {
+      "heading": "Requirements Language",
+      "owner": "all",
+      "treatment": "BCP 14 boilerplate"
+    },
+    {
+      "heading": "Acknowledgments",
+      "owner": "requirements",
+      "treatment": "full attribution retained; scoped acknowledgments elsewhere"
+    }
+  ]
+}

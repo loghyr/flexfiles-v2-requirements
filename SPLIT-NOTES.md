@@ -1,0 +1,80 @@
+# Split status and provenance
+
+The author requested this extraction on 2026-12-23. It uses the current
+flexible file v2 layout source at commit c3bf1ac8c101, rather than the
+older extracted draft files. SOURCE-MAP.json records source hashes,
+section ownership, and editorial ownership rewrites. The parent remains
+available for comparison.
+
+## Document ownership
+
+- Requirements: motivation, use cases, design rationale, implementation
+  appendix, and full acknowledgments. Family references are informative
+  so that this document can advance first.
+- Layout: coupling and the trusted stateid v2 binding, addressing,
+  layout XDR and lifecycle, striping, mirroring, PASSTHROUGH and
+  REPLICATED, layout security, and layout-related registrations.
+- Chunks: consistency model, chunk lifecycle, all 15 CHUNK and escrow
+  operations, repair callback, errors, chunk data-file attribute,
+  checksum and proof-profile registries, and their security rules.
+- Encoding Framework: composition, registry policy and initial table,
+  XOR parity, and Linux md RAID.
+- Reed-Solomon and Mojette: their current encoding specifications.
+- Trusted Stateids: the independently usable RFC 8435 extension, with
+  operations 89, 90, and 91 unchanged.
+
+The historical working-group concern appendices are retained in
+DESIGN-NOTES.md outside the draft. They are author discussion notes,
+not a claim of working-group consensus.
+
+## Review and publication
+
+Requirements goes first. Layout and Chunks are one coordinated review
+group; Encoding Framework, Reed-Solomon, and Mojette are another.
+Each document can use a different IESG telechat. Necessary normative
+references currently connect all five Standards Track split drafts
+into a single publication cluster. Separating that cluster requires
+additional dependency work; references have not been demoted to hide it.
+
+The proxy and delta-write companions still reference the parent draft.
+Retargeting those references is follow-up work before submission of the
+split family. The parent has not been retired or replaced on Datatracker.
+Creating author GitHub repositories does not adopt or submit drafts.
+
+## Validation
+
+- All six drafts build as paginated text, HTML, and PDF.
+- Each PDF has the same page count as its RFC text rendering.
+- All 664 nonblank sentinel XDR lines are unchanged across the split.
+- Source paragraph coverage is complete after recorded ownership
+  rewrites, except four explicitly reshaped IANA paragraphs/tables.
+- All 275 numbered rendered anchor locations agree with the section
+  numbers used to construct cross-document references.
+- Requirements has only published RFCs as normative references.
+- Regenerating the extraction reproduces all six drafts and source maps.
+- Independent migration review found no missing protocol prose. Its
+  important findings about ownership, reference classification, and
+  cross-draft XDR assembly were corrected and checked.
+
+These checks validate extraction and document mechanics. They are not
+an implementation interoperability result or a fresh full protocol review.
+
+## Measured RFC pages
+
+| Document | Pages |
+| --- | ---: |
+| Requirements and Rationale | 23 |
+| Layout | 90 |
+| Chunk Substrate and Operations | 188 |
+| Encoding Framework and Registry | 17 |
+| Reed-Solomon Vandermonde | 10 |
+| Mojette Transform | 10 |
+| Six extracted drafts | 338 |
+| Trusted Stateids | 35 |
+| Proxy Server | 76 |
+| Delta Writes | 31 |
+| Complete family | 480 |
+
+These counts include front matter and references. Historical estimates
+understated the current chunk and escrow material. The layout/chunk
+review group is 278 pages; the encoding review group is 37 pages.

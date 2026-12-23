@@ -1,0 +1,2197 @@
+[
+  {
+    "heading": "Motivation",
+    "owner": "requirements",
+    "level": 1,
+    "sha256": "433bba69f3a5d81ab7d93b826293a0505f4aa0e9d15fa140ac0a92e324394d25"
+  },
+  {
+    "heading": "Use Cases",
+    "owner": "requirements",
+    "level": 1,
+    "sha256": "e728a0d276f96b6dd7ba3684852b5c2c3c4a26aa9199e7d94da4da16fb30e758"
+  },
+  {
+    "heading": "Coupling of Storage Devices",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "b9260fd178b280f5e2d8c2c5ce047ce4cbb59aa508ccb9b849baed4c9bedc187"
+  },
+  {
+    "heading": "LAYOUTCOMMIT",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "e05e73c1d186f407d8386e4a33e99fc23182fd0a078b5e7d5f3ea37e1e1f5050"
+  },
+  {
+    "heading": "Fencing Clients from the Storage Device",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "bd257c4565931df3edfa8090c54ff5449a9bc28d4863b6554591dee8577cfef7"
+  },
+  {
+    "heading": "Implementation Notes for Synthetic uids/gids",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "fbd5a17d6879e08636b47c6062e848b606d3322eceae37ded80b1f410f761cc8"
+  },
+  {
+    "heading": "Example of using Synthetic uids/gids",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "ecc3d1d2bb7dd33898e5ea556d3939ab1f366706cd3c1b13684adf44332dd350"
+  },
+  {
+    "heading": "State and Locking Models",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "1c059eddded036e92534eaa80ea7d3ad642809ffe070b22a89efd9db9e2334bd"
+  },
+  {
+    "heading": "Loosely Coupled Locking Model",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "1e78ec8ebe63aed6a759588612886aa839486667bcbf20174cf45903cec5a59d"
+  },
+  {
+    "heading": "Tightly Coupled Locking Model",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "19cd511bebe78067af8f23ad5b1ff3d70394ddeefc06e333fc85eb6254f28491"
+  },
+  {
+    "heading": "Trusted Stateid Control Binding",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "90e2969fda9ba9cac2f6db046de2dabd15c55954c6510d5bbc7052e60e92acaa"
+  },
+  {
+    "heading": "Capability Discovery",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "cb401c8dcb50619386c792973046062a7693820eb96d14aba10d5f7f3ea62f0a"
+  },
+  {
+    "heading": "Control Session",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "b2c067c18216d52953b9224c0f6d7b69ddb4b4a94a2455728a31a8bd1058be28"
+  },
+  {
+    "heading": "Stateids, Identities, and Grant Scope",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "8fd2aea3fcca5447088941909f4a6c548124760159dd2e2573713a21cf3677e2"
+  },
+  {
+    "heading": "Flow at LAYOUTGET",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "b169b8b1b5ea4e134f21bda4b0a3ad8688771128ed3910b70cc5bf7996a2d96f"
+  },
+  {
+    "heading": "Principal and Proxy Binding",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "91e0309aaa7b3f70377263ce0108b663006c1102110b4e500c23b87d8464736e"
+  },
+  {
+    "heading": "Data Admission and Recovery",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "d1d2f5501150c841ca47d3e6539270a1d6ce34133ac9e40789a2ee6122c21129"
+  },
+  {
+    "heading": "Expiry and Renewal",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "9fea30e6187c4691e266b0cbaff9a53d6ba93b2bd47f3d4e0ed9a63121eb9055"
+  },
+  {
+    "heading": "Withdrawal and Chunk Locks",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "626054956ee51010b8cabd0f86cf827a6757af3754d85c7815312d5412e59687"
+  },
+  {
+    "heading": "Storage Device Recovery",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "cbc0318f311b8b3c3155f1ecee6a87f212b341f67d32f509405970ef2d7201ef"
+  },
+  {
+    "heading": "Metadata Server Recovery",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "8770985cbb08aa41d57a73ca6caae7b11f526d446d6ca30499779c92c4600f70"
+  },
+  {
+    "heading": "Compatibility",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "b698f26ae4c17027bfc1077ff079227c4de66a6c8f76d57cd4c3fe7a0bed240e"
+  },
+  {
+    "heading": "Device Addressing and Discovery",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "e0ee99af96e912aa9992d1e8bd32bbec61842ead3dc77ee92655caa7118c5453"
+  },
+  {
+    "heading": "ffv2_device_addr4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "48eb3bdd457c781dc27b503d750022065f321bfe05b293fa872e3342a89b0390"
+  },
+  {
+    "heading": "Storage Device Multipathing",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "f4c7dea95cc6b7f6e28481238b4ca827054dbb3a7743f460c2b0fcc9dbffca40"
+  },
+  {
+    "heading": "Flexible File Version 2 Layout Type",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "1dffb328e747af069a8b2ca757081e7a77692bd2bdc3c828495ec5b3db5d0f63"
+  },
+  {
+    "heading": "ffv2_encoding_type4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "0acdd6500750d7d047c1343a53adeb81b1bd6f0625ed7e8298bdee5cf9174fe5"
+  },
+  {
+    "heading": "Heterogeneous Mirror Sets",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "e86347f23ce0de98847bcef2741673a4c084b269740428fd87445565649f0333"
+  },
+  {
+    "heading": "Encoding Type Interoperability",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "f38418cb0239baa0e7ad24d249432327ccadb51a75c6fb3666c4a82317f32ac1"
+  },
+  {
+    "heading": "ffv2_layout4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "a2073ad6de46433e0a43602308906d9156bb9709e6d88c3b47ba7830c048408f"
+  },
+  {
+    "heading": "ffv2_flags4",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "da9b5fcc649714446b68f6622b92e1f79b38d305f50f804f31b2e2e74705f3a2"
+  },
+  {
+    "heading": "ffv2_file_info4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "d1d20b84b4c9182da3a2a041b9c57212130d04e1a411023db44ffbe530fd743f"
+  },
+  {
+    "heading": "ffv2_ds_flags4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "7904585a8883418fe9e6b6c9e615112c7e05a2bf395cdf09483a59b0879ec71d"
+  },
+  {
+    "heading": "Unavailable Shard Positions",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "8663f078defa67db91fe6b7fe537b9d2e96384fa6dbaa66169b656ec76fdef62"
+  },
+  {
+    "heading": "Shared Write Membership",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "a7918fd4e8f2fcd4b9565c71f8a4b68bf5f25b0eeb27c749d56edb2b09b4f48f"
+  },
+  {
+    "heading": "ffv2_data_server4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "205621283dbf4b5167bedc8af4863fd6f4d21b44b8aaf808797160b8bc89ab67"
+  },
+  {
+    "heading": "ffv2_data_protection4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "a735397899ed332e8f6c32213f7b95e7e93164cc77011c807926d2b4fcc79680"
+  },
+  {
+    "heading": "ffv2_encoding_type_data4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "2ced006e0b5a48862ab43c0d86b596d6f9883a9bd43dfc5f36c367f85b26b1c0"
+  },
+  {
+    "heading": "ffv2_stripes4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "7b077d758b9f1bd651df7d9973e08ed2120c75bd3323086e91410c8578accbda"
+  },
+  {
+    "heading": "ffv2_mirror4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "5c72c2e06af771aa4a133f7d66d4234d3b640158d8174195133403e8993b5bdd"
+  },
+  {
+    "heading": "ffv2_layout4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "5a39b66025b5eb6bf8f450e5749b089d9c8badbe286d29bf6a0b5b37fd276c7d"
+  },
+  {
+    "heading": "ffv2_layouthint4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "e1a37f3dbd4c53069516e06e004e032df0843624e96e3c2063911e41e64bde5a"
+  },
+  {
+    "heading": "Encoding Negotiation",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "cfa76fc61beefdc2286dc8cf71a47696fba339cdebdce7cce3796880ea0c6560"
+  },
+  {
+    "heading": "Error Codes from LAYOUTGET",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "8005ace2a45dec88fbce31543b4a8639e1f14f82adc05cb7041c7484b8f17f12"
+  },
+  {
+    "heading": "Client Interactions with FFV2_FLAGS_NO_IO_THRU_MDS",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "3e627919dc12b3094a84d6cfff23b2f79fd889c1c0254fe9d9497ef64072d769"
+  },
+  {
+    "heading": "LAYOUTCOMMIT",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "c1039b7e8ec3a032e7077fdc84b86141ab16968fb8867ea247fd84ca087b7c42"
+  },
+  {
+    "heading": "Interactions between Devices and Layouts",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "7ce54b8daf09373a0dfd9d10eaa13bfcf866d69544714595fb7d5839df73bb81"
+  },
+  {
+    "heading": "Handling Version Errors",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "fcb764c6677da37a294f08d87ee04aa2ee03dbe920f8f9ae1ac0198024e4e012"
+  },
+  {
+    "heading": "Striping",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "4c318c48b925d558396e4f53d8a451f6ddc05176ce660bd47c08f317af9e885a"
+  },
+  {
+    "heading": "Recovering from Client I/O Errors",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "d6f31de5d22b02df3a1c91e51602a246b65c4bd4abe4c4194499b99acd3a5fc8"
+  },
+  {
+    "heading": "Retry policy for mirrored and PASSTHROUGH encodings",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "d24114a24cda8927f7bdc109b4a567f1b9308b37acf79eb2688553b78a1b62bd"
+  },
+  {
+    "heading": "Retry policy for chunked (erasure-coded) encodings",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "a85c9a4573f08b4c13de6ffdcc9ef11be50887b630368a3b54151dc6914418f2"
+  },
+  {
+    "heading": "Client-Side Mirroring",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "94ed26a0f8a1d585cb2e6578aa2fba58e0a8a40cb7a4c6266d104eacc6acec13"
+  },
+  {
+    "heading": "Selecting a Mirror",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "34be68d8a3ee7e1b8c5169e02016f1f199a3eae925ebcb6b185c0af424a44d4b"
+  },
+  {
+    "heading": "Writing to Mirrors",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "33cde01e84b92527cf798d6aa55362b1b84445ba470877086e975e97b32de794"
+  },
+  {
+    "heading": "Single Storage Device Updates Mirrors",
+    "owner": "layout",
+    "level": 4,
+    "sha256": "627d7298c7a859e198456c87972f16ab1ed0afc11abbb137bf062f064c3f34ea"
+  },
+  {
+    "heading": "Client Updates All Mirrors",
+    "owner": "layout",
+    "level": 4,
+    "sha256": "21c0fe3835eb205e466c2d8ffd6dedfa66457ca811917dec5a58900e31f7598a"
+  },
+  {
+    "heading": "Handling Write Errors",
+    "owner": "layout",
+    "level": 4,
+    "sha256": "f0006bd6848779ed6c8bc8fdd5b14bbd55852b4118fef44410d74d3f6b00ffa3"
+  },
+  {
+    "heading": "Handling Write COMMITs",
+    "owner": "layout",
+    "level": 4,
+    "sha256": "b40889870a31c8133526ad5ce544471b2eb9d473b995c953e65985c1c57b526f"
+  },
+  {
+    "heading": "Metadata Server Resilvering of the File",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "f82c05b8fa6a238e399659272191a9f163d6863133adc47c7f12fd382d2ebbee"
+  },
+  {
+    "heading": "Client-Side Erasure Coding",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "c34be0f2731630574f9a25f139c50bd7c4a5f69df77231fd781662d5e3ea1b62"
+  },
+  {
+    "heading": "Encoding a Data Block",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "dd1e8490bca0b6ae52e18b0018206378d9e6c25116f17b3de9837ecd68996ea4"
+  },
+  {
+    "heading": "Worked Example: Calculating the CRC32",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "67d451d07bb5196699b65e15cd6214c207450ea8cd479d121f667579584ccd85"
+  },
+  {
+    "heading": "Decoding a Data Block",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3ae679d1d8bd4641acfc795f1739c6ff4970ff47602be7e901c9419963b26882"
+  },
+  {
+    "heading": "Worked Example: Checking the CRC32",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "fd3617f12a2b5c48ebadec19153563f7722e035dc10d669997fbf402f0c1fa19"
+  },
+  {
+    "heading": "Write Modes",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "589e4eb0cc29710e3873b55d18bb907c9a7e7806b8dd863a6ba489a634578a39"
+  },
+  {
+    "heading": "Selecting the Repair Actor",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "fda2ccb299c6128749a8ac5b4405544acab5a3dac90782dd8437e1f3a59087bb"
+  },
+  {
+    "heading": "Repair Protocol: Normative vs. Informative",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "8c5994041c87bad209767e2283db883ec474370a1ebde5722e3788494718c3ed"
+  },
+  {
+    "heading": "Carrying Out the Repair",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "eef035f9a59ee6b2f455013987e9a2b0309d0d1fbf862de4eb1d0313de9c4584"
+  },
+  {
+    "heading": "Single Writer Mode",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "b3452578d6a70f4f6cd16ee6704459f5b207eafdf5719b8bae251253180a0b72"
+  },
+  {
+    "heading": "Repairing Single Writer Payloads",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "04b8b2cbf631daa59c0e17c4e4ec163cbacfba5e6c77e3622d493bb5e5eb1805"
+  },
+  {
+    "heading": "Transitioning from Single Writer Mode to Multiple Writer Mode",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "48221efc86a9536a095b8062229154283ce724e33474e935b84a5b0f42f1e57b"
+  },
+  {
+    "heading": "Multiple Writer Mode",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "f903a8ab5bcf26cdced378e828151c4f46b4cf35f8df9f0ffe77500923644df1"
+  },
+  {
+    "heading": "Repairing Multiple Writer Payloads",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "ef9e2b461028b18ae2fc3ccf931ab55a4122ebf2894bf7fe15713e3ef882a643"
+  },
+  {
+    "heading": "Transitioning from Multiple Writer Mode to Single Writer Mode",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "5a0a2bf9520fa9812d2ff76f2dee3f16eba89a99609c8252e6ace34853d6009f"
+  },
+  {
+    "heading": "Reading Chunks",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "cfd4398a960e5faf56e6fc3685218097942bcb495e23d6be06750c46bf6192e4"
+  },
+  {
+    "heading": "Whole File Repair",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "752dd49de830b466c633e4b0eedcba183769e74703aed7040528a52eca8a5485"
+  },
+  {
+    "heading": "Mixing of Encoding Types",
+    "owner": "encoding-registry",
+    "level": 2,
+    "sha256": "cbe3c27ed17a68ffd074e2c1ed558d93d43bd82ec38de159c3f2e7cb39ef137a"
+  },
+  {
+    "heading": "Steady-state heterogeneous mirrors",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "f70d763eea73b075f53ca74f8f1062848523a5fa20c77926e506903b8433a3ee"
+  },
+  {
+    "heading": "FFV2_ENCODING_PASSTHROUGH",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "4ec057ac72f35585097dfd6739062f8593f18bb0ab50929adfe575b9102412a0"
+  },
+  {
+    "heading": "FFV2_ENCODING_REPLICATED",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "64e4c9f4a47c49fc8933d3bae423a0165f576ec9f908ae34d08b66854637b9ab"
+  },
+  {
+    "heading": "FFV2_ENCODING_XOR_PARITY",
+    "owner": "encoding-registry",
+    "level": 2,
+    "sha256": "b6026ee9de8ca3ee963cb57e84327d2a134030d9d8dbd3ec701d6c6ae9fa4b2e"
+  },
+  {
+    "heading": "Overview",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "a0a406b8efcb66fcbfa5e5b95e9eb6915ccecb85c8aa4369b7404b571fdd6759"
+  },
+  {
+    "heading": "Encoding",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "6624fb2706e9c4b8fa2d7c2f4bcfaeed96413d07829efdb9faa55129ae856715"
+  },
+  {
+    "heading": "Recovery",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "7e25f56cdaae172678ee5263b57da3b23f4f64612c14b07527c5f1b1f2b557f4"
+  },
+  {
+    "heading": "Interoperability",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "e8a6808778ba765c807f86b8967495f60c9fceccca724171c47a2a9b49cff0af"
+  },
+  {
+    "heading": "XOR_PARITY Interoperability Test Vectors",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "57d53a258c233610eda37732d8c132b0f1a2aab5b33399e624f9c3698c578f00"
+  },
+  {
+    "heading": "XOR_PARITY Shard Sizes",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "2d783c8799cbb300656a8b9087e1b38ae77b2a2b7534d786d4c7987fb960d46f"
+  },
+  {
+    "heading": "FFV2_ENCODING_LINUX_MD_RAID",
+    "owner": "encoding-registry",
+    "level": 2,
+    "sha256": "ea808d4a292ed80f785e5568834c147b225f348c5b4e4e710dacad1fb6b3f4c9"
+  },
+  {
+    "heading": "Overview",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "53e83498a515ddd88de2b12bff50eb944d34a853e3a81482dddc3eebbbc3a9db"
+  },
+  {
+    "heading": "LINUX_MD_RAID Galois Field Arithmetic",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "11daaef4b2f4d2724d79e644f776d7ac4ed0a1d73002e69e82ec30d9ac923fa3"
+  },
+  {
+    "heading": "LINUX_MD_RAID Encoding",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "6dfa1a53714461b25af5c241a55d130b9a1c6b1fd2f4e94d89dcd7ac6555db93"
+  },
+  {
+    "heading": "LINUX_MD_RAID Recovery",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "7d6d1caeebab7c511b433ea623dd4dc27d3a4ac0c4a2ad93c2387ecfad57abbb"
+  },
+  {
+    "heading": "LINUX_MD_RAID Interoperability",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "ea561677c1a2d4ae2dba9f96ce462bbff2a0e06d68e3937aabefaeec597263ca"
+  },
+  {
+    "heading": "LINUX_MD_RAID Interoperability Test Vectors",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "9b1f73a60696fbf2a6711b29892a8ad4d134d351a50cf940e738dbffc6b1abf4"
+  },
+  {
+    "heading": "LINUX_MD_RAID Shard Sizes",
+    "owner": "encoding-registry",
+    "level": 3,
+    "sha256": "f10c55d56ce6d82834fb11d90a8991de921d7fc171cd4c92261d33aa02831efc"
+  },
+  {
+    "heading": "Reed-Solomon Vandermonde Encoding (FFV2_ENCODING_RS_VANDERMONDE)",
+    "owner": "rs-vandermonde",
+    "level": 2,
+    "sha256": "cfda1650b6b048fc3c35791f6513ab3ed19b999385b118220bb4e321fe7a7d0f"
+  },
+  {
+    "heading": "Overview",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "bf07f00cadc2d9590b7575985018f0b455c9affbce382395853f58180d303615"
+  },
+  {
+    "heading": "Galois Field Arithmetic",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "3689e6bcc5046a6ded6cb2b99fbb1a13094da5c3b9915cd3708dd5f956062d94"
+  },
+  {
+    "heading": "Encoding Matrix",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "a57f75d82089409f1bc9a94d200c6078cbef52c418e40aafe59f95e610239caa"
+  },
+  {
+    "heading": "At m = 1: single parity row",
+    "owner": "rs-vandermonde",
+    "level": 4,
+    "sha256": "f408dfb8ada0398f7dc03e9589497a467c3aca22d11ded69380dfcb7f3be51c5"
+  },
+  {
+    "heading": "At m = 2: P + Q parity rows",
+    "owner": "rs-vandermonde",
+    "level": 4,
+    "sha256": "6177bdb88ff432952ed7ec0da1f43f0bf2278b3b9d4637708291c49383412cd7"
+  },
+  {
+    "heading": "At m >= 3: normalized Vandermonde bottom rows",
+    "owner": "rs-vandermonde",
+    "level": 4,
+    "sha256": "08167636a084ea109b9aa5b5e6ea2336cca6cc19f0f8117daf0168b59c65c021"
+  },
+  {
+    "heading": "Encoding",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "ce167ef5a5bdf5406cb15b61d447dcc8dc4fdda33f750db9204b6e2d8e2ca25e"
+  },
+  {
+    "heading": "Decoding",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "53199abe2bdc8a4d86edcd3e04294bdba49bf79a0edc4f2f4694d1b98c1360be"
+  },
+  {
+    "heading": "RS Interoperability Requirements",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "53272759161750756289ada81f66363321e1156b297c0ccbeb964a49c2bdee65"
+  },
+  {
+    "heading": "RS Interoperability Test Vectors",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "ee58e0b58619ec9ad2abcfb02ae26effd8f5aca82ebca67d6c85998c3b558a9d"
+  },
+  {
+    "heading": "k=2, m=1",
+    "owner": "rs-vandermonde",
+    "level": 4,
+    "sha256": "0ee278293574d482ded933c158c5eee4cca9f8314e6011f7a3fd2c27b87abc31"
+  },
+  {
+    "heading": "k=3, m=2",
+    "owner": "rs-vandermonde",
+    "level": 4,
+    "sha256": "e8b65188c3e567d03851ac7774a457a114d07ab3cb3176be202ffe7d94a2b972"
+  },
+  {
+    "heading": "RS Shard Sizes",
+    "owner": "rs-vandermonde",
+    "level": 3,
+    "sha256": "96bb5c345ce121591a29c1192825dee11deb3ad4bc8dafd9b98b8ada759562a2"
+  },
+  {
+    "heading": "Mojette Transform Encoding (FFV2_ENCODING_MOJETTE_SYSTEMATIC, FFV2_ENCODING_MOJETTE_NON_SYSTEMATIC)",
+    "owner": "mojette",
+    "level": 2,
+    "sha256": "6a47852c3af062db3e4acc78a9bed66f93de17fd4274faa7750ab54272ad69e1"
+  },
+  {
+    "heading": "Overview",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "6365755f97da9357bfe4ed7903cecb93fbd09f1439b071eba242e72f4cf8f792"
+  },
+  {
+    "heading": "Grid Structure",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "7b1394e62f8c796855d80df898271fc704ab8de0b29b6835aefd7bea164cee58"
+  },
+  {
+    "heading": "Directions",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "4b23b0d9f4aec3f570d47e23a614ff5a774b349d54d0dde3f80aa7c112540ac7"
+  },
+  {
+    "heading": "Forward Transform (Encoding)",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "2d78e3019c75f83edf7f0449f076afc3671d3b8a789f71b1b5af7c6365c4152e"
+  },
+  {
+    "heading": "Katz Reconstruction Criterion",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "6e902f569aafbe8f66b2cefb2b0d52963615942a3e260504dc808a98e2cbf696"
+  },
+  {
+    "heading": "Inverse Transform (Decoding)",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "69b1ee161dc7719c917ae032cf205a11f61a7220fad5eafcb81de66114036804"
+  },
+  {
+    "heading": "Systematic Mojette",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "208ea6bf83a7aa3e76482ae3179e9483731e42d9898406660687f06393b016db"
+  },
+  {
+    "heading": "Non-Systematic Mojette",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "c3a9f38c2d4ba14cb3c0caeaa316da39fe72600bb52fa24ce3adc42af45d0bce"
+  },
+  {
+    "heading": "Mojette Shard Sizes and Layout",
+    "owner": "mojette",
+    "level": 3,
+    "sha256": "20cd0411c6c7f0f3c3a09aa723af87db5091aac45433ff98562704c0b29f9beb"
+  },
+  {
+    "heading": "Comparison of Encoding Types",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "9d24583532c188fabb7e40fc124cd41608d534d5016b3ca01afa798ec3117500"
+  },
+  {
+    "heading": "Handling write holes",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "971b29b5b9535261ef2de869bc5c77e62a26f01863186857703e4b2855f8b0b2"
+  },
+  {
+    "heading": "System Model and Correctness",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "7119b0385c074ac00981aee008735eae1d66a7f21ff9c54130c602325e9baad3"
+  },
+  {
+    "heading": "Wire Semantics vs Implementation",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "b10d394d06daeeab6b3e17dcc6787e37626a534ec7c4b125829f0c2b6c16736b"
+  },
+  {
+    "heading": "Chunks Are Not Blocks",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "01c47beb47f1c6de21582541600aed841baae4751af0a11ee95666b9de1dcd23"
+  },
+  {
+    "heading": "Actors and Roles",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "da72b5fbb4b7c2d1113efd33e30dc5518c646da6b93f9075f0cb11935347aa93"
+  },
+  {
+    "heading": "Failure Model",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "8da621b1811564fd78d95a401b291eca69bf5988319f0d31dbbc923623e34640"
+  },
+  {
+    "heading": "Escrow Model",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "510526b325b750618504b210a56297745a54b5ac9d3291c3403d72863853e544"
+  },
+  {
+    "heading": "Chunk State Machine",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "8d25a563c510e88244c26e55def36a560164b7206aca34968c257be6f5a2eb3c"
+  },
+  {
+    "heading": "Read-Time Generation Status",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "167db5190c941e8e2ac1048e5af611ec0ff54a2bd8f3672179f03375d65e39f4"
+  },
+  {
+    "heading": "Consistency Guarantees",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "64b3776e17d45d81ce043c7d2660b9e98e95c9a07e9e39a7b17fe6e9ec3d208f"
+  },
+  {
+    "heading": "Ownership and Scope of Retained Prior Content",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "e176a7e87e6086c216a3be0d40a3ed436404b3e6dcea23f03985248fead71c8c"
+  },
+  {
+    "heading": "Owner-to-Index Persistence Coupling",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "c4b0b79278702a64644c880467aa23ea991bd448a4a0c9b9f9d3a8b2921f4893"
+  },
+  {
+    "heading": "Payload and Association Biconditional",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "eacae7ce30a234d1f2e97bc5b9ed741f7018ffd913ecdcce4c93050c380549d8"
+  },
+  {
+    "heading": "Progress and Termination",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "621e91a262296577eece44927bc2cea370ee530113810f0b8dd75245161d508b"
+  },
+  {
+    "heading": "Relation to Classical Consensus",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "892a169a5a211942a0ca5fda075e0801f5176ba61c792de95687625a685f7a8d"
+  },
+  {
+    "heading": "Non-Goals",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "4348e6ef3b52c0e2bddac9eea7b06e89e101845113bb8ebe9ebe45f301779c34"
+  },
+  {
+    "heading": "NFSv4.2 Operations Allowed to Data Files",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "7e88003be51babd909fc09856a6787eed292bdfb4f1bdaf164c38e5c669515a1"
+  },
+  {
+    "heading": "Control Plane: Metadata Server to Data Server",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "b670e4da53cdaab36aa05895daa76d4aa3f7f41597f52e8ed61da25d673ac8f9"
+  },
+  {
+    "heading": "Data Path: Client to Data Server",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "c1f265ec7f8f01e97fda5f32ffe21a3dd5ed6f0642a023d8c4d37cb249dc323c"
+  },
+  {
+    "heading": "Data-File Identification on the Data Server",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "4bbc51afc817af9a10d023e31f511e50f67fcbd061c6eeeb57eaf2433e070dd4"
+  },
+  {
+    "heading": "Session and Identity Plumbing",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "6db8140f2c6d6a68ad62333589ea4aedecebd7cbf0cde797fee219c67ff04e86"
+  },
+  {
+    "heading": "Stateid Model on the Data Server",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "a20c4273b855760052db987b01e6ddac882588275e5de27f18f16c82ff79881b"
+  },
+  {
+    "heading": "GETATTR on a Data File",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "88d4a1ffd71abf0756d31b9ef48e393b2feb745efdfc7f424c119a32a77092b9"
+  },
+  {
+    "heading": "SETATTR on a Data File",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "448ba32a7370f0ac763c21883d54a525c879b865e2f988839393097f1d9d5693"
+  },
+  {
+    "heading": "Metadata-Server-Driven Truncate on Chunked Files",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "93b86edb9648d97e4eaecc1bb00ac641e6da58644bd473d14d69c6820f275786"
+  },
+  {
+    "heading": "PASSTHROUGH Data Files (FFV2_ENCODING_PASSTHROUGH)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "6bbabaff3611de206219ac7c1fbacca643775d3caad4e22d4759de9741757698"
+  },
+  {
+    "heading": "Chunked Data Files",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "0cdec4b5f974441859ca9c1aab3a0a853163b73e383a9e7d8973e727238468a1"
+  },
+  {
+    "heading": "Operations That MUST NOT Be Sent to a Data File",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "b2417e09c0b5a43b2eeff0efe610466733d7b69d11a2e653d2e1cd8acdad8a5e"
+  },
+  {
+    "heading": "CHUNK Operations on Non-Chunked Data Files",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "1fd41e2f9a3dfc89e307fcb5a647d37c589013ff5bf0471ac575ff17841d99fb"
+  },
+  {
+    "heading": "Callback Path: Data Server to Client",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "72ced6404fb299997faa149c46b57f34df2e769722d7309106601dcd05c42b7f"
+  },
+  {
+    "heading": "Summary Table",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "18136ab058465fb334486a265fbfca09a89596bea0b687975b80ffbd9603d629"
+  },
+  {
+    "heading": "Flexible File Version 2 Layout Type Return",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "19f9634e1e3bdb1a044cd72ac8f62c443107352e996303f929d1b6b4f6e00f21"
+  },
+  {
+    "heading": "I/O Error Reporting",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "609d154d09b521433a8c15475ccc0823bbd5ce6c8a01bad73ba146cf3c65b861"
+  },
+  {
+    "heading": "ffv2_ioerr4",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "4ddbc87cc4c9d6ff7c2b4d007b9c19eec4e5d526bb92f995c25edb017491dd16"
+  },
+  {
+    "heading": "Layout Usage Statistics",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "12199163f94a4b7aaa85bd2fed73f8d9901fdcf85850b3822ae54b04852726fb"
+  },
+  {
+    "heading": "ff_io_latency4",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "87c41425b293a568f39ab0f41d97286a0350f5d67eec1884e367cfaab655181b"
+  },
+  {
+    "heading": "ff_layoutupdate4",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "b538aaa2b82ac9c31c44920b55c05ff3e1e492cf4940fea6105f455a1a35471f"
+  },
+  {
+    "heading": "ff_iostats4",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "f4d103e3d3fcc5ba59e30eef08ede2071c7f47d84304b1ac484fbe46c147bd1f"
+  },
+  {
+    "heading": "ffv2_layoutreturn4",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "85d624f125f7277f8075abbe98eb4eb967a566e540825c1b337934edd475da87"
+  },
+  {
+    "heading": "Flexible File Version 2 Layout Type LAYOUTERROR",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "20a9ec59b715994451f5f1b2a1f138f36e2cc3cbf5b93af8cfc1d08437f1415b"
+  },
+  {
+    "heading": "Flexible File Version 2 Layout Type LAYOUTSTATS",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "8855bced300581ac7448fc48598a16c179920229703478652135b08e9410f7af"
+  },
+  {
+    "heading": "Flexible File Version 2 Layout Type Creation Hint",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "d644d24a968be7d4de9c01f42cf91b2c1026edd3b32daa5336a974de726063f8"
+  },
+  {
+    "heading": "ff_layouthint4",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "415df99be44dc4f31584583c0eabe2ffa2ea2d2918c57ea8984adc9ea976ee88"
+  },
+  {
+    "heading": "Recalling a Layout",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "2ad52ab2736e93717351fdbbb1b41b7df53181c83f5734a46377d5470bfd50bf"
+  },
+  {
+    "heading": "CB_RECALL_ANY",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "949d8e9582e7a3a8c1ee87a405f84881f64f725e4997e5ed56436318efa39add"
+  },
+  {
+    "heading": "Layout Revocation and Fencing",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "92122e84b0ee363ecab458cafdc797ef2e3fbf6133837f235fb097e77dba66c4"
+  },
+  {
+    "heading": "New NFSv4.2 Error Values",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "ae5067ccd30506ae15a8e11dc50cfe47cbd5d06589e889c96356b6592ac87be9"
+  },
+  {
+    "heading": "Error Definitions",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "f32729d2d39253f434c89f74c10c901a8279eb11a2885f538a8f904737ecb1d8"
+  },
+  {
+    "heading": "NFS4ERR_ENCODING_NOT_SUPPORTED (Error Code 10097)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "262dc92198302545458feeba11e98611ee34ac49e4597bd58f6c96bd3e146cc8"
+  },
+  {
+    "heading": "NFS4ERR_PAYLOAD_NOT_ATOMIC (Error Code 10098)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "2bbc5e243cfd66c67eaa734932c77001981692f7e040bef99991fa35fa7b8684"
+  },
+  {
+    "heading": "NFS4ERR_CHUNK_LOCKED (Error Code 10099)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "0a2e41b80dcd492439afc18a0c378aaea27d45fbf76eec2f5ce592d68d399691"
+  },
+  {
+    "heading": "NFS4ERR_CHUNK_GUARDED (Error Code 10100)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "2f9d4e4c081795a80a79a2c69be5ab09274063c539ecbaf89a69857d74de55f9"
+  },
+  {
+    "heading": "NFS4ERR_PAYLOAD_LOST (Error Code 10101)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "8f8773592ed2372e3a285b6514f5ee1b5a72b676aedc5bb578220edf5c54ebb9"
+  },
+  {
+    "heading": "NFS4ERR_LAYOUT_CHECKSUM_NOT_SUPPORTED (Error Code 10102)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "4f33a0499d590308c2822419406f8e6d9a6f410d64b4c5e24d22a4bb29c81d72"
+  },
+  {
+    "heading": "NFS4ERR_NO_PREDECESSOR (Error Code 10103)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3dfbbd1771f0807843008e52aec0d1d898dde797d027b0e605fcaf0074ab9dfb"
+  },
+  {
+    "heading": "NFS4ERR_NO_ADOPTABLE_LOCK (Error Code 10104)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "c5ebd172d856e1b8c55338bea085761907143e7809ad1782dfb7e25dedc62a70"
+  },
+  {
+    "heading": "NFS4ERR_STALE_ESCROW (Error Code 10105)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "9eb7be47068cc118e8e01dc851705b457be5c0b26ecd0eb701354f52215b40ca"
+  },
+  {
+    "heading": "NFS4ERR_STALE_MDS_EPOCH (Error Code 10106)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "50dcab2347d964f7203fe7654f78c4b1f088ac777f34c9dd3232316ad3a6dcb6"
+  },
+  {
+    "heading": "NFS4ERR_PARTIAL (Error Code 10107)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "02eca4fd944ccbfb8ebc3035173e78827a2dd978c0c2aa1910608a91fe938f0e"
+  },
+  {
+    "heading": "Operations and Their Valid Errors",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "ce73d91b6727b84f80b5f540dc2391d0b666d2bd5792b7eb961ec13a2fcbe71e"
+  },
+  {
+    "heading": "Callback Operations and Their Valid Errors",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "4b76c714385f51c102e6e4b3be8d544ac09362ae84df7cc42fc69f65d8d96e63"
+  },
+  {
+    "heading": "Errors and the Operations That Use Them",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "daf62b168526dc01245a13eff7030eccd0ad45882c66f35f02c8bfcbf1e88c25"
+  },
+  {
+    "heading": "EXCHGID4_FLAG_USE_ERASURE_DS",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "b4966d9c3faa08fba05f7b7d8df9c586d3955b5ce6751e605836909f71cbbccc"
+  },
+  {
+    "heading": "Attribute 89: fattr4_coding_block_size",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "11506a7dcd5ca9822b16e7413e4fbb8c3dd074e4884a16dd9fb3d9b8a533986e"
+  },
+  {
+    "heading": "Attribute 90: fattr4_chunked_data_file",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "f2abda8387f9b07f9b244969a9cb0318b615635192f817862e8631f02df10b36"
+  },
+  {
+    "heading": "New NFSv4.2 Common Data Structures",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "362f4fdbc026ad365e72b10f9503339b392c2330f3865f6637306604b6c8000f"
+  },
+  {
+    "heading": "chunk_cohort_id4",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "dec441e92d4680f4e693277124d34af02b823909668679844342cd313a1bc514"
+  },
+  {
+    "heading": "chunk_guard4",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "fb1962b7f8eb0960b3765cef45bfe27d67ac1c0bfab1c221a4d01e3b8321e511"
+  },
+  {
+    "heading": "Metadata-Server Assignment Rules for cg_client_id",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "cd0c069976a6e5630a1268f5382397dbdb0c2702eb388d443a2af1465085cfc7"
+  },
+  {
+    "heading": "Data-Server Collision Handling",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "513e0aa7831cb4e430bc0868489f4e3eab3bf04678274f925f90c1a54a704801"
+  },
+  {
+    "heading": "Reserved cg_client_id Value: CHUNK_GUARD_CLIENT_ID_NONE",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "b6f4b6c4488115507dd792707e4f9705baaea36e96c62482ef3b9c3e62c52a24"
+  },
+  {
+    "heading": "CHUNK_GUARD_CLIENT_ID_MDS and the Metadata-Server Escrow Lock",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "41d97a6857d3a5a69a6bc675fb1d08963b87ab9b805d5238f3d43d33ba5753ed"
+  },
+  {
+    "heading": "chunk_owner4",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "28ac355dd32d350ca7aba50a6821c02749cc083e2d5929bc935b7f8de72c344f"
+  },
+  {
+    "heading": "escrow_id4",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "104702b5228a81ad7fbb9a14e4c9b77a2b0e1f1c8f25d378b5b9bbbbfa578cd9"
+  },
+  {
+    "heading": "chunk_state_flags4",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "81818a9371a382b632cf5c294afbdb9732ea0068bab7fffdb89405774db941b1"
+  },
+  {
+    "heading": "Incarnation-Lease Proof",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "f60101fbfedef42c7c11589bad74b47d77aad54429057bb5c409214c757f9a1b"
+  },
+  {
+    "heading": "Mandatory-to-Implement Profile",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "f300228a1ca6a28c45740f7681504812f08f4ed7b6bf95b1f430d686d3f4a2f3"
+  },
+  {
+    "heading": "Presentation and Verification",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "13141e506f2ba7e578a1561980fd606686b7acfb36931c8793c66d3fd163f9a1"
+  },
+  {
+    "heading": "Uncertain-Completion Recovery for TAKEOVER",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "1be9b4a01130e60db0fa049374332062863f468b48764cf2a16ae616ebdd86f0"
+  },
+  {
+    "heading": "Trust Anchor Provisioning",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "a607810af71a4be02ef37c1c12c6a217847a42af5fcbd118163838bd1226228e"
+  },
+  {
+    "heading": "Time-Related Bounds",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "b7c1eb669c8c76e798cc9cf7b58ad3e20bc9ab99b466ea608f2cb66bebe27de3"
+  },
+  {
+    "heading": "checksum4",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "903567f0360bc29e9e3edc78ac516918a06dbbf352f31ce9fbd41b94bbb3164b"
+  },
+  {
+    "heading": "New NFSv4.2 Operations",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "dd5df28ade63dcfb3032e8762de1192ce47a912287190b5a54debe7f64e4e471"
+  },
+  {
+    "heading": "Bounds on Chunk-Operation Arrays",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "1c6951dae11d963a80399aa3f228d83a1bd3d69b66f22309d1500dfe72fbf656"
+  },
+  {
+    "heading": "Operation 78: CHUNK_COMMIT - Activate Cached Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "d6c27eaef91953a3fdc6dd0ac2f2d17b2b03469d751ee11ca84140d1245b9a86"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "08aff4bc2bba8a216a0b25c55e9eba290c0fdd678b2f10c10a9889262c8da805"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "f33d707143cc1d4c8112823760b49520c25a23f3615a2f8bf57a567f52dce151"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "990e65e73fde97cc619319b9ad59af1d2cb9fed6a782cdd69a97d7f5c33d7bb3"
+  },
+  {
+    "heading": "Interaction with CHUNK_FINALIZE",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "08fcf553d468f2dab430a1f0f2af5340026a5919970c687e8d72cda1c73c10b3"
+  },
+  {
+    "heading": "Pipelining Considerations",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "cbb3bc061aac544d6aa94ce0a06c9c40661c71411f449421a2c56920da74ac96"
+  },
+  {
+    "heading": "Interaction with a Locked Chunk",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "d2383e6e4430d0370e515941f7295f21eb0bfb4c62d28ec890b45ee9e3db37a6"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "feb45781557d7b895781e490825e7878c89dc3f97644278a720e37ba0e2e32f9"
+  },
+  {
+    "heading": "Operation 79: CHUNK_ERROR - Report Error on Cached Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "0d91230152f806cc8bad29265800ef40ea975bf8c19b0adee4aee86c081dfcae"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "ae9311c90087ece435131c85d3bea8bec89f40abc0598a32ceaca608c168fa41"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "959d2aa88942eb9a4714d284015b5288734ba4129a88935ec2567c41854286e9"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "99ef4c6a1aaa9bd861db6258d5915071d34a728e3427496d8e6abe74cd208023"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "c46d35e23ab14bdca263cf1ce74a9bce3e8008d9c88b2a2799927689d68fb2e1"
+  },
+  {
+    "heading": "Operation 80: CHUNK_FINALIZE - Transition Chunks from Pending to Finalized",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "0c8ba08384fc6d60eef85e44a4f9e07031410107a98be27c7c86557aa4db61a5"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "21458b00953f867d7530bb8c818f481c7de1718a2ed1af795f774c4b2f39fe9e"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "4000aad1e0c6e7c81b93796f4fba0d67c0b02f464891d54e360f958676b033b5"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "9d14e9a93ebaa3ec9fe83ffc9f7bb673577f285f6cb0548072f9a6d08213cad0"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "b1bb3a60f5b781a025fc4395022562c5fb27d437857cb066303813e82c389c3b"
+  },
+  {
+    "heading": "Operation 81: CHUNK_HEADER_READ - Read Chunk Header from File",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "c736ebc1bb33679c6f75aa39631d7baf48be1f7fac212d31e0223b29315e6130"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "848df7546698aa53869cbf3dac57b937ecf37d278e3dcda20596ebd168c11c45"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "538c1316b957647ffa6fe29a1f0d982cb3f80e21a356a019973fb96bd06ab975"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "04a38912dc3e4429acd75923524c48fbe143ce5dd976b140c0a83308448268ee"
+  },
+  {
+    "heading": "Per-Chunk Status Encoding",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "9dfd29f6e27e8a41ddd939c0f870008736d906e83a9306cd4fe5bcb18c0b4889"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "441659f7d19061cf04e8baae98e5314e852aba993cdaed8808ff558f4c800e87"
+  },
+  {
+    "heading": "Operation 82: CHUNK_LOCK - Lock Cached Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "38bae128a3982b6712f9205b852f509b062ac7db337f95aa68fbdebbbe773dcf"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "1a982953588d4133e03acb6d08123b800e4b68828f8a05b800869d66ec887263"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "fe9973ff0807364cdf341f7a57838b7a748f42ee5385257ad9407493b03db8ef"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "5b03a258938195c1630c4be25d2cdbca44247c9c1c77e8343bcad351f0560921"
+  },
+  {
+    "heading": "Lock Transfer via CHUNK_LOCK_FLAGS_ADOPT",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "7538a40f19606bf9f79b676d901da458bd7697ac898763b2107f4113a4c134f6"
+  },
+  {
+    "heading": "Live-Client Lock Takeover via CHUNK_LOCK_FLAGS_TAKEOVER",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "aa7788b2e2be70db7e0b5eb7f17ed1e5551ed0ca0e20e67641a5ce07f4a64b10"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3aaaf39aebf06a8c830990200ff95231fc3929b95410d75ea010649265cb8657"
+  },
+  {
+    "heading": "Operation 83: CHUNK_READ - Read Chunks from File",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "948faf81d069dd381d590e6ec05404427c4cc13b59d5941d5d0737dc20831d24"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "84b0d1f2fb25d9ab63f6e89a9392355ac321d72bd3908da0d6e789dd254914c6"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "cdf5d83f408678ffca33a3a62eb208e021b05e67e576469226fbca80c6525276"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "70e0d911a89e370484a8de9f774d8d1fe8600146aa2246f6765ef007f4d15f0b"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "72e7713fc91c37938bcc011b9e00f1b96d714588a7e3c9213ee3b33910b92247"
+  },
+  {
+    "heading": "Operation 84: CHUNK_REPAIRED - Confirm Repair of Errored Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "42123c83e3caa7495b211639dcdd2701574007c38a57c47405a4b5b6e5061b38"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "0f4170252818917791b89e5d44ee42aa8ca4223a39a5ac75d46da5701ddea7b0"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "b471bfe927f171fbb4b6b8ffeefa7237f471e2add6258894e126248f8c081d20"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "aad4a4f7f7b8731c6a96dce8432c17b28f165e6dc3c6362b0b229ba6dc81ba7b"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "d05ed258efaaaa47f50ad726a1eb169291c804438f4b45d19e86a0bc2c43cbdd"
+  },
+  {
+    "heading": "Operation 85: CHUNK_ROLLBACK - Rollback Changes on Cached Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "bae85c7df7a6cdd1f4a9d1defda8af26c8a58b5ae438e2063077f0101cc68ca0"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "6844fb5cbde52c67278e8ae38503dd5ace7ee04d739bb8a0bf7381080787e9d1"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "256c474592505457a885a5dac00ae9693f6a5a6cf23e247e2a8b04591ef0e67c"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "861f841d3669900a8442b6392648f1e6d54a68e04d214322cd2ae8add201b708"
+  },
+  {
+    "heading": "Deletion Atomicity and Invalidated Triples",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "302e3e03d1117873872143b0c03d54a43c1aaf785620cb21e38691fa04094f92"
+  },
+  {
+    "heading": "Rollback of COMMITTED Chunks",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "48f0c9ca0f1ed0e99949275ed1a6fad7b542305f9931944ff1692c14508b9654"
+  },
+  {
+    "heading": "Case (a) -- Retained Predecessor",
+    "owner": "chunks",
+    "level": 5,
+    "sha256": "768c845e6c954e91cf1bc6117ef9552f8efd79bff36eeab1dd58637615793f2b"
+  },
+  {
+    "heading": "Case (b) -- Predecessor No Longer Retained",
+    "owner": "chunks",
+    "level": 5,
+    "sha256": "3e683eb8c60459673615f954846aa7fe178a431814c4a52edb2052aa7b274ddb"
+  },
+  {
+    "heading": "Stateid and Authorization",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "659bbbee063fd73b4baca64684803a53007592ee363d9e5e3112b2c3d2608b2f"
+  },
+  {
+    "heading": "Idempotence and Uncertain-Replay Carve-Out",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "fb834e1f756e56f56af4f02165d1414a240025b483d0b2900bfd4b1ffc64f831"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "4025c699f9ffee838c9364c058f298e74e925836e0672574f50e6472117dcd9a"
+  },
+  {
+    "heading": "Operation 86: CHUNK_UNLOCK - Unlock Cached Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "e4e469dd0cc7906c29f6c730c29b1d81d080e88516418ba24330b2fab1032f82"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "9cd876d6535b6b1ea06ab378aab33c2901ad3df2783799bb0e4a40e5ab8baf5c"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "9cfd40cf2b83088b88f09721c089d6a5df3cbbb0a5969df7252fc677e3320110"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "c7216a0e55d71e71c1b3efb3912af2d2c1bb08c155f99e6027951d21d0ed1dd4"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "ba9b4a81d1dbc4e023efedb84463334e4e202e052f28e38b7556f7ef5ac5aebb"
+  },
+  {
+    "heading": "Operation 87: CHUNK_WRITE - Write Chunks to File",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "6ee835702c8f143f7443450e63f972dd3883a4c994360844fec3d30937959f6d"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "0ce9e8118b243c73c55a70615fccb7adadacb8b3fc5b05d0ef698db199bfe66b"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "1c97b0986e1d5ae180d7a95121b461454cb2c28a6670827d945fdc7d99792daf"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "1b9880033f24ec3d1cd8971126f44b3134a5131d3e3875082a5af1e3f3c87767"
+  },
+  {
+    "heading": "Stability and Activation",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "c2123345bba42d632ec0af449e0e45785070be630504babcae6f9355c36318ca"
+  },
+  {
+    "heading": "Guarding the Write",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "28ae8993af27d94dcc2527fa6b39b0adc196dd7ac876a50a720d5448e776f938"
+  },
+  {
+    "heading": "Per-Block Acceptance Semantics",
+    "owner": "chunks",
+    "level": 4,
+    "sha256": "0092ebc8afe90599bcd88f39530622cd5ac16d07b82f16cb191fde7a71f7eeff"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "958d31082f20543a8265de1ea7bca6c5d0fe4765b674a91269719cb992ce2b21"
+  },
+  {
+    "heading": "Operation 88: CHUNK_WRITE_REPAIR - Write Repaired Cached Chunk Data",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "4bf39682a33b67ac7ae12f40d1448f5c994879253aa8da3257bb816138b4e19a"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "983281ab9544a9f0dd72984d6823ccb130196d944a5fe409ee0d726aea302562"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "fb3c18ca42dabf4caa8931556cc4c49a2a008ca1ab06fc49ae976a27d69be765"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "275cc74fb6d5fda405539d35f96e4c4eeb1db3cf7037871a15ea81a801549cee"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "6f0b135ad7210e58c5f697c7f4b1a581719a99dab36186e1c71ef2e072d8d046"
+  },
+  {
+    "heading": "Imported Trusted Stateid Operations",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "a3fb35e9068009d9452a134334b757d8d307fd69b967627d02a6b6da9bad6c8e"
+  },
+  {
+    "heading": "TRUST_STATEID",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "74eb4c95906970d0ff5c8fbb7bd1fb33cacc79b42ab33bd97caef75097069936"
+  },
+  {
+    "heading": "REVOKE_STATEID",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "da5e45f632572861505251e4d344eb2006030e9b2e02e060973cbb84db0af48a"
+  },
+  {
+    "heading": "BULK_REVOKE_STATEID",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "2d4706302d157fafb51cf091bf156f58599eb1485217035515a6b2712ed7afba"
+  },
+  {
+    "heading": "Operation 92: CHUNK_ESCROW_INSTALL - Install a metadata-server escrow lock",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "eb66233b9865f2a6a8826008979e9375b91b6c736f2adc979e6d08802b954af1"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "0d151b423fee8da24830bcb07d7c5368dfbd43a0e72e60dde5508b9518d147ce"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "748eb0242f66ab3c99379a9d5b01edaa4102c8bcebac40864f41415bb5a8dcda"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "5555bf6310f1eab2023ea0445265b03ddb1a312a56384f005ab961506e83c307"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "a9902bab8c853aaa7ea8706319a0d4df7ebc12fb7240e695cc09177efda89765"
+  },
+  {
+    "heading": "Operation 93: CHUNK_ESCROW_RELEASE - Release a metadata-server escrow lock",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "5a833942c86ff20d33232262fb52069c75ccdeb178085044fcd5c09a7c5a8d76"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "f7dee86ca1f51edc744df986857d8d9538bf679e79da4e0683702a3c93d40f39"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3925e65a5ef5efdb7162e7550d22119dc249bcce0da57d28d68bfb11118034fe"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "7100067d69439f83630b6a3207a5b85a3521230f83fca4b4ced9959f0fc5d2d6"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "a4fa5c17366a10f2369759095669148d216d80afa17bea8c334cfea39dacb2d3"
+  },
+  {
+    "heading": "Operation 94: CHUNK_ESCROW_ENUMERATE - Enumerate metadata-server escrow locks on a file",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "2050f6bc8cb5c006ed6913b5f56af56e3426749899fab041eab21369f134cc37"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "c712eeae410c06a31345e3a5600be120431507bd9b9572a77e28d8d1bfa141bc"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "270172c46d136d3a568aa3c2f09d9101b1ba54b13608f9e5c08d071b908e6e45"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "fa89256cec7584be6f8c6141f43ffb34c3c9dd97652e7951cb7f4c003bd286aa"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "734fb7eb9a83939c3ebe8436f38a4eeda9b621aa60b05430387a058086dd0bdb"
+  },
+  {
+    "heading": "Operation 95: CHUNK_ESCROW_TAKEOVER - Advance metadata-server epoch after incarnation change",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "d31747b187c1c29ef68ee13c5a6b8eadda1f62e277f46791a717544859fb41e5"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "ea88a79bf188c57535909d65e8c1ac1c190d6537a0e1b8ae0c472cfe26db684a"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "ec08a515311ce2a8e8e233ea0e4915df31ebc4c5156a0caf03789fb8289f72a2"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3151dcdc850a3671c2c46d2d55658165c263e53bc5291412d5141e629c6e16d3"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "ebf1145cbf87830f3b77704a8ae8d7f2a773821ab22b91ed39a25672d083be11"
+  },
+  {
+    "heading": "New NFSv4.2 Callback Operations",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "019788eff63e945e4e6636112f8961c5a331ab3f81c30bcb1cfe15b307a93a34"
+  },
+  {
+    "heading": "Callback Operation 16: CB_CHUNK_REPAIR - Request Repair of Inconsistent Chunk Ranges",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "d0ce365ace84e3429fd92258ca19deae8cee6c6a8271bac53bbf9de0f7361c80"
+  },
+  {
+    "heading": "ARGUMENTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "b8e7b2ca618936607b3ac52d89226c9cff52c48b3d1a327915ba822e530e7867"
+  },
+  {
+    "heading": "RESULTS",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "87d125dd001aedf2f23f1dc4273f261aa5b5b6948eab8576c61faca025170f29"
+  },
+  {
+    "heading": "DESCRIPTION",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "fbe17de639ee0d032cc2517ceed0fe12b7c3df8f12d8cb8bf0718e5b6dc4597f"
+  },
+  {
+    "heading": "RESPONSE CODES",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "532a0951c1beac64db4a44b7e827e6f3adc517ae11bb2e2aa61ad8193830c737"
+  },
+  {
+    "heading": "Composed Rollback Guarantee and Error Decision Tree",
+    "owner": "chunks",
+    "level": 1,
+    "sha256": "42741a7ad5ea387dec22be9dcbabc4553d823632f940b32f6d56a4f34c93fc91"
+  },
+  {
+    "heading": "Guarantee Scope",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "07b34c0ad337b66eedb949a6c72683442a4fffa5337138d5dc0b609ffdefdcb9"
+  },
+  {
+    "heading": "Client-Side Error Decision Tree",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "e83c4eeee033f12fa3c931d26516fe338571b4ad3cb7ae52a67ff5525cb7396d"
+  },
+  {
+    "heading": "Worked Example: Composed Rollback and Fallback",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "5251ef74e6975a76ef9bc80241ea16420c5adeeed1fd5a239f46a27065f0a7a2"
+  },
+  {
+    "heading": "Happy Path (all three conditions hold)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "5236cfd0f76fd3db4b65bb2a894a8d2243ed1123a75e364799ffeacdbf2dfe6f"
+  },
+  {
+    "heading": "Lost-Callback Branch",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "accdef1400e983a7d066a42491b1b076c8304c770b6a485d078bdb9ca1631682"
+  },
+  {
+    "heading": "Fallback Contrast (condition 1 fails)",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "24b37ea1570ec52e452d36b78b1fb073e5a358944fa14bf2ea89ff29cb7d6a8a"
+  },
+  {
+    "heading": "Security Considerations",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "ab1f4b987f05c4906e277a97a7dc1df1c913e4b6148e8d32f20127353ce856f2"
+  },
+  {
+    "heading": "Checksum Integrity Scope",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "890944e3e93ada2bb6d3a2aa9243d70e5b674d014c2bc6e6f0742239af3ef8c3"
+  },
+  {
+    "heading": "Chunk Lock and Lease Expiry",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "d17ac7756dc3268da3c85fcd19e53aedd1e7279bda0a8286b01df3eb3a6b67a7"
+  },
+  {
+    "heading": "Error Code Information Disclosure",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "1808f4acdcd5be1ed9ef480f33db3803d51cb43fb2f251d0742b46b6e6c4c6d9"
+  },
+  {
+    "heading": "Escrow Control Plane and Incarnation Proofs",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "a1bef3c28e172dfff7224e535020dbd5407742524f5529881d9c6f177f5b1b8f"
+  },
+  {
+    "heading": "Authorization scope",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3ddeb676dd98e94377f2e14d267285b67b810c31fd515d064a266d5dbe823cf2"
+  },
+  {
+    "heading": "Trust anchor lifecycle",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "9206c01e29248727e5fdce7b74b46b451f3b58abea605d55f723eda3328eda55"
+  },
+  {
+    "heading": "Replay-cache exhaustion and durability",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "f80befe5aecc60674d8f6bdb52ae54c5f083cb57114feb09dc9bfa370c3bee67"
+  },
+  {
+    "heading": "Discovery information disclosure",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "361aebbde8ccf37186cb1a3cf3a012969e4c46b94205b6f5e6936dee68cea988"
+  },
+  {
+    "heading": "Resource exhaustion via long-lived escrows",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "92fa3061ab579770f68ca495abe29bd579b66c8eb3a5cc8b2983e015f5471aac"
+  },
+  {
+    "heading": "Consequence of losing durable adopted-lock escrow identity",
+    "owner": "chunks",
+    "level": 3,
+    "sha256": "3c040324bf57b6db63129b55528ba29a0ea6f1b8de19a7caf08714f703c7e174"
+  },
+  {
+    "heading": "Transport Layer Security",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "aa03552b497bd8deebead941197cfca1fd2921adf90fe830037f35e18b5d7306"
+  },
+  {
+    "heading": "RPCSEC_GSS and Security Services",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "a4c8a9b3de7de14866a786ae7ab953b0ee0676bb4c114851d116dfbf70da8dfa"
+  },
+  {
+    "heading": "Loosely Coupled",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "4893f56880fbe1ca4626439e47d10e0b9ff5b5e211b9db4c70c1218b8fe5b37a"
+  },
+  {
+    "heading": "Tightly Coupled",
+    "owner": "layout",
+    "level": 3,
+    "sha256": "8ad9f9da6bdecad0690e0cc1c2c0fd6c265e60d6c0ce9a130505be1fab8b3107"
+  },
+  {
+    "heading": "Trusted Stateids",
+    "owner": "layout",
+    "level": 2,
+    "sha256": "649d991f7311833c5cc323882a42dd8511abdeb86f78162c03bc10d79770ccd1"
+  },
+  {
+    "heading": "IANA Considerations",
+    "owners": [
+      "layout",
+      "encoding-registry",
+      "chunks"
+    ],
+    "sha256": "22bce520ee0e6fb841e7464e396d65503bcd9f39fa4cc4b68d88cae476d6da39"
+  },
+  {
+    "heading": "Checksum Algorithm Registry",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "2871ac70108132f32be964bf27d329760fb58997408328979e392863b0c3d8ca"
+  },
+  {
+    "heading": "Proof-Profile Registry",
+    "owner": "chunks",
+    "level": 2,
+    "sha256": "68c22ed7a013333d679ed13f15bb4173f8b5ddfe5b4f727e5cb7c04efcc6c41e"
+  },
+  {
+    "heading": "XDR Description of the Flexible File Version 2 Layout Type",
+    "owner": "layout",
+    "level": 1,
+    "sha256": "6f3f9634c5b02ab49e7fac6db2c94e7ecb8300235cbef55a0a9e955238978405"
+  },
+  {
+    "heading": "Implementation Status",
+    "owner": "requirements",
+    "level": 1,
+    "sha256": "4e7c0dc1bdd1a40442f919052b42d0a62bee7ea78c2c2590f66a71187b7dbc20"
+  },
+  {
+    "heading": "reffs (metadata server, data server, and ec_demo client)",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "c3483f7a1c67692bb90f10f409e00fe3b4f01b1ec2c9a4e831cba85b137ba35d"
+  },
+  {
+    "heading": "Linux kernel flexible file v2 client",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "32764d48fa4b9bb5b8a8eb9ab6c17a8d983e11e6c1ce394fd09ed6b7f3f6b9d7"
+  },
+  {
+    "heading": "Interoperability and Benchmarks",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "e238e1ed539ff78bbe0fdd45a50b4cfce2aa7974a00d4cc204e2dd9cbc061670"
+  },
+  {
+    "heading": "Algorithm cost",
+    "owner": "requirements",
+    "level": 3,
+    "sha256": "1fa440e82a6ca772c7e2cce2bd1a0c55947391b6a704290ca96234ee0acf9e1e"
+  },
+  {
+    "heading": "Wire compatibility across encoders",
+    "owner": "requirements",
+    "level": 3,
+    "sha256": "93075da64c662a074f0351cadc732aa8b74e1e842bb227ff45edc4dbe6f8d1e2"
+  },
+  {
+    "heading": "Transmit cost -- three-host real-network sweep",
+    "owner": "requirements",
+    "level": 3,
+    "sha256": "a6480f28fb6a58da37cdd4811b07422f7d3dd4a01c2f3783c82530b1469e6484"
+  },
+  {
+    "heading": "Cost of fault tolerance -- single-shard repair",
+    "owner": "requirements",
+    "level": 3,
+    "sha256": "170403a51e86a144b18e988361c5e837d64e517dea9fcb3ba363134d0ab94df0"
+  },
+  {
+    "heading": "Encoder-family trade-offs",
+    "owner": "requirements",
+    "level": 3,
+    "sha256": "b7c3385297f135ffd076531888149fdd659fa3c88117d871147041c6870589bb"
+  },
+  {
+    "heading": "Architectural Implication: Cost of Fault Tolerance",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "3c904160b6ed71760d7603f8d78d19902bd8862a8b9f411c545cec00bc551805"
+  },
+  {
+    "heading": "Design Rationale: Rejected Alternatives",
+    "owner": "requirements",
+    "level": 1,
+    "sha256": "1484d2442b7cb30feb23cb8bfb2f9623ea567fc93e66397aaf3a28c202a55102"
+  },
+  {
+    "heading": "Proprietary Projection Header Inside Opaque Payload",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "abe1cb328e2df94c6e009c249a00578b9fb5c0cc15f1daf839f7789acb727a9d"
+  },
+  {
+    "heading": "Per-Client Swap Files with metadata server MAPPING_RECALL",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "de98261f04438d1f2867e52aec2bd2d58b582c61bccd23960de2bbe6efd1e310"
+  },
+  {
+    "heading": "Server-Side Byte-Range Lock Manager per File",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "7d27281188a2211b4811ff1a84e108cddc3dd304310ca3b1192ea67b29741d32"
+  },
+  {
+    "heading": "Modified Two-Touch Paxos on Each Chunk",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "0b959814e545746061ba68d689e40d323a96d66802518406cc7eb1e44ee7ac28"
+  },
+  {
+    "heading": "Automatic Commit of Empty Chunks",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "40841765ba9dfe4d07c5af87ff390f950fc14f7051aac0b9fdaeccecdf9592b8"
+  },
+  {
+    "heading": "Global Clock or Wall-Clock-Based Generation Counter",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "5eb711871b1aa6680e32aeaf72f52a1962a0c8962d3fc906e4932c96a8805517"
+  },
+  {
+    "heading": "Layout-Level Generation Counter",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "a528c54584cc734df5a5eab2cea133eb9f5b1fac1b89c7ced3c81a3b064022ef"
+  },
+  {
+    "heading": "Declustered RAID with Dynamic Parity Mapping",
+    "owner": "requirements",
+    "level": 2,
+    "sha256": "855ed66a68b650e234965b476f618d43d8c7a45b76ed3594ff8b6086a193fae8"
+  },
+  {
+    "heading": "Working Group Concern: Encoding on Every Client",
+    "owner": "archive",
+    "level": 1,
+    "sha256": "6fad030e4ee89460c66f39d7577235373c24e83ef634d2b5b4ebff90d9c0da0a"
+  },
+  {
+    "heading": "Source",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "8a3d5a7481087198b1f43f35b16a27f5404ef448a33ba54e9179133b5249e12f"
+  },
+  {
+    "heading": "The Question as Asked",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "9917232bd89580d8dc9256f896e6c001ab822bf75a6080e6f5c500e5798ceb73"
+  },
+  {
+    "heading": "What We Believe Is Being Asked",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "dc0bd2e8c49d91e4fc22e5b6efe203a10a091af9d98468fcf9fb32d832a720a7"
+  },
+  {
+    "heading": "How the Proxy Server Addresses This",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "84bdc9c966994fe24ada5ad858745e37938942cd6b244d1e42909001c26c9dac"
+  },
+  {
+    "heading": "Working Group Concern: Coherent Multi-data server Writes Without Recall Storms",
+    "owner": "archive",
+    "level": 1,
+    "sha256": "ca37a9c40266e789644f126c02665a028f7d1d52039afa15dbe0f493c486d68d"
+  },
+  {
+    "heading": "Source",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "76c90f2ee8d0b81faab74cfea598179abbdb8e085eb1b05d4cebe1cad69b21f5"
+  },
+  {
+    "heading": "The Question as Asked",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "a7d03e200e1cf4d5a46f734a02bb5c4574385bc3c9ffa7034754f37c7e62cf06"
+  },
+  {
+    "heading": "What We Believe Is Being Asked",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "74596ee03fe90be4bd8f429087c21503601428599d81d2c4553be2adbb412064"
+  },
+  {
+    "heading": "How TRUST_STATEID, REVOKE_STATEID, and BULK_REVOKE_STATEID Address This",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "37ab0792ac1c2d108863952835d50447632114511d4d281792283148075f0fe7"
+  },
+  {
+    "heading": "Combined Effect on the \"Cluster Tax\"",
+    "owner": "archive",
+    "level": 2,
+    "sha256": "bc053305fa0727f0cfb8f078118afd6baf48f2f6ce38b8448444a2a5be885e48"
+  },
+  {
+    "heading": "Introduction",
+    "owner": "layout",
+    "treatment": "shared introductions"
+  },
+  {
+    "heading": "Requirements Language",
+    "owner": "all",
+    "treatment": "BCP 14 boilerplate"
+  },
+  {
+    "heading": "Definitions",
+    "owner": "layout",
+    "treatment": "domain terms duplicated in chunks"
+  },
+  {
+    "heading": "Acknowledgments",
+    "owner": "requirements",
+    "treatment": "full attribution retained; scoped acknowledgments elsewhere"
+  }
+]
