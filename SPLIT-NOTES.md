@@ -78,3 +78,12 @@ an implementation interoperability result or a fresh full protocol review.
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
 review group is 278 pages; the encoding review group is 37 pages.
+
+## Publication wording
+
+The family uses "document", "specification", and "protocol" in place
+of publication-facing references to a "draft". The original extraction
+revision and hashes remain unchanged. The source maps record the
+wording rules, and the family checker applies them when comparing
+source paragraphs. Use --source-revision c3bf1ac8c101 to check the
+recorded baseline after edits to the parent working document.

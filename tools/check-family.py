@@ -23,8 +23,14 @@ def xdr(text):
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('root',type=Path);ap.add_argument('--source',type=Path,required=True)
- ap.add_argument('--work-suffix',default='');args=ap.parse_args()
- source=args.source.read_text();combined=collections.Counter(); errors=[];total=0
+ ap.add_argument('--work-suffix',default='')
+ ap.add_argument('--source-revision',help='read the recorded parent revision with git show')
+ args=ap.parse_args()
+ source=args.source.read_text()
+ if args.source_revision:
+  source=subprocess.check_output(['git','show',args.source_revision+':'+args.source.name],cwd=args.source.parent,text=True)
+ rules=json.loads(Path(__file__).with_name('publication-wording.json').read_text())
+ combined=collections.Counter(); errors=[];total=0
  for kind in KINDS:
   name='flexfiles-v2-'+kind;repo=args.root/(name+args.work_suffix)
   draft=repo/('draft-haynes-nfsv4-'+name+'.md');s=draft.read_text()
@@ -46,6 +52,7 @@ def main():
  # Every source paragraph survives after recorded ownership rewrites, apart
  # from the four explicitly reshaped IANA paragraphs/tables.
  def normalize(part):
+  for pattern,replacement in rules:part=re.sub(pattern,replacement,part,flags=re.I)
   part=re.sub(r'\{\{[^{}]+\}\}', '<REF>', part)
   part=re.sub(r'(?m)^#+ .*?(?:\n|$)|^--- back(?:\n|$)|^\{:[^\n]+\}(?:\n|$)', '', part)
   return re.sub(r'\s+', ' ', part).strip()

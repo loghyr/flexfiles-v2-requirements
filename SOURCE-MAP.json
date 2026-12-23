@@ -41,6 +41,28 @@
       "described in the companion specifications at low parity counts, verified by"
     ]
   ],
+  "publication_wording_rules": [
+    [
+      "\\b(this)(\\s+)draft(\\s+extends)\\b",
+      "\\1\\2specification\\3"
+    ],
+    [
+      "\\b(this)(\\s+)draft(\\s+(?:uses|allows))\\b",
+      "\\1\\2protocol\\3"
+    ],
+    [
+      "\\b(this)(\\s+)draft\\b",
+      "\\1\\2document"
+    ],
+    [
+      "\\b(proxy[ -]server)(\\s+)draft\\b",
+      "\\1\\2document"
+    ],
+    [
+      "\\b(either)(\\s+)draft\\b",
+      "\\1\\2document"
+    ]
+  ],
   "sections": [
     {
       "heading": "Motivation",

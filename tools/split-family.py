@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -61,8 +62,12 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('source',type=Path);parser.add_argument('destination',type=Path)
  parser.add_argument('--work-suffix',default='')
+ parser.add_argument('--source-revision',help='read the recorded parent revision with git show')
  args=parser.parse_args();source=args.source;dest=args.destination;suffix=args.work_suffix
  text=source.read_text()
+ if args.source_revision:
+  text=subprocess.check_output(['git','show',args.source_revision+':'+source.name],cwd=source.parent,text=True)
+ publication_rules=json.loads(Path(__file__).with_name('publication-wording.json').read_text())
  front_raw,body=text.split('--- abstract\n',1)
  front=yaml.safe_load(front_raw[4:].replace('date: {DATE}', 'date: CURRENT'))
  middle=text.split('--- middle\n',1)[1].replace('--- back\n','')
@@ -295,9 +300,10 @@ def main():
   out=dest/(repo(k)+suffix);out.mkdir(exist_ok=True)
   # Trim existing source trailing whitespace without changing code tokens.
   result='---\n'+header+'\n'+intro+re.sub(r'\{\{[?!]([^{}]+)\}\}',r'{{\1}}',docs[k])
+  for pattern,replacement in publication_rules:result=re.sub(pattern,replacement,result,flags=re.I)
   result='\n'.join(l.rstrip() for l in result.splitlines()).rstrip()+'\n'
   (out/(draft(k)+'.md')).write_text(result)
-  (out/'SOURCE-MAP.json').write_text(json.dumps({'source':'draft-haynes-nfsv4-flexfiles-v2.md','source_commit':'c3bf1ac8c101','source_sha256':hashlib.sha256(text.encode()).hexdigest(),'document':draft(k),'editorial_rewrites':editorial.get(k,[]),'sections':[m for m in manifest if m.get('owner') in (k,'all') or k in m.get('owners',[])]},indent=2)+'\n')
+  (out/'SOURCE-MAP.json').write_text(json.dumps({'source':'draft-haynes-nfsv4-flexfiles-v2.md','source_commit':'c3bf1ac8c101','source_sha256':hashlib.sha256(text.encode()).hexdigest(),'document':draft(k),'editorial_rewrites':editorial.get(k,[]),'publication_wording_rules':publication_rules,'sections':[m for m in manifest if m.get('owner') in (k,'all') or k in m.get('owners',[])]},indent=2)+'\n')
  req=dest/(repo('requirements')+suffix)
  (req/'DESIGN-NOTES.md').write_text(('# Archived working-group concern notes\n\nHistorical author notes from the source draft; not part of the\nproposed Internet-Drafts and not a statement of working-group consensus.\n\n'+''.join(archive)).rstrip()+'\n')
  (req/'split-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

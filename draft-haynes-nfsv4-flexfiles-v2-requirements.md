@@ -136,7 +136,7 @@ chunk:
 
 Workloads that need both the throughput of parallel pNFS
 data servers and the durability of erasure coding have
-driven the work in this draft.  The deployments span
+driven the work in this document.  The deployments span
 scientific-instrumentation pipelines that produce
 petabytes of detector data per year, training-checkpoint
 files written hot from machine-learning jobs, archive
@@ -160,7 +160,7 @@ to the writers, which scale horizontally with the
 workload, and lets the data servers stay close to their
 strength -- storing and serving bytes.  Flexible file v1
 layout ({{RFC8435}}) already chose client-side compute by
-placing replication at the writer; this draft extends that
+placing replication at the writer; this specification extends that
 choice to client-side erasure coding.  Benchmark
 measurements summarized in {{sec-implementation-status}}
 confirm that the resulting overhead is competitive with
@@ -189,7 +189,7 @@ Distributed consensus is operationally expensive,
 introduces a synchronization cost on every write, and
 makes the data servers themselves stateful peers in a way
 that closes off the simpler implementations the protocol
-is designed to accommodate.  Instead, this draft uses two
+is designed to accommodate.  Instead, this protocol uses two
 narrowly-scoped primitives that together provide just
 enough on-wire reconciliation: the chunk_guard4
 compare-and-swap (CAS) and the CB_CHUNK_REPAIR callback.
@@ -286,7 +286,7 @@ the transition windows when the file is being assimilated
 from a non-erasure-coded source, re-encoded from one
 encoding to another, or recovered from a correlated encoding
 failure through a mirror under a different encoding.
-This draft allows a single file's layout to contain
+This protocol allows a single file's layout to contain
 mirrors under different encodings.  The
 heterogeneous-mirror capability is not a steady-state
 expectation; most files have one encoding most of the
@@ -400,7 +400,7 @@ Implementation:
 :  `reffs` is an NFSv4.2 server written in C that acts as both a
    metadata server and a data server in a flexible file v2 layout
    deployment.  A separate binary implements the proxy server role
-   defined in the proxy server draft.  `ec_demo` is a client-side
+   defined in the proxy server document.  `ec_demo` is a client-side
    library with a demonstration driver that
    exercises the flexible file v2 layout data path over NFSv4.2.
 
@@ -782,7 +782,7 @@ v2 write overhead measured above.
 
 This appendix records design alternatives that were
 considered and rejected during the development of this
-specification.  It is reviewer-aid material in this draft
+specification.  It is reviewer-aid material in this document
 and is retained in the final RFC as design-history
 context for future implementers; the alternatives below
 are not part of the normative specification.
@@ -1071,7 +1071,7 @@ coupled storage devices.
 The authors thank Dave Noveck, Chuck Lever, Tigran
 Mkrtchyan, Rick Macklem, Christoph Hellwig, and Sorin
 Faibish for their detailed review of earlier revisions of
-this draft.  Their comments shaped the system model
+this document.  Their comments shaped the system model
 presentation, the chunk lifecycle and guard semantics, the
 trusted stateid design, and many smaller choices recorded
 throughout the
