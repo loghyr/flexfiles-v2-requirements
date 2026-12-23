@@ -43,8 +43,9 @@ into a larger publication cluster.
 
 The existing [proxy](https://github.com/ietf-wg-nfsv4/flexfiles-v2-proxy-server)
 and [delta-write](https://github.com/ietf-wg-nfsv4/flexfiles-v2-delta-writes)
-companions remain separate. Their references to the parent draft
-will require migration before submission of the split family.
+companions remain separate. Their source citations now identify the
+owning split specifications. Submission and publication are separate
+steps.
 
 ## Provenance
 
@@ -86,3 +87,13 @@ Normative protocol corrections are recorded separately from extraction
 wording in `tools/loose-chunks-rewrites.json` and the source maps'
 `protocol_rewrites` entries. Regeneration and coverage checks apply
 those changes after the recorded editorial rewrites.
+
+Check cross-document citations, companion owner-anchor records, and
+rendered section targets across the split family and companions:
+
+```sh
+python3 tools/check-family-links.py .. --rendered
+```
+
+This check requires PyYAML and sibling Trusted Stateids, Proxy Server,
+and Delta Writes repositories in addition to the ten split documents.

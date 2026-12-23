@@ -379,6 +379,9 @@ def main():
    if family:
     definition={'title':TITLES[family],'author':[{'ins':'T. Haynes','name':'Thomas Haynes'}], 'seriesinfo':{'Internet-Draft':draft(family)+'-00'}, 'date':'2026-12-23', 'target':'https://github.com/loghyr/'+repo(family)}
    if family:definition['display']={'requirements':'REQUIREMENTS','layout':'LAYOUT','chunks':'CHUNKS','encoding-registry':'ENCODINGS','rs-vandermonde':'RS','mojette':'MOJETTE','passthrough':'PASSTHROUGH','replicated':'REPLICATED','xor-parity':'XOR','linux-md-raid':'LINUX-MD'}[family]
+   if tag=='I-D.haynes-nfsv4-trusted-stateids':
+    definition=copy.deepcopy(definition)
+    definition['target']='https://github.com/loghyr/trusted-stateids'
    normative=(tag in front['normative'] or family is not None or '{{!'+tag+'}}' in docs[k])
    if (k=='requirements' and tag.startswith('I-D.')) or (family and tag not in main):normative=False
    # V2 defines its own behavior; remaining v1 references are background.

@@ -39,9 +39,10 @@ references currently connect all nine Standards Track split drafts
 into a single publication cluster. Separating that cluster requires
 additional dependency work; references have not been demoted to hide it.
 
-The proxy and delta-write companions still reference the parent draft.
-Retargeting those references is follow-up work before submission of the
-split family. The parent has not been retired or replaced on Datatracker.
+The proxy and delta-write companion sources cite the owning split
+specifications. The family link checker validates their recorded
+owner anchors and section citations. The parent remains available for
+comparison and has not been retired or replaced on Datatracker.
 Creating author GitHub repositories does not adopt or submit drafts.
 
 ## Validation
@@ -79,8 +80,8 @@ an implementation interoperability result or a fresh full protocol review.
 | Ten extracted drafts | 361 |
 | Trusted Stateids | 36 |
 | Proxy Server | 76 |
-| Delta Writes | 32 |
-| Complete family | 505 |
+| Delta Writes | 33 |
+| Complete family | 506 |
 
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
@@ -234,3 +235,36 @@ No operation number, flag, field, or error value changes. SETATTR gains
 an explicit allowed use of the existing stale-epoch error for this
 chunk-file fence. These checks do not establish implementation
 interoperability.
+
+
+## Companion reference migration
+
+Proxy Server and Delta Writes attribute terminology, operation
+semantics, registries, encodings, and layout fields to their owning
+split documents. Operations 89--91 cite Trusted Stateids directly,
+not the imported operation summaries in Chunks. Raw external source
+anchor names have been replaced by section-qualified citations.
+The companion CROSS-REFERENCES.json files retain the stable owner
+anchors used to derive those section numbers.
+
+The proxy descriptions distinguish layout-control, migration-control,
+and per-leg data authorization. NFSv3 carries no data stateid; loose
+NFSv4 uses anonymous stateids; trusted entries carry independently
+authorized per-identity grants. Registering or withdrawing a data grant
+does not register or revoke the common layout-control stateid.
+Prose identifiers match the current layout and encoding definitions.
+No sentinel XDR or assigned value changes.
+
+Run tools/check-family-links.py with the sibling repository root to
+check the 13 active documents. Add --rendered to require matching HTML
+section targets, and --work-suffix for isolated worktrees. The checker
+also validates recorded owner anchors and rejects retained-parent
+citations or raw external-anchor pseudo-citations. It does not fetch
+external websites or assert that an individual draft was submitted.
+
+
+The migration builds retain Proxy Server at 76 RFC pages and place
+Delta Writes at 33 pages. All 13 active documents pass the rendered
+family citation check (347 citations), and both companion XDR extracts
+are unchanged. Independent source review found no important remaining
+citation or associated stateid-prose migration issue.
