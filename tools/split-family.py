@@ -295,7 +295,7 @@ def main():
   out=dest/(repo(k)+suffix);out.mkdir(exist_ok=True)
   # Trim existing source trailing whitespace without changing code tokens.
   result='---\n'+header+'\n'+intro+re.sub(r'\{\{[?!]([^{}]+)\}\}',r'{{\1}}',docs[k])
-  result='\n'.join(l.rstrip() for l in result.splitlines())+'\n'
+  result='\n'.join(l.rstrip() for l in result.splitlines()).rstrip()+'\n'
   (out/(draft(k)+'.md')).write_text(result)
   (out/'SOURCE-MAP.json').write_text(json.dumps({'source':'draft-haynes-nfsv4-flexfiles-v2.md','source_commit':'c3bf1ac8c101','source_sha256':hashlib.sha256(text.encode()).hexdigest(),'document':draft(k),'editorial_rewrites':editorial.get(k,[]),'sections':[m for m in manifest if m.get('owner') in (k,'all') or k in m.get('owners',[])]},indent=2)+'\n')
  req=dest/(repo('requirements')+suffix)
