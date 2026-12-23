@@ -132,7 +132,7 @@ def main():
  selected=[s for s in terms if re.match(r'(block|shard|chunk|compare-and-swap \(CAS\)|escrow \(lock escrow, metadata-server escrow\)|write hole):',s)]
  docs['chunks'].insert(0,'# Definitions\n\n'+''.join(selected))
  docs['layout'].insert(0,source_intro)
- reqdefs='''# Definitions\n\nmetadata server:\n:  The server that manages file metadata and issues layouts.\n\ndata server:\n:  A storage device that accepts the data operations named by a layout.\n\nlayout:\n:  The information a client uses to locate and access file data\n   directly on storage devices.\n\nstripe:\n:  A group of data and redundancy shards produced by one encoding.\n\nchunk:\n:  The protocol unit carrying data together with consistency and\n   integrity metadata.\n\n'''
+ reqdefs='''# Definitions\n\nmetadata server:\n:  The server that manages file metadata and issues layouts.\n\ndata server:\n:  A storage device that accepts the data operations named by a layout.\n\nlayout:\n:  The information a client uses to locate and access file data\n   directly on storage devices.\n\nstripe:\n:  A group of data and redundancy shards produced by one encoding.\n   An erasure-coded stripe contains k data shards and m parity\n   shards.\n\nchunk:\n:  The protocol unit carrying data together with consistency and\n   integrity metadata.\n\n'''
  docs['requirements'].insert(0,reqdefs)
  docs['requirements'].append(source_ack)
  docs['requirements'].append('')

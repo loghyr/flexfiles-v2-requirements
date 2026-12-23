@@ -127,6 +127,8 @@ layout:
 
 stripe:
 :  A group of data and redundancy shards produced by one encoding.
+   An erasure-coded stripe contains k data shards and m parity
+   shards.
 
 chunk:
 :  The protocol unit carrying data together with consistency and
