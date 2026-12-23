@@ -208,5 +208,11 @@
       "owner": "requirements",
       "treatment": "full attribution retained; scoped acknowledgments elsewhere"
     }
+  ],
+  "protocol_rewrites": [
+    [
+      "server (in a tightly coupled deployment), or a proxy server;",
+      "server with the required client and repair capabilities, or a proxy server;"
+    ]
   ]
 }

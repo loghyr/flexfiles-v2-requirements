@@ -289,6 +289,12 @@ def main():
    k=candidates[0]
    editorial.setdefault(k,[]).append((old,new))
    docs[k]=docs[k].replace(old,new)
+ # Protocol corrections are recorded separately from extraction edits.
+ protocol=json.loads(Path(__file__).with_name('loose-chunks-rewrites.json').read_text())
+ for k,changes in protocol.items():
+  for old,new in changes:
+   if old not in docs[k]:raise ValueError(('missing protocol source',k,old))
+   docs[k]=docs[k].replace(old,new)
  # Present the consistency boundary before protocol mechanisms. The
  # detailed discussion remains in Motivation, following this summary.
  for k in CORE_SCOPES:
@@ -398,7 +404,9 @@ def main():
   for pattern,replacement in publication_rules:result=re.sub(pattern,replacement,result,flags=re.I)
   result='\n'.join(l.rstrip() for l in result.splitlines()).rstrip()+'\n'
   (out/(draft(k)+'.md')).write_text(result)
-  (out/'SOURCE-MAP.json').write_text(json.dumps({'source':'draft-haynes-nfsv4-flexfiles-v2.md','source_commit':'c3bf1ac8c101','source_sha256':hashlib.sha256(text.encode()).hexdigest(),'document':draft(k),'editorial_rewrites':editorial.get(k,[]),'publication_wording_rules':publication_rules,'sections':[m for m in manifest if m.get('owner') in (k,'all') or k in m.get('owners',[])]},indent=2)+'\n')
+  provenance={'source':'draft-haynes-nfsv4-flexfiles-v2.md','source_commit':'c3bf1ac8c101','source_sha256':hashlib.sha256(text.encode()).hexdigest(),'document':draft(k),'editorial_rewrites':editorial.get(k,[]),'publication_wording_rules':publication_rules,'sections':[m for m in manifest if m.get('owner') in (k,'all') or k in m.get('owners',[])]}
+  if protocol.get(k):provenance['protocol_rewrites']=protocol[k]
+  (out/'SOURCE-MAP.json').write_text(json.dumps(provenance,indent=2)+'\n')
  req=dest/(repo('requirements')+suffix)
  (req/'DESIGN-NOTES.md').write_text(('# Archived working-group concern notes\n\nHistorical author notes from the source draft; not part of the\nproposed Internet-Drafts and not a statement of working-group consensus.\n\n'+''.join(archive)).rstrip()+'\n')
  (req/'split-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

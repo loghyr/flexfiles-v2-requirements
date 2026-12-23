@@ -1,0 +1,216 @@
+{
+  "layout": [
+    [
+      "The two models are not interchangeable here.  Loose coupling\nserves FFV2_ENCODING_PASSTHROUGH mirrors and NFSv3 storage\ndevices; every other encoding type requires a tight coupling\ncontrol protocol, because the chunk lifecycle depends on a\nmetadata-server-registered stateid and on the writer identity the\nstorage device checks against it ({{sec-ff_device_addr4}} states\nthe rule and {{sec-CHUNK_WRITE}} the dependency).  A deployment\nthat offers only loosely coupled storage devices can serve no\nencoding but PASSTHROUGH.\n\n",
+      "Encoding support and coupling are independent. A mirror using\nCHUNK operations requires an NFSv4.2 storage device implementing\nthose operations, regardless of its coupling model. NFSv3 storage\ndevices can serve only PASSTHROUGH mirrors. Loose coupling uses\nsynthetic credentials and anonymous data stateids; tight coupling\nuses the selected stateid control protocol. Neither an erasure\nencoding nor CHUNK support alone requires tight coupling.\n\n"
+    ],
+    [
+      "Three additional constraints narrow the valid set of",
+      "Two additional constraints narrow the valid set of"
+    ],
+    [
+      "-  When a mirror's encoding type uses CHUNK operations, the\n   corresponding storage device MUST be advertised with\n   ffv2dv_coupling having at least one tight coupling flag set\n   (FFV2_COUPLING_TIGHTLY_COUPLED or\n   FFV2_COUPLING_TRUSTED_STATEID, or both).  The chunk\n   lifecycle depends on the metadata-server-registered data\n   authorization stateid and the per-client identity conveyed to the data\n   server ({{sec-CHUNK_WRITE}}); a synthetic-uid-only storage\n   device has neither the trust-table entry required to\n   validate a presented stateid nor the client-id binding\n   required to authorize the writer, and therefore cannot\n   serve a non-PASSTHROUGH mirror.\n\nPASSTHROUGH is the only encoding that admits loose coupling\n(FFV2_COUPLING_SYNTHETIC_UIDS); every non-PASSTHROUGH encoding\nrequires ffv2dv_version = 4, ffv2dv_minorversion = 2, and at\nleast one tight coupling flag set in ffv2dv_coupling.\n",
+      "A mirror using CHUNK operations requires ffv2dv_version = 4 and\nffv2dv_minorversion = 2, with support for the required operations.\nIt MAY use FFV2_COUPLING_SYNTHETIC_UIDS or either tight coupling\nmodel. The selected coupling determines data authorization and\nfencing; it does not select which encoding can run.\n"
+    ],
+    [
+      "   under any coupling; a chunked mirror is always on a\n   tightly coupled storage device.",
+      "   under any coupling. Chunked mirrors can also use either\n   coupling model when the storage device supports the required\n   NFSv4.2 operations."
+    ],
+    [
+      "device can serve it -- every entry carrying\nFFV2_COUPLING_SYNTHETIC_UIDS for a non-PASSTHROUGH mirror, for\ninstance --",
+      "device can serve it -- every entry using NFSv3 or NFSv4.1\nfor a chunked mirror, for instance --"
+    ],
+    [
+      "For backend-only coupling, the backend protocol supplies equivalent\nwriter-identity validation.",
+      "For loose coupling, the metadata server assigns distinct writer\nidentifiers to concurrent writers of a file. Clients MUST use their\nassigned identifiers, but the anonymous stateid does not provide an\nauthenticated writer binding. The data server checks synthetic\ncredentials, file permissions, owner/guard consistency, and the\noriginating context specified in {{sec-system-model-retention-scope}}.\nA writer identifier is not an authorization credential. The metadata\nserver MUST NOT reassign an identifier while its private generations\nor custody remain unsettled.\n\nFor backend-only coupling, the backend protocol supplies equivalent\nwriter-identity validation."
+    ],
+    [
+      "then it MUST support all of the operations\nin {{tbl-protocol-ops}}.",
+      "then it MUST support the client CHUNK operations and the CHUNK_ESCROW\noperations in {{sec-new-ops}}. Imported trusted stateid operations\nare required only when FFV2_COUPLING_TRUSTED_STATEID is selected;\nCHUNK support alone does not require them."
+    ],
+    [
+      "It is RECOMMENDED to implement common access control methods at the",
+      "For a loosely coupled chunked data file, the data server MUST\nserialize a fencing change to the synthetic owner/group with CHUNK\nadmission. Before returning success for that change, it MUST prevent\nnew operations using the invalidated credentials and complete or\nterminate all CHUNK operations already admitted under them. This is\nthe chunk-file drain barrier; it is an additional requirement of the\nCHUNK protocol, not a consequence of ordinary NFS SETATTR alone.\n\nThe metadata server MUST establish that barrier on every affected\nstorage device before transferring custody or allowing conflicting\naccess. Rotating shared synthetic credentials fences all clients\nusing them. The metadata server MUST NOT distribute replacement\ncredentials for conflicting access until required settlement is\ncomplete. A device that cannot be fenced and drained MUST remain\nexcluded until those requirements can be met before reintroduction.\nFencing does not release chunk locks, discard private generations,\nor choose a transaction outcome. The metadata server uses the CHUNK\nescrow and repair operations to preserve custody and settle retained\nstate after the barrier.\n\nIt is RECOMMENDED to implement common access control methods at the"
+    ],
+    [
+      "For loose coupling and an NFSv4 storage device (necessarily a\nPASSTHROUGH mirror per {{sec-ff_device_addr4}}, since non-PASSTHROUGH\nencodings require tight coupling), the client MUST\nuse the anonymous stateid",
+      "For loose coupling and an NFSv4 storage device, including one\nserving chunked encodings over NFSv4.2, the client MUST use the\nanonymous stateid"
+    ],
+    [
+      "CHUNK protocol, not a consequence of ordinary NFS SETATTR alone.\n",
+      "CHUNK protocol, not a consequence of ordinary NFS SETATTR alone.\nThe fencing change MUST use an authenticated metadata-server control\ncontext authorized for the file. Before replying, the data server\nMUST atomically transfer affected client-held locks into durable,\nissuer-owned unassigned custody, without an unlocked interval. It\nMUST retain the originating private-owner associations, required\npredecessors, and the completed file fencing generation. Existing\nnamed escrow custody retains its identity. These records MUST\nsurvive to the durability floor of the held locks and retained data.\nCHUNK_ESCROW_ENUMERATE exposes the unassigned ranges after recovery;\nCHUNK_ESCROW_INSTALL names them under the current authorized issuer\nincarnation before adoption. This transition does not itself grant\naccess to a replacement client or settle a private generation.\n"
+    ],
+    [
+      "For a loosely coupled chunked data file, the data server MUST\nserialize a fencing change to the synthetic owner/group with CHUNK\nadmission.",
+      "For a loosely coupled chunked data file, a synthetic-credential\nfence MUST replace both the synthetic owner and group with fresh\nvalues in one SETATTR. Those values MUST NOT re-enable credentials\nof any still-possible obsolete request. The data server MUST\nserialize the fence with all CHUNK admission for that file and\nretire every old file-generation context, including readers and\nwriters. It MUST advance a persistent file fencing generation\natomically with the change, so the new value remains distinguishable\nacross restart. A partial owner/group change does not establish this\nwhole-file fence or its custody-transfer barrier."
+    ],
+    [
+      "context authorized for the file. Before replying, the data server\nMUST atomically transfer",
+      "context authorized for the file. That control clientid MUST be\nbound to the current issuer incarnation and an unexpired escrow\nepoch by successful CHUNK_ESCROW_TAKEOVER, including its renewal\nform. After issuer authorization and before any owner/group or\ncustody effect, the data server MUST reject an unbound, stale, or\nexpired context with NFS4ERR_STALE_MDS_EPOCH. This profile adds that\nerror to SETATTR for the chunk-file fencing change. The fence and\nan epoch advance MUST serialize so an obsolete context cannot\ncomplete a fencing change after successful takeover.\nBefore replying, the data server MUST atomically transfer"
+    ],
+    [
+      "across restart. A partial owner/group change does not establish this\nwhole-file fence or its custody-transfer barrier.",
+      "across restart. A change to either synthetic owner/group field in\nthis configured profile MUST satisfy these whole-file fencing\nrequirements. The data server MUST reject a partial rotation with\nNFS4ERR_INVAL before changing owner/group or custody state."
+    ]
+  ],
+  "chunks": [
+    [
+      "client, any data server (in a tightly coupled deployment), or",
+      "client, any data server with the required client and repair\ncapabilities, or"
+    ],
+    [
+      "           server under tight coupling, or a proxy server).",
+      "           server with the required repair capabilities, or a proxy server)."
+    ],
+    [
+      "Lease bound:\n:  All state held by a data server on behalf of a metadata server\n   is bounded by the TRUST_STATEID expiry (see\n   {{sec-tight-coupling-lease}}).  An orphaned entry will\n   eventually expire even if the metadata server never returns.\n\n",
+      "Authorization lifetime:\n:  Trusted registrations obey the expiry and recovery requirements\n   of the trusted stateid binding. Backend-only authorization obeys\n   its control protocol. Loose coupling has no per-client registered\n   data-stateid lease: metadata-server lease expiry triggers recovery\n   at the metadata server, which MUST fence and drain obsolete data\n   access before custody transfer or conflicting access. None of\n   these events permits discarding unsettled chunk state.\n\n"
+    ],
+    [
+      ": a client whose stateid is revoked (lease expiry,\n  CB_LAYOUTRECALL timeout, explicit REVOKE_STATEID) is by\n  definition no longer authorized to speak to the data server.",
+      ": a failed client's data access is withdrawn through the selected\n  coupling model. Loose coupling requires synthetic-credential\n  fencing and the drain barrier in {{sec-Fencing-Clients}};\n  metadata-server lease expiry or layout recall alone does not\n  notify the data server or withdraw that access."
+    ],
+    [
+      "    owner on REVOKE_STATEID, and finally adopted by the repair",
+      "    owner after authorization withdrawal and drain, and finally adopted by the repair"
+    ],
+    [
+      "Owner:\n:  The data server MUST record the originating data authorization\n   stateid alongside each private successor and its chunk_owner4.\n   For trusted coupling, the record includes the immutable grant's\n   issuer, target client, principal, and client tag. It identifies\n   the original data grant, not an openowner or lockowner. Backend-only\n   coupling records the corresponding authorization context.\n\n",
+      "Owner:\n:  The data server MUST record an originating authorization context\n   alongside each private successor and its chunk_owner4. Trusted\n   coupling records the immutable grant's stateid, issuer, target\n   client, principal, and client tag. Backend-only coupling records\n   its corresponding authorization context.\n\n   For loose coupling, the context MUST distinguish the confirmed\n   data-server clientid and its incarnation, the credential used to\n   authorize the operation, and the file's synthetic-credential\n   fencing generation. The data server derives this context from\n   the session and its local file-access state; no new wire field\n   is needed. Anonymous stateid equality or a shared synthetic uid\n   MUST NOT make different clients the same private owner.\n   CHUNK_READ identifies the caller's context from its session and\n   credentials. A new clientid, server incarnation, or fencing\n   generation MUST NOT inherit private visibility or lifecycle\n   authority through numeric equality with an old context. Unless\n   the original context is provably recovered, access to its private\n   state requires the existing explicit repair/custody transition.\n\n"
+    ],
+    [
+      "No other\n   stateid gains that visibility merely by matching the principal,\n   client tag, or common layout state.",
+      "No other\n   authorization context gains that visibility merely by matching\n   an anonymous stateid, principal, client tag, or common layout state."
+    ],
+    [
+      "   back, or unlock another grant's private generation without the",
+      "   back, or unlock another context's private generation without the"
+    ],
+    [
+      "For private successors, the originating grant association in\n{{sec-system-model-retention-scope}} MUST survive to the same\ndurability floor, including issuer, token, principal, and client tag.",
+      "For private successors, the originating authorization context in\n{{sec-system-model-retention-scope}} MUST survive to the same\ndurability floor. This includes the trusted grant's issuer, token,\nprincipal, and client tag, or the loose context's client incarnation,\ncredential, and file fencing generation, as applicable."
+    ],
+    [
+      "All client CHUNK operations require an active flexible file v2\nlayout and its selected filehandle/data-stateid pair. Trusted entry\nadmission and recovery follow {{sec-tight-coupling-trust-gap}};\nauthorization-state loss can return NFS4ERR_TRUST_REQUIRED before\nany operation side effect. Known invalid, expired, or revoked grants\nreturn NFS4ERR_BAD_STATEID. Backend-only entries use their backend\nregistration and failure rules.\n\n",
+      "All client CHUNK operations require an active flexible file v2\nlayout and its selected filehandle/data-stateid pair. Admission\nfollows the selected coupling model:\n\n- Loose entries use the anonymous stateid. The data server MUST\n  check the synthetic credentials and file permissions before any\n  data or chunk-state access. CHUNK_READ, CHUNK_HEADER_READ, and\n  CHUNK_ERROR require read access; other client CHUNK operations\n  require write access. Missing trust registration is not an error\n  for this model, and NFS4ERR_TRUST_REQUIRED MUST NOT be returned.\n- Trusted entry admission and recovery follow\n  {{sec-tight-coupling-trust-gap}}. Authorization-state loss can\n  return NFS4ERR_TRUST_REQUIRED before any operation side effect;\n  known invalid, expired, or revoked grants return NFS4ERR_BAD_STATEID.\n- Backend-only entries use their backend authorization, registration,\n  and failure rules.\n\nAll models enforce owner/guard consistency, chunk lock and custody\nrules, and private visibility under the originating context in\n{{sec-system-model-retention-scope}}. An owner triple or writer tag\nis not a substitute for the selected model's access checks.\n\n"
+    ],
+    [
+      "Admission for CHUNK_COMMIT, including principal,\nmode, and missing-registration errors, follows\n{{sec-tight-coupling-trust-gap}} for trusted entries and the selected\nbackend protocol for backend-only entries.",
+      "Admission for CHUNK_COMMIT follows the selected coupling\nmodel and private-ownership rules in {{sec-new-ops}}."
+    ],
+    [
+      "Admission for CHUNK_FINALIZE, including principal,\nmode, and missing-registration errors, follows\n{{sec-tight-coupling-trust-gap}} for trusted entries and the selected\nbackend protocol for backend-only entries.",
+      "Admission for CHUNK_FINALIZE follows the selected coupling\nmodel and private-ownership rules in {{sec-new-ops}}."
+    ],
+    [
+      "Admission for CHUNK_READ, including principal,\nmode, and missing-registration errors, follows\n{{sec-tight-coupling-trust-gap}} for trusted entries and the selected\nbackend protocol for backend-only entries.",
+      "Admission for CHUNK_READ follows the selected coupling\nmodel and private-ownership rules in {{sec-new-ops}}."
+    ],
+    [
+      "Admission for CHUNK_ROLLBACK, including principal,\nmode, and missing-registration errors, follows\n{{sec-tight-coupling-trust-gap}} for trusted entries and the selected\nbackend protocol for backend-only entries.",
+      "Admission for CHUNK_ROLLBACK follows the selected coupling\nmodel and private-ownership rules in {{sec-new-ops}}."
+    ],
+    [
+      "Admission for CHUNK_WRITE, including principal,\nmode, and missing-registration errors, follows\n{{sec-tight-coupling-trust-gap}} for trusted entries and the selected\nbackend protocol for backend-only entries.",
+      "Admission for CHUNK_WRITE follows the selected coupling\nmodel and private-ownership rules in {{sec-new-ops}}."
+    ],
+    [
+      "value.  Because encodings that use CHUNK operations require\ntight coupling ({{sec-ff_device_addr4}}), the data server\nalways has an authoritative binding for this identity, from\nthe control protocol in use.  Under trusted stateid tight\ncoupling the metadata server registers it via tsa_client_id in\nTRUST_STATEID alongside the data authorization stateid, and the data server\nMUST compare cwa_client_id against the tsa_client_id recorded\nin its trust table for the presented data authorization stateid.  A data\nserver whose deployment uses a back-end control protocol\ninstead (FFV2_COUPLING_TIGHTLY_COUPLED without\nFFV2_COUPLING_TRUSTED_STATEID) MUST compare cwa_client_id\nagainst the identity that protocol bound to the presented\ndata authorization stateid.  Either way the data server MUST reject a\nmismatch with NFS4ERR_BAD_STATEID: a client that presents a\ncwa_client_id\ndifferent from its layout's ffv2m_client_id is spoofing\nanother writer's identity.  `cwa_client_id` MUST NOT be the\nreserved sentinels CHUNK_GUARD_CLIENT_ID_NONE or\nCHUNK_GUARD_CLIENT_ID_MDS (see {{sec-chunk_guard_none}} and\n{{sec-chunk_guard_mds}}); those sentinels are reserved for\ndata-server-observed cg_client_id values in chunk_guard4\nCAS state, not for use as a writer's own identity.\n",
+      "value. Under loose coupling, the data server checks synthetic\ncredentials and file access, and records the originating context\nin {{sec-system-model-retention-scope}}. Clients MUST use the\nmetadata-server-assigned tag; that tag does not independently\nauthenticate a loose caller.\n\nUnder trusted stateid coupling, the data server MUST compare\ncwa_client_id against tsa_client_id recorded for the presented\ndata authorization stateid. Under backend-only coupling, it MUST\ncompare against the identity that backend protocol bound to the\nstateid. A mismatch under either registered model MUST result in\nNFS4ERR_BAD_STATEID. In every model, cwa_client_id MUST NOT be\nCHUNK_GUARD_CLIENT_ID_NONE or CHUNK_GUARD_CLIENT_ID_MDS; those\nsentinels remain reserved for data-server-observed CAS state.\n"
+    ],
+    [
+      "CHUNK_LOCK_FLAGS_ADOPT is valid only when the caller has been\nselected as the repair actor for the range by the metadata server,\ntypically via CB_CHUNK_REPAIR.  A data\nserver that receives CHUNK_LOCK with the ADOPT flag from a client\nthat has not been so designated MAY reject the operation with\nNFS4ERR_ACCESS.  Because CHUNK_LOCK is a CHUNK operation and\nencodings that use CHUNK operations require tight coupling\n({{sec-ff_device_addr4}}), the metadata server coordinates the ADOPT designation and escrow identity through\nthe repair protocol. TRUST_STATEID registers data authorization; it\ndoes not carry a repair designation. A data server requiring an\nadditional authenticated actor-designation mapping obtains it through\nits backend control protocol. The grant alone cannot substitute for\nthat mapping or the escrow checks below; no loose coupling ADOPT path\nexists.\n\n",
+      "CHUNK_LOCK_FLAGS_ADOPT is valid only when the metadata server has\nselected the caller as repair actor for the range. Under tight\ncoupling, the data server applies its authenticated actor-designation\nmapping. TRUST_STATEID alone carries no repair designation.\nUnder loose coupling, the client MUST enforce the metadata server's\ndesignation, while the data server checks file access, the exact\nescrow identity and range, current issuer incarnation, and lock and\ncustody state. A client-presented writer tag is not authenticated\nproof of designation. All models require the escrow checks below.\n\nBefore displacing a failed writer, the metadata server MUST withdraw\nits mutation access and establish the selected model's drain barrier.\nFor loose coupling this is the synthetic-credential barrier in\n{{sec-Fencing-Clients}}. It MUST preserve existing locks and private\nstate and use CHUNK_ESCROW_INSTALL to establish named custody before\nADOPT. Neither fencing nor a client lease expiry unlocks the chunks.\nA new repair context gains private access only through that custody\ntransfer; ordinary anonymous-stateid requests do not inherit it.\n\n"
+    ],
+    [
+      "designation by the same coupling-model-dependent\nmechanism used for ADOPT above.",
+      "designation according to the selected coupling model as described\nfor ADOPT above. Under loose coupling, the client MUST enforce its\ndesignation and the data server MUST check file access and local\nlock/owner preconditions; prior mutation access MUST be fenced and\ndrained before the transfer."
+    ],
+    [
+      "   conditions in {{sec-v2-trusted-stateids}} before reassignment. A backend-only\n   cg_client_id MAY be reused after the prior holder's layout has\n   been fully returned or revoked under that backend's rules.",
+      "   conditions in {{sec-v2-trusted-stateids}} before reassignment.\n   Backend-only assignments follow their backend's withdrawal rules.\n   Under loose coupling, the prior layout MUST be returned or fenced\n   and drained. In every model, all private generations and custody\n   associated with the identifier MUST be settled before reuse."
+    ],
+    [
+      "   assignments follow their backend recovery rules. Reclaim cannot\n   make an old client tag identify two concurrently authorized clients.",
+      "   assignments follow their backend recovery rules. Loose assignments\n   MUST be recovered without aliasing active or unsettled owners, or\n   old access MUST be fenced and drained and its private state settled\n   before identifiers are reassigned. Reclaim cannot make an old client\n   tag identify two concurrently authorized clients."
+    ],
+    [
+      ":  Persists chunks and enforces trusted grants or the selected\n   backend authorization,",
+      ":  Persists chunks and enforces synthetic-credential file access,\n   trusted grants, or the selected backend authorization,"
+    ],
+    [
+      "Backend-only coupling follows its\ncontrol protocol while preserving the lock-continuity invariant in\n{{sec-system-model-consistency}}.",
+      "Backend-only coupling follows its control protocol. Loose coupling\nfences and drains obsolete credentials, retains held locks, and uses\nexplicit escrow installation and adoption. Every model preserves the\nlock-continuity invariant in {{sec-system-model-consistency}}."
+    ],
+    [
+      "- Loose entries use the anonymous stateid. The data server MUST\n  check",
+      "- Loose entries use the anonymous stateid and a deliberately\n  configured synthetic-credential file-access context. The data\n  server MUST check"
+    ],
+    [
+      "All models enforce owner/guard consistency, chunk lock and custody\nrules,",
+      "The data server MUST determine the permitted authorization model\nfrom its configured filehandle/access context. It MUST NOT fall back\nto anonymous or synthetic-credential access after a trusted or backend\nstateid fails validation. If a file is offered through multiple models,\nthe contexts MUST remain distinguishable so one model cannot bypass\nanother's admission checks.\n\nAll models enforce owner/guard consistency, chunk lock and custody\nrules,"
+    ],
+    [
+      "its control protocol while preserving\n{{sec-system-model-consistency}}. Trusted expiry does not release a\nheld lock merely because REVOKE_STATEID has not arrived.",
+      "its control protocol. Loose coupling preserves the lock through\ncredential fencing, drain, and explicit custody transfer. All models\npreserve {{sec-system-model-consistency}}. Neither trusted expiry nor\na data-session lease expiry releases a held lock or settles private\nstate merely because no control request has arrived."
+    ],
+    [
+      "Backend-only coupling follows its control protocol while preserving\nthe same chunk-lock continuity invariant. Timer expiration alone is\nnot a repair-completion event.",
+      "Backend-only coupling follows its control protocol. Loose coupling\nuses the synthetic-credential fence and drain barrier followed by\nexplicit escrow/repair settlement. All models preserve the same\nchunk-lock continuity invariant. Timer expiration alone is not a\nrepair-completion event."
+    ],
+    [
+      "   server eventually renews trust entries on reconnection; in\n   the interim, the data server returns NFS4ERR_DELAY for\n   affected stateids (see {{sec-tight-coupling-mds-crash}}).",
+      "   server follows the selected coupling model's recovery rules.\n   Trusted authorization loss follows {{sec-tight-coupling-trust-gap}};\n   loose access requires fencing and drain before recovery changes\n   custody or admits conflicting access. An unreachable device stays\n   excluded until safe reintroduction is possible."
+    ],
+    [
+      "issuer-owned custody created by trusted retirement",
+      "issuer-owned custody created by trusted retirement or\nloose synthetic-credential fencing"
+    ],
+    [
+      "no prior escrow identity. On trusted retirement it follows the\nunassigned-custody naming path in {{sec-tight-coupling-revocation}}.",
+      "no prior escrow identity. Trusted retirement and loose-credential\nfencing transfer it into durable unassigned issuer custody without\nunlocking. The metadata server enumerates and names that custody\nbefore adoption; see {{sec-CHUNK_ESCROW_ENUMERATE}} and\n{{sec-CHUNK_ESCROW_INSTALL}}."
+    ],
+    [
+      "Zero-valued inventory entries are returned only to a control clientid\nthat negotiated EXCHGID4_FLAG_USE_TRUST_STATEID. If unassigned custody\nexists in a requested nonempty inventory and that feature was not\nnegotiated, the data server MUST return NFS4ERR_NOTSUPP rather than\nan incomplete inventory. The ceea_maxcount zero capability probe\nstill returns its specified empty result.",
+      "A metadata server issuing CHUNK_ESCROW_ENUMERATE on a clientid with\nEXCHGID4_FLAG_USE_PNFS_CONTROL negotiated asserts support for this\ncustody inventory, including zero-valued unassigned entries. The\ndata server MUST include those entries under either coupling model;\nEXCHGID4_FLAG_USE_TRUST_STATEID is not required. The metadata server\nMUST NOT use a zero-valued inventory entry as a named escrow or\nadoption identity. The ceea_maxcount zero capability probe retains\nits specified empty result. Control-purpose and issuer checks apply\nbefore either a probe or inventory is processed."
+    ],
+    [
+      "for ADOPT above. Under loose coupling, the client MUST enforce its\ndesignation and the data server MUST check file access and local\nlock/owner preconditions; prior mutation access MUST be fenced and\ndrained before the transfer.",
+      "for ADOPT above. Loose clients MUST NOT request TAKEOVER; the data\nserver MUST reject that flag in a loose access context with\nNFS4ERR_NOTSUPP before changing any lock or private state. Loose\ncustody transfer uses the whole-file fence/drain, unassigned custody,\nCHUNK_ESCROW_INSTALL, and ADOPT sequence. TAKEOVER remains available\nunder trusted or backend-only coupling with its designation checks."
+    ],
+    [
+      "   authorize the operation, and the file's synthetic-credential\n   fencing generation. The data server derives this context from",
+      "   authorize the operation, and the file's synthetic-credential\n   fencing generation. The credential component is the stable\n   authorization identity: for AUTH_SYS, the effective uid and\n   normalized group identities used for access. RPC stamps, encoding\n   differences, connections, and transient authentication handles\n   MUST NOT create a new origin when that identity is unchanged.\n   The data server derives this context from"
+    ],
+    [
+      "The current lock holder at the moment of ADOPT MAY be:\n\n1. Another client whose stateid remains valid (for example, a\n   client that has stopped making progress but has not yet lost\n   its lease).  The prior owner's PENDING or FINALIZED shards\n   remain on disk until the new owner issues CHUNK_WRITE_REPAIR,\n   CHUNK_ROLLBACK, or CHUNK_COMMIT.\n\n2. The metadata server itself, acting through the\n   CHUNK_GUARD_CLIENT_ID_MDS escrow owner\n   ({{sec-chunk_guard_mds}}).  This occurs when the metadata\n   server has revoked the prior holder's stateid in a tightly\n   coupled deployment.\n\nIn either case, ADOPT's effect from the repair actor's\nperspective is the same: after the successful return the caller\nholds the lock and may drive the range to consistency.\n\n",
+      "At ADOPT, the covered range MUST be held in the named metadata-server\nescrow identified by cla_adopt, under the current authorized issuer\nincarnation. Custody can result from trusted retirement, backend\nwithdrawal, or loose fencing followed by CHUNK_ESCROW_INSTALL. The\nprior owner's retained PENDING and FINALIZED generations remain\nprotected until the repair actor explicitly settles them.\n\nADOPT MUST NOT displace a live client-held lock. Live-client handoff\nuses TAKEOVER where its coupling model permits it. After successful\nADOPT, the repair actor holds the lock and may inspect and settle the\ncovered private state under the explicit custody authorization.\n\n"
+    ],
+    [
+      "CHUNK_LOCK_FLAGS_ADOPT is the sole mechanism by which a chunk lock\ncan change hands without first being released.",
+      "The ADOPT and TAKEOVER transitions change lock ownership without\nfirst releasing it. Loose custody transfer uses ADOPT after the\nfencing and escrow installation described below."
+    ],
+    [
+      "-  Under AUTH_SYS with loose coupling, the residual risk is\n   essentially the pre-existing attack surface of NFSv3 writes:\n   any host that can reach the data server with a valid uid can\n   write nonsense to chunks that uid owns.  This is the Flex\n   Files v1 authorization model, which flexible file v2 layout inherits\n   without modification for this path.\n\n-  Under RPCSEC_GSS or TLS with mutual authentication, the\n   residual risk reduces to: only the authenticated client\n   can write nonsense into chunks it owns.  Cross-client\n   corruption is prevented because the data server verifies the\n   principal before accepting the write.  The remaining\n   exposure is at the client's own integrity: any deployment\n   that relies on data integrity above the wire MUST apply\n   application-level content validation.\n\n",
+      "-  Under AUTH_SYS with loose coupling, file access uses the\n   synthetic credentials. Clients enforce their layout-assigned\n   writer tags and repair designations. RPC-over-TLS can protect\n   the connection but does not authenticate those metadata-server\n   assignments or replace the cooperative client trust model.\n\n-  Under trusted or backend-only coupling, the data server enforces\n   that model's principal, grant, and writer-binding checks.\n   RPCSEC_GSS or TLS protection does not substitute for those\n   authorization checks. Applications requiring validation of\n   authorized writers' content still need application-level checks.\n\n"
+    ],
+    [
+      "step, and subsequent CHUNK_ESCROW_INSTALL,\nCHUNK_ESCROW_RELEASE, and CHUNK_ESCROW_ENUMERATE\noperations from the new epoch are accepted.",
+      "step, and subsequent CHUNK_ESCROW_INSTALL,\nCHUNK_ESCROW_RELEASE, and CHUNK_ESCROW_ENUMERATE\noperations from the new epoch are accepted.\n\nFor loose chunk-file fencing, successful TAKEOVER also binds the\ncaller's control clientid, within its authorized issuer scope, to\nthe accepted epoch and lease. The same-epoch renewal form can\nestablish or refresh that binding under its existing proof checks.\nEach metadata server incarnation MUST use distinct control client\nowners and clientids; a previous incarnation's sessions MUST NOT\nacquire a new epoch binding merely because their principal matches.\nAn epoch advance invalidates prior-epoch fencing bindings and MUST\nserialize with their in-flight fencing changes. A new control\nclientid requires a successful authenticated TAKEOVER or renewal\nbefore it can perform the custody-producing SETATTR fence. This\nbinding adds no field or operation; it supplies the incarnation\ncheck that SETATTR itself cannot carry. Escrow operations retain\ntheir explicit epoch fields and existing validation rules."
+    ],
+    [
+      "Returned by any of the CHUNK_ESCROW operations\n({{sec-CHUNK_ESCROW_INSTALL}},\n{{sec-CHUNK_ESCROW_RELEASE}},\n{{sec-CHUNK_ESCROW_ENUMERATE}}) when the requesting\nmetadata server presents an epoch value the data\nserver no longer accepts because a newer metadata-server\nincarnation has completed a\nCHUNK_ESCROW_TAKEOVER.\nThe metadata server that receives NFS4ERR_STALE_MDS_EPOCH\nhas been fenced from continued escrow operations on\nthis data server; it MUST NOT retry the operation\nunder the same epoch and MUST obtain a fresh\nincarnation-lease token and reissue via\nCHUNK_ESCROW_TAKEOVER before resuming.  CHUNK_ESCROW_TAKEOVER itself is\nnot subject to this rejection -- it is the recovery\npath out of an expired epoch and carries its own\ncompare-and-advance semantics per\n{{sec-CHUNK_ESCROW_TAKEOVER}}.\n\nNFS4ERR_STALE_MDS_EPOCH is distinct from\nNFS4ERR_ACCESS (credential-level failure) and from\nNFS4ERR_STALE_ESCROW (identity mismatch on a\nspecific escrow): the stale-epoch response fences\nthe presenter's entire escrow-control session, not\na single per-escrow operation.\n\n",
+      "Returned by CHUNK_ESCROW_INSTALL, CHUNK_ESCROW_RELEASE, or\nCHUNK_ESCROW_ENUMERATE when the supplied epoch is no longer current\nor its lease has expired, and by CHUNK_ESCROW_TAKEOVER when its epoch\ncompare fails. For the loose chunk-file SETATTR fence in\n{{sec-Fencing-Clients}}, it also reports an unbound, stale, or expired\ncontrol-clientid incarnation binding. The rejected request MUST NOT\nchange owner/group, locks, custody, or private data.\n\nA superseded incarnation MUST NOT retry the rejected operation using\nits old epoch. It requires a valid fresh incarnation-lease proof and\nsuccessful CHUNK_ESCROW_TAKEOVER before resuming. A legitimate current\nincarnation whose control clientid is unbound or whose lease expired\nMAY establish or refresh that binding through the existing same-epoch\nrenewal form, subject to its proof and authorization checks. The\nrejected operation MUST NOT be retried until the required takeover or\nrenewal succeeds. TAKEOVER itself remains exempt from the ongoing\nlease-expiry check because it is the recovery path; its authenticated\nproof and compare-and-advance checks still apply.\n\nThis error is distinct from NFS4ERR_ACCESS for failed authorization\nand NFS4ERR_STALE_ESCROW for a mismatched escrow identity. It reports\ninvalid incarnation authority for the request, rather than a missing\nindividual escrow. A successful renewal can restore an otherwise\ncurrent control client's fence binding without changing the epoch.\n\n"
+    ],
+    [
+      "| NFS4ERR_STALE_MDS_EPOCH          | CHUNK_ESCROW_INSTALL, CHUNK_ESCROW_RELEASE, CHUNK_ESCROW_ENUMERATE, CHUNK_ESCROW_TAKEOVER |",
+      "| NFS4ERR_STALE_MDS_EPOCH          | CHUNK_ESCROW_INSTALL, CHUNK_ESCROW_RELEASE, CHUNK_ESCROW_ENUMERATE, CHUNK_ESCROW_TAKEOVER, SETATTR (loose chunk-file fence) |"
+    ]
+  ],
+  "requirements": [
+    [
+      "server (in a tightly coupled deployment), or a proxy server;",
+      "server with the required client and repair capabilities, or a proxy server;"
+    ]
+  ]
+}

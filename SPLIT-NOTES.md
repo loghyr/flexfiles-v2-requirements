@@ -67,8 +67,8 @@ an implementation interoperability result or a fresh full protocol review.
 | Document | Pages |
 | --- | ---: |
 | Requirements and Rationale | 24 |
-| Layout | 89 |
-| Chunk Substrate and Operations | 189 |
+| Layout | 90 |
+| Chunk Substrate and Operations | 191 |
 | Encoding Framework and Registry | 12 |
 | Reed-Solomon Vandermonde | 10 |
 | Mojette Transform | 10 |
@@ -76,15 +76,15 @@ an implementation interoperability result or a fresh full protocol review.
 | REPLICATED | 5 |
 | XOR Parity | 7 |
 | Linux md RAID | 7 |
-| Ten extracted drafts | 358 |
+| Ten extracted drafts | 361 |
 | Trusted Stateids | 36 |
 | Proxy Server | 76 |
-| Delta Writes | 31 |
-| Complete family | 501 |
+| Delta Writes | 32 |
+| Complete family | 505 |
 
 These counts include front matter and references. Historical estimates
 understated the current chunk and escrow material. The layout/chunk
-review group is 278 pages; the encoding review group is 56 pages.
+review group is 281 pages; the encoding review group is 56 pages.
 
 ## Publication wording
 
@@ -183,7 +183,54 @@ and source checks pass, text/PDF pagination agrees, and all 278
 numbered rendered anchors match the extraction's section map.
 Independent migration review found no important remaining issue.
 
-Compared with the previous six-document split, Layout decreases by
-2 pages and Encoding Framework and Registry by 5 pages. Chunks gains
-1 page of reference overhead. The four new documents total 24 pages;
-the extracted family therefore increases from 340 to 358 pages.
+At completion of the encoding extraction, compared with the previous
+six-document split, Layout decreased by
+2 pages and Encoding Framework and Registry by 5 pages. Chunks gained
+1 page of reference overhead. The four new documents totaled 24 pages;
+the extracted family therefore increased from 340 to 358 pages.
+Subsequent protocol corrections are reflected in the current table.
+
+
+## Loose CHUNK authorization and recovery
+
+CHUNK capability requires NFSv4.2 and support for the required
+operations; it does not require tight coupling. The parent, Layout,
+Chunks, and Requirements now distinguish capability from authorization.
+The changes are normative corrections, recorded separately from
+editorial extraction changes in tools/loose-chunks-rewrites.json and
+SOURCE-MAP.json protocol_rewrites. The baseline revision and hashes
+remain unchanged. The family checker applies both recorded stages.
+
+Loose entries use configured synthetic credentials and anonymous
+stateids, without fallback from failed trusted/backend authorization.
+Private ownership records distinguish the data-server client
+incarnation, stable authorization identity, and persistent file fence
+generation. Writer tags are client-enforced names in this profile.
+Tag reuse waits for settlement; anonymous-stateid equality grants no
+private visibility or lifecycle authority.
+
+A chunk-file fence replaces both synthetic credentials atomically,
+retires the old file generation, drains admitted CHUNK operations,
+and transfers held locks to durable unassigned issuer custody without
+unlocking. The control clientid must be bound to the current unexpired
+issuer epoch by authenticated CHUNK_ESCROW_TAKEOVER or renewal.
+SETATTR rejects stale bindings and partial credential rotations before
+side effects. Escrow enumeration and installation expose and name that
+custody without requiring the trusted-stateid feature. Loose recovery
+uses ADOPT; TAKEOVER is rejected for loose data contexts.
+
+Delta Writes follows the same admission and ownership model. Recall,
+lease expiry, and credential replacement do not imply rollback.
+Recovery discovers unsettled generations through CHUNK_HEADER_READ,
+fences/drains obsolete writers, and uses explicit custody and
+settlement. Log disposal preserves information needed for coordinated
+recovery. Delta transport protection inherits the base profile and is
+recommended without an extension-specific mandatory profile.
+
+All changed documents build with matching RFC text/PDF counts. The
+ten-document extraction reproduces byte for byte, all 278 numbered
+rendered anchors agree, and all 664 sentinel XDR lines remain unchanged.
+No operation number, flag, field, or error value changes. SETATTR gains
+an explicit allowed use of the existing stale-epoch error for this
+chunk-file fence. These checks do not establish implementation
+interoperability.

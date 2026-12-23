@@ -238,7 +238,7 @@ range, reads the surviving shards, decodes through the
 erasure transform, writes the reconstructed shards via
 CHUNK_WRITE_REPAIR, and clears the errored state via
 CHUNK_REPAIRED.  The repair actor may be a client, a data
-server (in a tightly coupled deployment), or a proxy server;
+server with the required client and repair capabilities, or a proxy server;
 exactly one holds the chunk-range lock per repair episode
 so the data servers still do not coordinate among themselves.
 The repair-actor selection rule is given in

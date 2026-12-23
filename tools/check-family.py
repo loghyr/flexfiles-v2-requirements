@@ -65,6 +65,11 @@ def main():
   for oldtext,newtext in manifest.get('editorial_rewrites',[]):
    expected=expected.replace(oldtext,newtext)
   actual.append(next(repo.glob('draft-*.md')).read_text().split('--- middle\n',1)[1])
+ for kind in KINDS:
+  repo=args.root/('flexfiles-v2-'+kind+args.work_suffix)
+  manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
+  for oldtext,newtext in manifest.get('protocol_rewrites',[]):
+   expected=expected.replace(oldtext,newtext)
  actual.append((args.root/('flexfiles-v2-requirements'+args.work_suffix)/'DESIGN-NOTES.md').read_text())
  def paragraphs(text):
   return collections.Counter(normalize(x) for x in text.split('\n\n') if normalize(x))

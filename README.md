@@ -81,3 +81,8 @@ step.
 The source revision pins the original extraction baseline even after
 the parent working document changes. Publication-wording rules are
 recorded in each source map and in tools/publication-wording.json.
+
+Normative protocol corrections are recorded separately from extraction
+wording in `tools/loose-chunks-rewrites.json` and the source maps'
+`protocol_rewrites` entries. Regeneration and coverage checks apply
+those changes after the recorded editorial rewrites.
