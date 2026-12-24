@@ -17,8 +17,10 @@ The working base retains its original document identity.
 - Chunks: consistency model, chunk lifecycle, all 15 CHUNK and escrow
   operations, repair callback, errors, chunk data-file attribute,
   checksum and proof-profile registries, and their security rules.
-- Encoding Framework: composition, encoding comparison, registry
-  policy, and the initial assignment table.
+- Encoding Framework: generic encoding contracts, encoding comparison,
+  registry policy, and the initial assignment table. Mixing encodings
+  and the FFv2-specific profiles belong to Base; chunk segmentation
+  belongs to Chunks.
 - Reed-Solomon and Mojette: their current encoding specifications.
 - PASSTHROUGH, REPLICATED, XOR Parity, and Linux md RAID: one
   encoding specification per document. The existing Mojette document
@@ -32,12 +34,12 @@ not a claim of working-group consensus.
 
 ## Review and publication
 
-Requirements goes first. Layout and Chunks are one coordinated review
-group; Encoding Framework and the six encoding specifications are another.
-Each document can use a different IESG telechat. Necessary normative
-references currently connect all nine Standards Track split drafts
-into a single publication cluster. Separating that cluster requires
-additional dependency work; references have not been demoted to hide it.
+Requirements goes first. Base and Chunks are one coordinated review
+group; Registry and the six encoding specifications are another.
+The six planned tracks are Trusted Stateids, Requirements, encodings,
+core, Proxy Server, and Delta Writes. Base and Chunks are the only
+multi-document normative cycle. No encoding specification depends on
+a consuming protocol; core has no normative Proxy or Delta dependency.
 
 The proxy and delta-write companion sources cite the owning split
 specifications. The family link checker validates their recorded
@@ -279,14 +281,21 @@ set contains Base-10, Proxy-05, Delta-01, and ten new -00 documents.
 The separately named layout extraction candidate is retired and
 preserved as an archive, outside the active submission set.
 
-Base and Encoding Registry cite Proxy normatively where its layout
-shape, atomic transition commit, and mediation rules define required
-protocol behavior. Requirements' and Delta's background Proxy citations
-remain informative. The computed normative components are Trusted
-Stateids alone, Requirements alone, and one eleven-document component
-containing the remaining specifications. That component depends on
-Trusted Stateids. PUBLICATION-PLAN.json records every normative edge;
-PUBLICATION-PLAN.md records the proposed publication and review groups.
+Generic encoding contracts and registration policies are Registry-owned.
+Encoding definitions contain their transformations, canonical bytes,
+reconstruction conditions, and vectors. FFv2 profiles, error handling,
+and parameter carriage remain core-owned. Proxy-mediated layout shape
+and transition commit rules now reside in Proxy Server. The independent
+encoding migration is recorded in ENCODING-TRACK-MAP.json, with companion
+citation updates in COMPANION-SOURCE-MAP.json.
+
+The computed normative graph has twelve components: Base and Chunks
+form one two-document component; the other eleven documents are
+singletons. These components are not assigned RFC Editor cluster
+numbers. Six planned tracks organize review without manufacturing
+normative cycles. PUBLICATION-PLAN.json records every edge and
+PUBLICATION-PLAN.md explains the publication ordering.
+
 
 The numbered builds use the versions frozen in tools/family-versions.json.
 All family references identify those revisions and canonical Datatracker

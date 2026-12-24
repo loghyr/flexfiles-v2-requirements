@@ -22,23 +22,23 @@ It does not submit a draft or publish a website.
 
 ## Family and review sequence
 
-Requirements and Rationale goes first. Layout and Chunks form a
-coordinated review group. Encoding Framework and Registry and the
-individual encoding specifications form another. Documents may be
-scheduled on different IESG telechats. Actual normative references
-determine publication holds and can connect these editorial groups
-into a larger publication cluster.
+Requirements and Rationale goes first. Base and Chunks form one
+coordinated review group; Registry and the six encoding specifications
+form another. Trusted Stateids, Requirements, the encoding track,
+core, Proxy Server, and Delta Writes are six planned tracks. Normative
+references determine publication holds; the core can publish before
+the optional Proxy and Delta extensions.
 
 - [Requirements and Rationale for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-requirements)
 - [The Flexible File Version 2 Layout Type](https://github.com/ietf-wg-nfsv4/flexfiles-v2)
 - [Chunk Substrate and Operations for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-chunks)
-- [Encoding Framework and Registry for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-encoding-registry)
-- [Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-rs-vandermonde)
-- [Mojette Transform Encodings for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-mojette)
-- [PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-passthrough)
-- [REPLICATED Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-replicated)
-- [XOR Parity Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-xor-parity)
-- [Linux md RAID Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-linux-md-raid)
+- [Encoding Framework and Registry](https://github.com/loghyr/flexfiles-v2-encoding-registry)
+- [Reed-Solomon Vandermonde Encoding](https://github.com/loghyr/flexfiles-v2-rs-vandermonde)
+- [Mojette Transform Encodings](https://github.com/loghyr/flexfiles-v2-mojette)
+- [PASSTHROUGH Encoding](https://github.com/loghyr/flexfiles-v2-passthrough)
+- [REPLICATED Encoding](https://github.com/loghyr/flexfiles-v2-replicated)
+- [XOR Parity Encoding](https://github.com/loghyr/flexfiles-v2-xor-parity)
+- [Linux md RAID Encoding](https://github.com/loghyr/flexfiles-v2-linux-md-raid)
 - [pNFS Trusted Stateid Control Protocol](https://github.com/loghyr/trusted-stateids)
 
 The existing [proxy](https://github.com/ietf-wg-nfsv4/flexfiles-v2-proxy-server)
@@ -58,7 +58,8 @@ preserved. See [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Extraction validation
 
-With all ten repositories checked out as siblings, compare them
+With the ten split repositories and Proxy Server checked out as
+siblings, compare them
 with the recorded parent source:
 
 ```sh
@@ -77,7 +78,10 @@ material outside the proposed drafts.
 --source-revision c3bf1ac8c101` reproduces the
 extraction into ten sibling directories. It requires PyYAML and
 replaces the generated draft and source-map files; it is not a build
-step.
+step. Then run `python3 tools/sync-companions.py ..` to move the Proxy
+binding and refresh stable companion section citations. Both commands
+accept `--work-suffix` for isolated worktrees. The companion input
+commits are pinned in that tool so regeneration is repeatable.
 
 The source revision pins the original extraction baseline even after
 the parent working document changes. Publication-wording rules are
@@ -103,11 +107,14 @@ and Delta Writes repositories in addition to the ten split documents.
 
 The base remains draft-haynes-nfsv4-flexfiles-v2 and continues its
 revision history; the separate layout-named candidate is retired.
-Trusted Stateids and Requirements are independent publication groups.
-The base, Chunks, Registry, six encoding documents, Proxy, and Delta
-form one eleven-document normative dependency component. The versioned
-submission set and exact graph are recorded in the Requirements
-repository's PUBLICATION-PLAN.md and PUBLICATION-PLAN.json.
+The six planned tracks are Trusted Stateids; Requirements; Registry
+and six encoding specifications; Base and Chunks; Proxy Server; and
+Delta Writes. The encoding track is independent of the consuming
+protocols. Proxy and Delta depend on the core, without a dependency
+from core to either extension. Base and Chunks form the only
+multi-document normative cycle. Exact edges and submission versions
+are recorded in the Requirements repository's PUBLICATION-PLAN.md
+and PUBLICATION-PLAN.json.
 
 
 ## Numbered submission set

@@ -90,17 +90,33 @@ def main():
             visit(stem)
     trusted = 'draft-haynes-nfsv4-trusted-stateids'
     requirements = 'draft-haynes-nfsv4-flexfiles-v2-requirements'
-    rest = set(docs) - {trusted, requirements}
-    expected = {frozenset([trusted]), frozenset([requirements]), frozenset(rest)}
-    if {frozenset(group) for group in components} != expected:
-        errors.append('Normative components differ from the three planned publication groups')
+    base = 'draft-haynes-nfsv4-flexfiles-v2'
+    chunks = base + '-chunks'
+    proxy = base + '-proxy-server'
+    delta = base + '-delta-writes'
+    math = set(docs) - {trusted, requirements, base, chunks, proxy, delta}
+    groups = {'trusted-stateids': [trusted], 'requirements': [requirements],
+              'encodings': sorted(math), 'core': [base, chunks],
+              'proxy-server': [proxy], 'delta-writes': [delta]}
+    group_for = {stem: group for group, members in groups.items() for stem in members}
+    for component in components:
+        if len({group_for[stem] for stem in component}) != 1:
+            errors.append('Normative cycle crosses planned tracks: ' + ', '.join(component))
+    if frozenset([base, chunks]) not in {frozenset(group) for group in components}:
+        errors.append('Base and Chunks must be the core normative component')
     if graph[trusted] or graph[requirements]:
         errors.append('Trusted Stateids and Requirements must have no family normative dependencies')
+    for stem in math:
+        if set(graph[stem]) - math:
+            errors.append(stem + ': encoding specification depends on a consuming protocol')
+    for stem in (base, chunks):
+        if {proxy, delta} & set(graph[stem]):
+            errors.append(stem + ': core depends on an optional extension')
     if errors:
         print('\n'.join(errors))
         return 1
     plan = {'date': release['date'], 'documents': docs, 'normative_components': components,
-            'groups': {'trusted-stateids': [trusted], 'requirements': [requirements], 'flexfiles-v2': sorted(rest)}}
+            'groups': groups}
     if args.write:
         out = args.root / ('flexfiles-v2-requirements' + args.work_suffix)
         (out / 'PUBLICATION-PLAN.json').write_text(json.dumps(plan, indent=2) + '\n')
@@ -110,27 +126,44 @@ The base remains draft-haynes-nfsv4-flexfiles-v2 and continues at -10.
 The separate layout-named extraction candidate is retired. The earlier
 monolithic text is preserved in source history at c3bf1ac8c101.
 
-## Normative publication groups
+## Planned publication tracks
 
 1. Trusted Stateids: independent, with published RFC dependencies only.
 2. Requirements and Rationale: independent; family citations are informative.
-3. Base, Chunks, Registry, six encoding documents, Proxy, and Delta:
-   one eleven-document strongly connected component. It depends on
-   Trusted Stateids, which can publish first.
+3. Encoding Framework and Registry plus six encoding documents:
+   independent of the consuming protocols. Requirements is informative.
+4. Base FFv2 and Chunks: one two-document normative component. It
+   consumes Trusted Stateids and the encoding specifications.
+5. Proxy Server: depends on core; core does not depend on Proxy Server.
+6. Delta Writes: depends on core; core does not depend on Delta Writes.
 
-These are the author's planned publication groups, not assigned RFC
-Editor cluster numbers. The JSON records the exact normative edges.
+These are six author-planned tracks, not assigned RFC Editor cluster
+numbers or six required simultaneous publication sets. The JSON records
+the actual normative edges and strongly connected components. Registry
+and the algorithms do not acquire artificial normative cycles merely
+to keep them in one track. Initial assignment-table citations are
+informative; encoding specifications depend on Registry and on other
+encoding definitions only where their construction requires them.
 
 ```mermaid
 flowchart LR
   R[Requirements]
-  F[Base and ten companion documents] -->|normative dependency| T[Trusted Stateids]
+  C[Base and Chunks] --> T[Trusted Stateids]
+  C --> E[Registry and encoding specifications]
+  P[Proxy Server] --> C
+  D[Delta Writes] --> C
+  P --> T
+  D --> T
+  P --> E
+  D --> E
 ```
 
 Review staging retains the separate Requirements review, followed by
 Base and Chunks, Registry and the encoding specifications, and the
-Proxy/Delta companions. The publication component is tracked separately
-from these review groups.
+Proxy/Delta companions. One-way normative references can hold a dependent
+document until its prerequisite publishes; they do not force the
+prerequisite to wait for the dependent. Requirements may be reviewed
+first without forcing an otherwise independent document to wait for it.
 
 ## Submission versions
 
@@ -151,7 +184,8 @@ tools/publication-plan.py and check --check-next before preparing a
 new set. Update tools/family-versions.json for a subsequent release.
 '''
         (out / 'PUBLICATION-PLAN.md').write_text(text)
-    print('Verified 13 submission identities and three normative components: 1, 1, 11')
+    print('Verified 13 submission identities, six planned tracks, and ' + str(len(components)) +
+          ' normative components: ' + ', '.join(str(len(group)) for group in components))
     return 0
 
 

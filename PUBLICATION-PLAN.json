@@ -19,21 +19,20 @@
         "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid",
         "draft-haynes-nfsv4-flexfiles-v2-mojette",
         "draft-haynes-nfsv4-flexfiles-v2-passthrough",
-        "draft-haynes-nfsv4-flexfiles-v2-proxy-server",
         "draft-haynes-nfsv4-flexfiles-v2-replicated",
         "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
         "draft-haynes-nfsv4-flexfiles-v2-xor-parity",
         "draft-haynes-nfsv4-trusted-stateids"
       ],
-      "source_sha256": "280f39173cd5142cf859970ed0a2f328cbdef2fe0e673dda8f60e529740caa38",
-      "pages": 90
+      "source_sha256": "b025d14eb0e489ca36fb6e0113b6e82b7cd99882de0cc3f731079aff4deac7cf",
+      "pages": 97
     },
     "draft-haynes-nfsv4-flexfiles-v2-requirements": {
       "repository": "flexfiles-v2-requirements",
       "revision": "00",
       "category": "info",
       "normative_drafts": [],
-      "source_sha256": "0120565023ec444783e26d4c92167542963bb2ad79be44c7f452f0b050ae3268",
+      "source_sha256": "188979f9145ad71b3d833f7283b87b5e4378205792f24a9a53ff9b9a9b68bebe",
       "pages": 24
     },
     "draft-haynes-nfsv4-flexfiles-v2-chunks": {
@@ -42,44 +41,32 @@
       "category": "std",
       "normative_drafts": [
         "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-delta-writes",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
+        "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid",
         "draft-haynes-nfsv4-flexfiles-v2-mojette",
-        "draft-haynes-nfsv4-flexfiles-v2-passthrough",
-        "draft-haynes-nfsv4-flexfiles-v2-replicated",
+        "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
+        "draft-haynes-nfsv4-flexfiles-v2-xor-parity",
         "draft-haynes-nfsv4-trusted-stateids"
       ],
-      "source_sha256": "5af99363b13c4181c902ac7c2f1293628f1e1c52a7d9737c55e49f0118328076",
-      "pages": 190
+      "source_sha256": "e7a2c27e670e7ed5b7778a21973ba6048a9bfe2e31b61a43207459a7b4723fd9",
+      "pages": 192
     },
     "draft-haynes-nfsv4-flexfiles-v2-encoding-registry": {
       "repository": "flexfiles-v2-encoding-registry",
       "revision": "00",
       "category": "std",
-      "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
-        "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid",
-        "draft-haynes-nfsv4-flexfiles-v2-mojette",
-        "draft-haynes-nfsv4-flexfiles-v2-passthrough",
-        "draft-haynes-nfsv4-flexfiles-v2-proxy-server",
-        "draft-haynes-nfsv4-flexfiles-v2-replicated",
-        "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
-        "draft-haynes-nfsv4-flexfiles-v2-xor-parity"
-      ],
-      "source_sha256": "bea74ae870c95dc300b5fe83a730a442961d62550cd0fe7b1dbb385e9887f05f",
-      "pages": 12
+      "normative_drafts": [],
+      "source_sha256": "9244cda98ddb8e8d64ca12ffc768c7e6e36c666ef2beba5d2adaeb9d1542ceb1",
+      "pages": 8
     },
     "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde": {
       "repository": "flexfiles-v2-rs-vandermonde",
       "revision": "00",
       "category": "std",
       "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry"
       ],
-      "source_sha256": "5e11c10ba4dab861e90ff66efdbbaf4b56d0428692ec4068b3af67c2af8944fe",
+      "source_sha256": "cf07980fe9e7694c03b505498f6cc39be42f63bb0873ec7ba0f93b10509dceb2",
       "pages": 10
     },
     "draft-haynes-nfsv4-flexfiles-v2-mojette": {
@@ -87,11 +74,9 @@
       "revision": "00",
       "category": "std",
       "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry"
       ],
-      "source_sha256": "0b46d039643b39791ae955a5b3dbf860ba2e6c9cbde511ee6ae574536e38ee32",
+      "source_sha256": "c9761b83ba70e1e2097c660b69dfba0073f0374da1d9814ad5b7f337dfca7f6e",
       "pages": 10
     },
     "draft-haynes-nfsv4-flexfiles-v2-passthrough": {
@@ -99,37 +84,30 @@
       "revision": "00",
       "category": "std",
       "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
-        "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
-        "draft-haynes-nfsv4-flexfiles-v2-replicated"
+        "draft-haynes-nfsv4-flexfiles-v2-encoding-registry"
       ],
-      "source_sha256": "113b6fac976fe0fea4c7eb23b3b3f89f508a682ef3e0d5c39ae646ec4b059c52",
-      "pages": 5
+      "source_sha256": "db87f7a3ea59590c2821b1b439f5b2365d9512b1cda9223a9a95c9461987926c",
+      "pages": 4
     },
     "draft-haynes-nfsv4-flexfiles-v2-replicated": {
       "repository": "flexfiles-v2-replicated",
       "revision": "00",
       "category": "std",
       "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry"
       ],
-      "source_sha256": "f724908b31431f77a400b24a84713f414d863a1180cf9a3d5756682a2d087756",
-      "pages": 6
+      "source_sha256": "b393a0bc48c8a42bd4970fc83e19f83c87fa40c2af4233f9bd263baafccfd537",
+      "pages": 4
     },
     "draft-haynes-nfsv4-flexfiles-v2-xor-parity": {
       "repository": "flexfiles-v2-xor-parity",
       "revision": "00",
       "category": "std",
       "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
         "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde"
       ],
-      "source_sha256": "ab51a2d1c085f47612f33dba282c5919cfc13f64192d213d35c057e1ab1aa273",
+      "source_sha256": "e67920a24814632a02908da2d9f7ac94d980b89792694ac25c47799ed9904cff",
       "pages": 7
     },
     "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid": {
@@ -137,13 +115,11 @@
       "revision": "00",
       "category": "std",
       "normative_drafts": [
-        "draft-haynes-nfsv4-flexfiles-v2",
-        "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
         "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
         "draft-haynes-nfsv4-flexfiles-v2-xor-parity"
       ],
-      "source_sha256": "4d993bedaa852ab17667b1f6422a9961ae02b4a884b0741295223004dea47c68",
+      "source_sha256": "c7f450b0e13305ca31256148e3030c5e819f5be142d601ffa8928fad7a0fb958",
       "pages": 7
     },
     "draft-haynes-nfsv4-flexfiles-v2-proxy-server": {
@@ -155,10 +131,9 @@
         "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
         "draft-haynes-nfsv4-flexfiles-v2-passthrough",
-        "draft-haynes-nfsv4-flexfiles-v2-replicated",
         "draft-haynes-nfsv4-trusted-stateids"
       ],
-      "source_sha256": "e762017f599ce09482df6f9ab7ec3fa2d651bc66c27560e1a912724d5156eaaa",
+      "source_sha256": "6f8a0b9afa3a4f3b4a7e96309cb413d87c1ce8e45c372fcd60f874a5b888c055",
       "pages": 76
     },
     "draft-haynes-nfsv4-flexfiles-v2-delta-writes": {
@@ -170,31 +145,48 @@
         "draft-haynes-nfsv4-flexfiles-v2-chunks",
         "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
         "draft-haynes-nfsv4-flexfiles-v2-mojette",
-        "draft-haynes-nfsv4-flexfiles-v2-replicated",
         "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
         "draft-haynes-nfsv4-flexfiles-v2-xor-parity",
         "draft-haynes-nfsv4-trusted-stateids"
       ],
-      "source_sha256": "bcb99668ad1c8d7c4454e31a654dc5a91c7831356d62a9a64341f4f1d108cd69",
+      "source_sha256": "883b2cd75cba0ef05cd8c38d6bbb4d16c3d49a8ae9b38f55927fc3d80983e62f",
       "pages": 33
     }
   },
   "normative_components": [
     [
+      "draft-haynes-nfsv4-flexfiles-v2-encoding-registry"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-xor-parity"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-mojette"
+    ],
+    [
       "draft-haynes-nfsv4-trusted-stateids"
     ],
     [
+      "draft-haynes-nfsv4-flexfiles-v2-passthrough"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-replicated"
+    ],
+    [
       "draft-haynes-nfsv4-flexfiles-v2",
-      "draft-haynes-nfsv4-flexfiles-v2-chunks",
-      "draft-haynes-nfsv4-flexfiles-v2-delta-writes",
-      "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
-      "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid",
-      "draft-haynes-nfsv4-flexfiles-v2-mojette",
-      "draft-haynes-nfsv4-flexfiles-v2-passthrough",
-      "draft-haynes-nfsv4-flexfiles-v2-proxy-server",
-      "draft-haynes-nfsv4-flexfiles-v2-replicated",
-      "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
-      "draft-haynes-nfsv4-flexfiles-v2-xor-parity"
+      "draft-haynes-nfsv4-flexfiles-v2-chunks"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-delta-writes"
+    ],
+    [
+      "draft-haynes-nfsv4-flexfiles-v2-proxy-server"
     ],
     [
       "draft-haynes-nfsv4-flexfiles-v2-requirements"
@@ -207,18 +199,24 @@
     "requirements": [
       "draft-haynes-nfsv4-flexfiles-v2-requirements"
     ],
-    "flexfiles-v2": [
-      "draft-haynes-nfsv4-flexfiles-v2",
-      "draft-haynes-nfsv4-flexfiles-v2-chunks",
-      "draft-haynes-nfsv4-flexfiles-v2-delta-writes",
+    "encodings": [
       "draft-haynes-nfsv4-flexfiles-v2-encoding-registry",
       "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid",
       "draft-haynes-nfsv4-flexfiles-v2-mojette",
       "draft-haynes-nfsv4-flexfiles-v2-passthrough",
-      "draft-haynes-nfsv4-flexfiles-v2-proxy-server",
       "draft-haynes-nfsv4-flexfiles-v2-replicated",
       "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
       "draft-haynes-nfsv4-flexfiles-v2-xor-parity"
+    ],
+    "core": [
+      "draft-haynes-nfsv4-flexfiles-v2",
+      "draft-haynes-nfsv4-flexfiles-v2-chunks"
+    ],
+    "proxy-server": [
+      "draft-haynes-nfsv4-flexfiles-v2-proxy-server"
+    ],
+    "delta-writes": [
+      "draft-haynes-nfsv4-flexfiles-v2-delta-writes"
     ]
   }
 }

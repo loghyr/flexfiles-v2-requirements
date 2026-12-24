@@ -5,6 +5,7 @@ Run with SOURCE.md and DESTINATION_ROOT. Repository directories are created by
 this tool's caller. Source ownership is recorded before reference rewriting.
 """
 import argparse
+import importlib.util
 import collections
 import copy
 import hashlib
@@ -33,13 +34,13 @@ TITLES = {
  'requirements': 'Requirements and Rationale for the Flexible File Version 2 Layout Type',
  'layout': 'Parallel NFS (pNFS) Flexible File Layout Version 2',
  'chunks': 'Chunk Substrate and Operations for the Flexible File Version 2 Layout Type',
- 'encoding-registry': 'Encoding Framework and Registry for the Flexible File Version 2 Layout Type',
- 'rs-vandermonde': 'Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type',
- 'mojette': 'Mojette Transform Encodings for the Flexible File Version 2 Layout Type',
- 'passthrough': 'PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type',
- 'replicated': 'REPLICATED Encoding for the Flexible File Version 2 Layout Type',
- 'xor-parity': 'XOR Parity Encoding for the Flexible File Version 2 Layout Type',
- 'linux-md-raid': 'Linux md RAID Encoding for the Flexible File Version 2 Layout Type',
+ 'encoding-registry': 'Encoding Framework and Registry',
+ 'rs-vandermonde': 'Reed-Solomon Vandermonde Encoding',
+ 'mojette': 'Mojette Transform Encodings',
+ 'passthrough': 'PASSTHROUGH Encoding',
+ 'replicated': 'REPLICATED Encoding',
+ 'xor-parity': 'XOR Parity Encoding',
+ 'linux-md-raid': 'Linux md RAID Encoding',
 }
 ABBREVS = {'requirements':'Flexible File v2 Requirements', 'layout':'Flex File Layout v2',
  'chunks':'Flexible File v2 Chunks', 'encoding-registry':'Encoding Framework',
@@ -50,13 +51,13 @@ SCOPES = {
  'requirements': 'records the requirements, motivation, use cases, and design rationale for the Flexible File Version 2 Layout Type family',
  'layout': 'specifies the Flexible File Version 2 Layout Type, device addressing, coupling, and layout lifecycle',
  'chunks': 'specifies the chunk substrate, consistency model, data operations, escrow operations, repair callback, and integrity mechanisms used by the Flexible File Version 2 Layout Type',
- 'encoding-registry': 'specifies the encoding framework and registry, mixing of encoding types, and comparison of encodings for the Flexible File Version 2 Layout Type',
- 'rs-vandermonde': 'specifies the Reed-Solomon Vandermonde encoding for the Flexible File Version 2 Layout Type',
- 'mojette': 'specifies the systematic and non-systematic Mojette Transform encodings for the Flexible File Version 2 Layout Type',
- 'passthrough': 'specifies the PASSTHROUGH encoding for the Flexible File Version 2 Layout Type',
- 'replicated': 'specifies the REPLICATED encoding for the Flexible File Version 2 Layout Type',
- 'xor-parity': 'specifies the exclusive OR (XOR) parity encoding for the Flexible File Version 2 Layout Type',
- 'linux-md-raid': 'specifies the Linux md RAID encoding for the Flexible File Version 2 Layout Type',
+ 'encoding-registry': 'specifies an encoding identifier registry, common terminology, registration requirements, and comparisons of byte encodings',
+ 'rs-vandermonde': 'specifies the Reed-Solomon Vandermonde encoding on byte blocks',
+ 'mojette': 'specifies the systematic and non-systematic Mojette Transform encodings on byte blocks',
+ 'passthrough': 'specifies the PASSTHROUGH encoding on byte blocks',
+ 'replicated': 'specifies the REPLICATED encoding on byte blocks',
+ 'xor-parity': 'specifies the exclusive OR (XOR) parity encoding on byte blocks',
+ 'linux-md-raid': 'specifies the Linux md RAID encoding on byte blocks',
 }
 
 CONSISTENCY_SCOPE = (
@@ -296,6 +297,9 @@ def main():
   for old,new in changes:
    if old not in docs[k]:raise ValueError(('missing protocol source',k,old))
    docs[k]=docs[k].replace(old,new)
+ spec=importlib.util.spec_from_file_location('independent_codecs',Path(__file__).with_name('independent-codecs.py'))
+ independent=importlib.util.module_from_spec(spec);spec.loader.exec_module(independent)
+ track=independent.transform(docs,manifest)
  # Present the consistency boundary before protocol mechanisms. The
  # detailed discussion remains in Motivation, following this summary.
  for k in CORE_SCOPES:
@@ -393,7 +397,9 @@ def main():
    # Requirements records rationale; protocol dependencies retain their
    # own normative classification.
    if tag.endswith('-requirements'):normative=False
-   if tag=='I-D.haynes-nfsv4-flexfiles-v2-proxy-server' and k in ('layout','encoding-registry'):normative=True
+   if tag=='I-D.haynes-nfsv4-flexfiles-v2-proxy-server':normative=False
+   if tag=='I-D.haynes-nfsv4-flexfiles-v2-delta-writes' and k=='chunks':normative=False
+   if k=='encoding-registry' and family in ENCODINGS:normative=False
    stem=tag.replace('I-D.','draft-',1)
    if stem in release['revisions']:
     if definition is None:
@@ -417,6 +423,8 @@ def main():
   f['normative']={x:nf[x] for x in sorted(nf)};f['informative']={x:inf[x] for x in sorted(inf)}
   header=yaml.safe_dump(f,sort_keys=False,allow_unicode=False,width=75).replace('date: DATE','date: {DATE}')
   intro='--- abstract\n\nThis document '+SCOPES[k]+'.\nIt is part of a family of specifications extending Parallel NFS\n(pNFS), which separates metadata management from data access.\n\n--- note_Note_to_Readers\n\nThis is an individual submission and does not reflect Working Group\nconsensus. Source and discussion information appear above.\n\n--- middle\n\n'
+  if k in ('encoding-registry', *ENCODINGS):
+   intro=intro.replace('It is part of a family of specifications extending Parallel NFS\n(pNFS), which separates metadata management from data access.\n','')
   if k in CORE_SCOPES:
    intro=intro.replace('--- note_Note_to_Readers', CONSISTENCY_SCOPE+'\n--- note_Note_to_Readers',1)
   if k=='layout':
@@ -441,8 +449,11 @@ remain available in the draft archive and source history.
   (out/(draft(k)+'.md')).write_text(result)
   provenance={'source':'draft-haynes-nfsv4-flexfiles-v2.md','source_commit':'c3bf1ac8c101','source_sha256':hashlib.sha256(text.encode()).hexdigest(),'document':draft(k),'editorial_rewrites':editorial.get(k,[]),'publication_wording_rules':publication_rules,'sections':[m for m in manifest if m.get('owner') in (k,'all') or k in m.get('owners',[])]}
   if protocol.get(k):provenance['protocol_rewrites']=protocol[k]
+  provenance['independent_track_rewrites']=track['rewrites']
+  provenance['binding_moves']=track['moves']
   (out/'SOURCE-MAP.json').write_text(json.dumps(provenance,indent=2)+'\n')
  req=dest/(repo('requirements')+suffix)
+ (req/'ENCODING-TRACK-MAP.json').write_text(json.dumps(track,indent=2)+'\n')
  (req/'DESIGN-NOTES.md').write_text(('# Archived working-group concern notes\n\nHistorical author notes from the source draft; not part of the\nproposed Internet-Drafts and not a statement of working-group consensus.\n\n'+''.join(archive)).rstrip()+'\n')
  (req/'split-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
  print('Extracted',len(KINDS),'drafts;',len(manifest),'source sections accounted for')

@@ -1,0 +1,162 @@
+{
+  "proxy-server": {
+    "source_commit": "1e7396f9ae93",
+    "source_sha256": "e762017f599ce09482df6f9ab7ec3fa2d651bc66c27560e1a912724d5156eaaa",
+    "citation_updates": [
+      [
+        "{{Section 12.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 12.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 8.1.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 8.1.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 10.2.4 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 10.2.4 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 6 of I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}",
+        "{{Section 6 of I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 17 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 17 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 6.3 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 6.3 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 9 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 9 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 4.2 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 4.2 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 6.11.1 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 6.11.1 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 6.4 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 6.4 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 6.2 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 6.2 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 16 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 16 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 4.4.4 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 4.4.4 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 4.4.5 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 4.4.5 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 4.4.3 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 4.4.3 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-replicated}}",
+        "{{Section 19.3 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 5 of I-D.haynes-nfsv4-trusted-stateids}}",
+        "{{Section 5 of I-D.haynes-nfsv4-trusted-stateids}}"
+      ],
+      [
+        "{{Section 5.1 of I-D.haynes-nfsv4-trusted-stateids}}",
+        "{{Section 5.1 of I-D.haynes-nfsv4-trusted-stateids}}"
+      ],
+      [
+        "{{Section 5.5 of I-D.haynes-nfsv4-trusted-stateids}}",
+        "{{Section 5.5 of I-D.haynes-nfsv4-trusted-stateids}}"
+      ],
+      [
+        "{{Section 8.4 of I-D.haynes-nfsv4-trusted-stateids}}",
+        "{{Section 8.4 of I-D.haynes-nfsv4-trusted-stateids}}"
+      ]
+    ]
+  },
+  "delta-writes": {
+    "source_commit": "e1df442f9111",
+    "source_sha256": "bcb99668ad1c8d7c4454e31a654dc5a91c7831356d62a9a64341f4f1d108cd69",
+    "citation_updates": [
+      [
+        "{{Section 15.4 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 16.4 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 11.11 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 11.11 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 6.6 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}",
+        "{{Section 6.6 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}"
+      ],
+      [
+        "{{Section 6 of I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}",
+        "{{Section 6 of I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 6.1 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 6.1 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 4.2 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 4.2 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 6.2.1 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 6.2.1 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 19.1 of I-D.haynes-nfsv4-flexfiles-v2}}",
+        "{{Section 20.1 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-mojette}}",
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-mojette}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-replicated}}",
+        "{{Section 19.3 of I-D.haynes-nfsv4-flexfiles-v2}}"
+      ],
+      [
+        "{{Section 5 of I-D.haynes-nfsv4-flexfiles-v2-requirements}}",
+        "{{Section 5 of I-D.haynes-nfsv4-flexfiles-v2-requirements}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-rs-vandermonde}}",
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-rs-vandermonde}}"
+      ],
+      [
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-xor-parity}}",
+        "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-xor-parity}}"
+      ]
+    ]
+  }
+}

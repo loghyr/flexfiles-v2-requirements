@@ -61,7 +61,7 @@ informative:
     date: '2026-12-24'
     target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-delta-writes-01
   I-D.haynes-nfsv4-flexfiles-v2-linux-md-raid:
-    title: Linux md RAID Encoding for the Flexible File Version 2 Layout Type
+    title: Linux md RAID Encoding
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -71,8 +71,7 @@ informative:
     target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-linux-md-raid-00
     display: LINUX-MD
   I-D.haynes-nfsv4-flexfiles-v2-mojette:
-    title: Mojette Transform Encodings for the Flexible File Version 2 Layout
-      Type
+    title: Mojette Transform Encodings
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -333,6 +332,15 @@ existing NFSv4 locking primitives.
 
 #  Use Cases {#sec-use-cases}
 
+Deployments that use an XOR-based erasure encoding and
+expect frequent small edits from this workload class MAY
+additionally use the delta-write protocol defined in
+{{I-D.haynes-nfsv4-flexfiles-v2-delta-writes}}, which lets
+the client forward per-projection XOR deltas directly to
+each data server, avoiding client-side read-modify-write of
+the full stripe on the small-edit path.
+
+
 The protocol is designed around three workload classes.  The
 labels below reflect the relative frequency of each class in
 installations that choose flexible file v2 layout for its combination of
@@ -442,7 +450,7 @@ Coverage:
   implemented on both the client and the data server.
 
 - Per-chunk checksum integrity checking (see
-  {{Section 14.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}) is implemented end-to-end.
+  {{Section 15.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}) is implemented end-to-end.
 
 - Per-inode persistent storage of chunk state (PENDING /
   FINALIZED / COMMITTED) is implemented using write-temp /

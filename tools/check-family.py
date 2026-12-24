@@ -72,6 +72,13 @@ def main():
   manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
   for oldtext,newtext in manifest.get('protocol_rewrites',[]):
    expected=expected.replace(oldtext,newtext)
+ # Cross-owner rewrites form one ordered migration, not one application per
+ # document. Their destination text may now live in the Proxy companion.
+ manifest=json.loads((args.root/('flexfiles-v2-requirements'+args.work_suffix)/'SOURCE-MAP.json').read_text())
+ for oldtext,newtext in manifest.get('independent_track_rewrites',[]):
+  expected=expected.replace(oldtext,newtext)
+ companion=args.root/('flexfiles-v2-proxy-server'+args.work_suffix)/'draft-haynes-nfsv4-flexfiles-v2-proxy-server.md'
+ actual.append(companion.read_text().split('--- middle\n',1)[1])
  actual.append((args.root/('flexfiles-v2-requirements'+args.work_suffix)/'DESIGN-NOTES.md').read_text())
  def paragraphs(text):
   return collections.Counter(normalize(x) for x in text.split('\n\n') if normalize(x))

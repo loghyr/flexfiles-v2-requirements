@@ -169,9 +169,12 @@
   },
   {
     "heading": "Encoding Type Interoperability",
-    "owner": "layout",
     "level": 3,
-    "sha256": "f38418cb0239baa0e7ad24d249432327ccadb51a75c6fb3666c4a82317f32ac1"
+    "sha256": "f38418cb0239baa0e7ad24d249432327ccadb51a75c6fb3666c4a82317f32ac1",
+    "owners": [
+      "layout",
+      "encoding-registry"
+    ]
   },
   {
     "heading": "ffv2_layout4",
@@ -463,27 +466,39 @@
   },
   {
     "heading": "Mixing of Encoding Types",
-    "owner": "encoding-registry",
     "level": 2,
-    "sha256": "cbe3c27ed17a68ffd074e2c1ed558d93d43bd82ec38de159c3f2e7cb39ef137a"
+    "sha256": "cbe3c27ed17a68ffd074e2c1ed558d93d43bd82ec38de159c3f2e7cb39ef137a",
+    "owners": [
+      "layout",
+      "proxy-server"
+    ]
   },
   {
     "heading": "Steady-state heterogeneous mirrors",
-    "owner": "encoding-registry",
     "level": 3,
-    "sha256": "f70d763eea73b075f53ca74f8f1062848523a5fa20c77926e506903b8433a3ee"
+    "sha256": "f70d763eea73b075f53ca74f8f1062848523a5fa20c77926e506903b8433a3ee",
+    "owners": [
+      "layout",
+      "proxy-server"
+    ]
   },
   {
     "heading": "FFV2_ENCODING_PASSTHROUGH",
-    "owner": "passthrough",
     "level": 2,
-    "sha256": "4ec057ac72f35585097dfd6739062f8593f18bb0ab50929adfe575b9102412a0"
+    "sha256": "4ec057ac72f35585097dfd6739062f8593f18bb0ab50929adfe575b9102412a0",
+    "owners": [
+      "layout",
+      "passthrough"
+    ]
   },
   {
     "heading": "FFV2_ENCODING_REPLICATED",
-    "owner": "replicated",
     "level": 2,
-    "sha256": "64e4c9f4a47c49fc8933d3bae423a0165f576ec9f908ae34d08b66854637b9ab"
+    "sha256": "64e4c9f4a47c49fc8933d3bae423a0165f576ec9f908ae34d08b66854637b9ab",
+    "owners": [
+      "layout",
+      "replicated"
+    ]
   },
   {
     "heading": "FFV2_ENCODING_XOR_PARITY",
@@ -523,9 +538,12 @@
   },
   {
     "heading": "XOR_PARITY Shard Sizes",
-    "owner": "xor-parity",
     "level": 3,
-    "sha256": "2d783c8799cbb300656a8b9087e1b38ae77b2a2b7534d786d4c7987fb960d46f"
+    "sha256": "2d783c8799cbb300656a8b9087e1b38ae77b2a2b7534d786d4c7987fb960d46f",
+    "owners": [
+      "xor-parity",
+      "chunks"
+    ]
   },
   {
     "heading": "FFV2_ENCODING_LINUX_MD_RAID",
@@ -571,9 +589,12 @@
   },
   {
     "heading": "LINUX_MD_RAID Shard Sizes",
-    "owner": "linux-md-raid",
     "level": 3,
-    "sha256": "f10c55d56ce6d82834fb11d90a8991de921d7fc171cd4c92261d33aa02831efc"
+    "sha256": "f10c55d56ce6d82834fb11d90a8991de921d7fc171cd4c92261d33aa02831efc",
+    "owners": [
+      "linux-md-raid",
+      "chunks"
+    ]
   },
   {
     "heading": "Reed-Solomon Vandermonde Encoding (FFV2_ENCODING_RS_VANDERMONDE)",
@@ -655,9 +676,12 @@
   },
   {
     "heading": "RS Shard Sizes",
-    "owner": "rs-vandermonde",
     "level": 3,
-    "sha256": "96bb5c345ce121591a29c1192825dee11deb3ad4bc8dafd9b98b8ada759562a2"
+    "sha256": "96bb5c345ce121591a29c1192825dee11deb3ad4bc8dafd9b98b8ada759562a2",
+    "owners": [
+      "rs-vandermonde",
+      "chunks"
+    ]
   },
   {
     "heading": "Mojette Transform Encoding (FFV2_ENCODING_MOJETTE_SYSTEMATIC, FFV2_ENCODING_MOJETTE_NON_SYSTEMATIC)",
@@ -715,9 +739,12 @@
   },
   {
     "heading": "Mojette Shard Sizes and Layout",
-    "owner": "mojette",
     "level": 3,
-    "sha256": "20cd0411c6c7f0f3c3a09aa723af87db5091aac45433ff98562704c0b29f9beb"
+    "sha256": "20cd0411c6c7f0f3c3a09aa723af87db5091aac45433ff98562704c0b29f9beb",
+    "owners": [
+      "mojette",
+      "chunks"
+    ]
   },
   {
     "heading": "Comparison of Encoding Types",
