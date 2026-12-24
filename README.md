@@ -30,7 +30,7 @@ determine publication holds and can connect these editorial groups
 into a larger publication cluster.
 
 - [Requirements and Rationale for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-requirements)
-- [The Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-layout)
+- [The Flexible File Version 2 Layout Type](https://github.com/ietf-wg-nfsv4/flexfiles-v2)
 - [Chunk Substrate and Operations for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-chunks)
 - [Encoding Framework and Registry for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-encoding-registry)
 - [Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-rs-vandermonde)
@@ -97,3 +97,30 @@ python3 tools/check-family-links.py .. --rendered
 
 This check requires PyYAML and sibling Trusted Stateids, Proxy Server,
 and Delta Writes repositories in addition to the ten split documents.
+
+
+## Submission and publication identity
+
+The base remains draft-haynes-nfsv4-flexfiles-v2 and continues its
+revision history; the separate layout-named candidate is retired.
+Trusted Stateids and Requirements are independent publication groups.
+The base, Chunks, Registry, six encoding documents, Proxy, and Delta
+form one eleven-document normative dependency component. The versioned
+submission set and exact graph are recorded in the Requirements
+repository's PUBLICATION-PLAN.md and PUBLICATION-PLAN.json.
+
+
+## Numbered submission set
+
+The base keeps its historical name and revision sequence. The frozen
+versions and graph are in PUBLICATION-PLAN.md and PUBLICATION-PLAN.json.
+Before running make next across the active repositories, update and
+check tools/family-versions.json:
+
+```sh
+python3 tools/publication-plan.py .. --check-next --write
+```
+
+The monolithic extraction baseline remains c3bf1ac8c101. The generator
+and coverage checker default to that revision because the current base
+source now contains only the continuing layout core.

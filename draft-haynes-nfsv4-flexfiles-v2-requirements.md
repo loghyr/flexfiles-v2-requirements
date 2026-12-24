@@ -25,11 +25,21 @@ venue:
 author:
 - ins: T. Haynes
   name: Thomas Haynes
-  organization: Hammerspace
   email: loghyr@gmail.com
+  org: Hammerspace
 normative:
   RFC8881: null
 informative:
+  I-D.haynes-nfsv4-flexfiles-v2:
+    title: Parallel NFS (pNFS) Flexible File Layout Version 2
+    author:
+    - ins: T. Haynes
+      name: Thomas Haynes
+    seriesinfo:
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
+    display: BASE
   I-D.haynes-nfsv4-flexfiles-v2-chunks:
     title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
       Type
@@ -38,20 +48,18 @@ informative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-chunks
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
     display: CHUNKS
-  I-D.haynes-nfsv4-flexfiles-v2-delta-writes: null
-  I-D.haynes-nfsv4-flexfiles-v2-layout:
-    title: The Flexible File Version 2 Layout Type
+  I-D.haynes-nfsv4-flexfiles-v2-delta-writes:
+    title: Delta-Write Extension for the Flexible File Version 2 Layout Type
     author:
     - ins: T. Haynes
       name: Thomas Haynes
     seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-layout-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-layout
-    display: LAYOUT
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-delta-writes-01
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-delta-writes-01
   I-D.haynes-nfsv4-flexfiles-v2-linux-md-raid:
     title: Linux md RAID Encoding for the Flexible File Version 2 Layout Type
     author:
@@ -59,8 +67,8 @@ informative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-linux-md-raid-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-linux-md-raid
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-linux-md-raid-00
     display: LINUX-MD
   I-D.haynes-nfsv4-flexfiles-v2-mojette:
     title: Mojette Transform Encodings for the Flexible File Version 2 Layout
@@ -70,8 +78,8 @@ informative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-mojette-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-mojette
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-mojette-00
     display: MOJETTE
   LINUX-RAID6:
     title: Linux kernel software RAID (md/raid6) -- lib/raid6
@@ -223,7 +231,7 @@ unchanged.  No data server needs to consult its peers;
 the CAS is local.  The cost on the metadata server is
 bounded by the 12-byte cohort header per CHUNK_WRITE
 plus a 32-bit per-layout client identifier
-({{Section 10.2 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}, {{Section 6.9 of I-D.haynes-nfsv4-flexfiles-v2-layout}}).
+({{Section 10.2 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}, {{Section 6.9 of I-D.haynes-nfsv4-flexfiles-v2}}).
 Independent collisions on different chunks resolve
 independently; there is no file-wide lock and no global
 ordering across writes.
@@ -283,14 +291,14 @@ data server, a checksum algorithm, or a file-attribute
 representation on the data server.  Different
 implementations resolve these choices differently and
 remain conformant.  TRUST_STATEID
-({{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2-layout}}) is one such control
+({{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2}}) is one such control
 protocol used by the layout binding; storage devices with
 their own established control protocols are conformant
 without implementing it.  The tagged checksum4
 ({{Section 10.7 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}) lets the metadata server pick any
 registered checksum algorithm per file.  The
 authorization-outcome parity rule
-({{Section 4.3 of I-D.haynes-nfsv4-flexfiles-v2-layout}}) lets data servers that do not
+({{Section 4.3 of I-D.haynes-nfsv4-flexfiles-v2}}) lets data servers that do not
 expose a POSIX file namespace satisfy the tight coupling
 requirements without materializing POSIX uid/gid bits.
 

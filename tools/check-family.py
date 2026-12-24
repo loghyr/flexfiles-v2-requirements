@@ -25,7 +25,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('root',type=Path);ap.add_argument('--source',type=Path,required=True)
  ap.add_argument('--work-suffix',default='')
- ap.add_argument('--source-revision',help='read the recorded parent revision with git show')
+ ap.add_argument('--source-revision',default='c3bf1ac8c101',help='read the recorded monolithic revision with git show')
  args=ap.parse_args()
  source=args.source.read_text()
  if args.source_revision:
@@ -33,7 +33,7 @@ def main():
  rules=json.loads(Path(__file__).with_name('publication-wording.json').read_text())
  combined=collections.Counter(); errors=[];total=0
  for kind in KINDS:
-  name='flexfiles-v2-'+kind;repo=args.root/(name+args.work_suffix)
+  name='flexfiles-v2' if kind=='layout' else 'flexfiles-v2-'+kind;repo=args.root/(name+args.work_suffix)
   draft=repo/('draft-haynes-nfsv4-'+name+'.md');s=draft.read_text()
   manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
   if hashlib.sha256(source.encode()).hexdigest()!=manifest['source_sha256']:
@@ -60,13 +60,15 @@ def main():
  expected=source.split('--- middle\n',1)[1]
  actual=[]
  for kind in KINDS:
-  repo=args.root/('flexfiles-v2-'+kind+args.work_suffix)
+  name='flexfiles-v2' if kind=='layout' else 'flexfiles-v2-'+kind
+  repo=args.root/(name+args.work_suffix)
   manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
   for oldtext,newtext in manifest.get('editorial_rewrites',[]):
    expected=expected.replace(oldtext,newtext)
   actual.append(next(repo.glob('draft-*.md')).read_text().split('--- middle\n',1)[1])
  for kind in KINDS:
-  repo=args.root/('flexfiles-v2-'+kind+args.work_suffix)
+  name='flexfiles-v2' if kind=='layout' else 'flexfiles-v2-'+kind
+  repo=args.root/(name+args.work_suffix)
   manifest=json.loads((repo/'SOURCE-MAP.json').read_text())
   for oldtext,newtext in manifest.get('protocol_rewrites',[]):
    expected=expected.replace(oldtext,newtext)

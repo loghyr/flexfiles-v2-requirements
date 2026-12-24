@@ -3,15 +3,15 @@
 The author requested this extraction on 2026-12-23. It uses the current
 flexible file v2 layout source at commit c3bf1ac8c101, rather than the
 older extracted draft files. SOURCE-MAP.json records source hashes,
-section ownership, and editorial ownership rewrites. The parent remains
-available for comparison.
+section ownership, and editorial ownership rewrites. The original monolithic text remains available in Git history.
+The working base retains its original document identity.
 
 ## Document ownership
 
 - Requirements: motivation, use cases, design rationale, implementation
   appendix, and full acknowledgments. Family references are informative
   so that this document can advance first.
-- Layout: coupling and the trusted stateid v2 binding, addressing,
+- Base (draft-haynes-nfsv4-flexfiles-v2): coupling and the trusted stateid v2 binding, addressing,
   layout XDR and lifecycle, striping, mirroring, layout security,
   and layout-related registrations.
 - Chunks: consistency model, chunk lifecycle, all 15 CHUNK and escrow
@@ -41,8 +41,9 @@ additional dependency work; references have not been demoted to hide it.
 
 The proxy and delta-write companion sources cite the owning split
 specifications. The family link checker validates their recorded
-owner anchors and section citations. The parent remains available for
-comparison and has not been retired or replaced on Datatracker.
+owner anchors and section citations. The continuing base keeps its original name and revision history;
+the monolithic text remains in source history. No replacement draft
+identity is submitted for the base.
 Creating author GitHub repositories does not adopt or submit drafts.
 
 ## Validation
@@ -68,13 +69,13 @@ an implementation interoperability result or a fresh full protocol review.
 | Document | Pages |
 | --- | ---: |
 | Requirements and Rationale | 24 |
-| Layout | 90 |
-| Chunk Substrate and Operations | 191 |
+| Continuing base | 90 |
+| Chunk Substrate and Operations | 190 |
 | Encoding Framework and Registry | 12 |
 | Reed-Solomon Vandermonde | 10 |
 | Mojette Transform | 10 |
 | PASSTHROUGH | 5 |
-| REPLICATED | 5 |
+| REPLICATED | 6 |
 | XOR Parity | 7 |
 | Linux md RAID | 7 |
 | Ten extracted drafts | 361 |
@@ -268,3 +269,28 @@ Delta Writes at 33 pages. All 13 active documents pass the rendered
 family citation check (347 citations), and both companion XDR extracts
 are unchanged. Independent source review found no important remaining
 citation or associated stateid-prose migration issue.
+
+
+## Submission continuity and publication groups
+
+The author elected to retain draft-haynes-nfsv4-flexfiles-v2 as the
+reduced base and continue its existing revision sequence. The release
+set contains Base-10, Proxy-05, Delta-01, and ten new -00 documents.
+The separately named layout extraction candidate is retired and
+preserved as an archive, outside the active submission set.
+
+Base and Encoding Registry cite Proxy normatively where its layout
+shape, atomic transition commit, and mediation rules define required
+protocol behavior. Requirements' and Delta's background Proxy citations
+remain informative. The computed normative components are Trusted
+Stateids alone, Requirements alone, and one eleven-document component
+containing the remaining specifications. That component depends on
+Trusted Stateids. PUBLICATION-PLAN.json records every normative edge;
+PUBLICATION-PLAN.md records the proposed publication and review groups.
+
+The numbered builds use the versions frozen in tools/family-versions.json.
+All family references identify those revisions and canonical Datatracker
+URLs, which become available after author submission. This build does
+not upload drafts or create publication tags. All original wire
+assignments and extracted XDR are retained. Earlier monolithic content
+is available through commit c3bf1ac8c101 and the published draft history.

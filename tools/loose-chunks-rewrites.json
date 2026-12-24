@@ -60,7 +60,7 @@
     ],
     [
       "           server under tight coupling, or a proxy server).",
-      "           server with the required repair capabilities, or a proxy server)."
+      "           server with the required repair capabilities, or a\n           proxy server)."
     ],
     [
       "Lease bound:\n:  All state held by a data server on behalf of a metadata server\n   is bounded by the TRUST_STATEID expiry (see\n   {{sec-tight-coupling-lease}}).  An orphaned entry will\n   eventually expire even if the metadata server never returns.\n\n",

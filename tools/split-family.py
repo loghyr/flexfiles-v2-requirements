@@ -31,7 +31,7 @@ VALUES = {
 }
 TITLES = {
  'requirements': 'Requirements and Rationale for the Flexible File Version 2 Layout Type',
- 'layout': 'The Flexible File Version 2 Layout Type',
+ 'layout': 'Parallel NFS (pNFS) Flexible File Layout Version 2',
  'chunks': 'Chunk Substrate and Operations for the Flexible File Version 2 Layout Type',
  'encoding-registry': 'Encoding Framework and Registry for the Flexible File Version 2 Layout Type',
  'rs-vandermonde': 'Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type',
@@ -41,7 +41,7 @@ TITLES = {
  'xor-parity': 'XOR Parity Encoding for the Flexible File Version 2 Layout Type',
  'linux-md-raid': 'Linux md RAID Encoding for the Flexible File Version 2 Layout Type',
 }
-ABBREVS = {'requirements':'Flexible File v2 Requirements', 'layout':'Flexible File v2 Layout',
+ABBREVS = {'requirements':'Flexible File v2 Requirements', 'layout':'Flex File Layout v2',
  'chunks':'Flexible File v2 Chunks', 'encoding-registry':'Encoding Framework',
  'rs-vandermonde':'RS Vandermonde Encoding', 'mojette':'Mojette Encodings',
  'passthrough':'PASSTHROUGH Encoding', 'replicated':'REPLICATED Encoding',
@@ -88,7 +88,7 @@ BENCHMARK_COMMENT = (
 BENCHMARK_CONTEXT = 'choice to client-side erasure coding.  '+BENCHMARK_CLAIM
 BENCHMARK_REPLACEMENT = 'choice to client-side erasure coding.\n\n'+BENCHMARK_COMMENT
 
-def repo(k): return 'flexfiles-v2-' + k
+def repo(k): return 'flexfiles-v2' if k == 'layout' else 'flexfiles-v2-' + k
 
 def draft(k): return 'draft-haynes-nfsv4-' + repo(k)
 
@@ -112,12 +112,13 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('source',type=Path);parser.add_argument('destination',type=Path)
  parser.add_argument('--work-suffix',default='')
- parser.add_argument('--source-revision',help='read the recorded parent revision with git show')
+ parser.add_argument('--source-revision',default='c3bf1ac8c101',help='read the recorded monolithic revision with git show')
  args=parser.parse_args();source=args.source;dest=args.destination;suffix=args.work_suffix
  text=source.read_text()
  if args.source_revision:
   text=subprocess.check_output(['git','show',args.source_revision+':'+source.name],cwd=source.parent,text=True)
  publication_rules=json.loads(Path(__file__).with_name('publication-wording.json').read_text())
+ release=json.loads(Path(__file__).with_name('family-versions.json').read_text())
  front_raw,body=text.split('--- abstract\n',1)
  front=yaml.safe_load(front_raw[4:].replace('date: {DATE}', 'date: CURRENT'))
  middle=text.split('--- middle\n',1)[1].replace('--- back\n','')
@@ -378,7 +379,7 @@ def main():
    family=next((v for v in KINDS if tag==ref(v)),None)
    if family:
     definition={'title':TITLES[family],'author':[{'ins':'T. Haynes','name':'Thomas Haynes'}], 'seriesinfo':{'Internet-Draft':draft(family)+'-00'}, 'date':'2026-12-23', 'target':'https://github.com/loghyr/'+repo(family)}
-   if family:definition['display']={'requirements':'REQUIREMENTS','layout':'LAYOUT','chunks':'CHUNKS','encoding-registry':'ENCODINGS','rs-vandermonde':'RS','mojette':'MOJETTE','passthrough':'PASSTHROUGH','replicated':'REPLICATED','xor-parity':'XOR','linux-md-raid':'LINUX-MD'}[family]
+   if family:definition['display']={'requirements':'REQUIREMENTS','layout':'BASE','chunks':'CHUNKS','encoding-registry':'ENCODINGS','rs-vandermonde':'RS','mojette':'MOJETTE','passthrough':'PASSTHROUGH','replicated':'REPLICATED','xor-parity':'XOR','linux-md-raid':'LINUX-MD'}[family]
    if tag=='I-D.haynes-nfsv4-trusted-stateids':
     definition=copy.deepcopy(definition)
     definition['target']='https://github.com/loghyr/trusted-stateids'
@@ -389,18 +390,49 @@ def main():
    # The layout still requires NFSv3 access and COMMIT semantics even
    # though the PASSTHROUGH encoding definition has moved.
    if tag=='RFC1813' and k=='layout':normative=True
-   # Non-normative discussion of the proxy and implementation experience.
-   if tag.endswith('-requirements') or tag.endswith('-proxy-server'):normative=False
+   # Requirements records rationale; protocol dependencies retain their
+   # own normative classification.
+   if tag.endswith('-requirements'):normative=False
+   if tag=='I-D.haynes-nfsv4-flexfiles-v2-proxy-server' and k in ('layout','encoding-registry'):normative=True
+   stem=tag.replace('I-D.','draft-',1)
+   if stem in release['revisions']:
+    if definition is None:
+     title='Proxy-Driven Server for Flexible Files Version 2' if tag.endswith('-proxy-server') else 'Delta-Write Extension for the Flexible File Version 2 Layout Type'
+     definition={'title':title,'author':[{'ins':'T. Haynes','name':'Thomas Haynes'}]}
+    definition=copy.deepcopy(definition)
+    version=stem+'-'+release['revisions'][stem]
+    definition['seriesinfo']={'Internet-Draft':version}
+    definition['date']=release['date']
+    definition['target']='https://datatracker.ietf.org/doc/html/'+version
    (nf if normative else inf)[tag]=definition
   f=copy.deepcopy(front)
   f.update(title=TITLES[k],abbrev=ABBREVS[k],docname=draft(k)+'-latest',category='info' if k=='requirements' else 'std',consensus=False,submissiontype='IETF',area='Web and Internet Transport',date='DATE')
   f['venue']['github']='loghyr/'+repo(k)
+  if k=='layout':
+   f['venue']['github']='ietf-wg-nfsv4/flexfiles-v2'
+   f['consensus']=front.get('consensus',False)
   f['venue'].pop('latest',None)
+  for author in f.get('author',[]):
+   if 'organization' in author:author['org']=author.pop('organization')
   f['normative']={x:nf[x] for x in sorted(nf)};f['informative']={x:inf[x] for x in sorted(inf)}
   header=yaml.safe_dump(f,sort_keys=False,allow_unicode=False,width=75).replace('date: DATE','date: {DATE}')
   intro='--- abstract\n\nThis document '+SCOPES[k]+'.\nIt is part of a family of specifications extending Parallel NFS\n(pNFS), which separates metadata management from data access.\n\n--- note_Note_to_Readers\n\nThis is an individual submission and does not reflect Working Group\nconsensus. Source and discussion information appear above.\n\n--- middle\n\n'
   if k in CORE_SCOPES:
    intro=intro.replace('--- note_Note_to_Readers', CONSISTENCY_SCOPE+'\n--- note_Note_to_Readers',1)
+  if k=='layout':
+   note='''# Document Split {#sec-document-split}
+{:numbered="false" removeInRFC="true"}
+
+This document continues draft-haynes-nfsv4-flexfiles-v2 and its
+revision history. Revision -10 retains the layout type, device
+addressing, coupling bindings, striping, and layout lifecycle.
+Requirements, the trusted stateid control protocol, chunk substrate,
+encoding framework and registry, and individual encoding definitions
+are specified in companion documents. Earlier monolithic revisions
+remain available in the draft archive and source history.
+
+'''
+   docs[k]=docs[k].replace('# Acknowledgments',note+'# Acknowledgments',1)
   out=dest/(repo(k)+suffix);out.mkdir(exist_ok=True)
   # Trim existing source trailing whitespace without changing code tokens.
   result='---\n'+header+'\n'+intro+re.sub(r'\{\{[?!]([^{}]+)\}\}',r'{{\1}}',docs[k])

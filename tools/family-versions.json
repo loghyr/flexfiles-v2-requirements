@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "revisions": {
+    "draft-haynes-nfsv4-trusted-stateids": "00",
+    "draft-haynes-nfsv4-flexfiles-v2": "10",
+    "draft-haynes-nfsv4-flexfiles-v2-requirements": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-chunks": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-encoding-registry": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-mojette": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-passthrough": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-replicated": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-xor-parity": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid": "00",
+    "draft-haynes-nfsv4-flexfiles-v2-proxy-server": "05",
+    "draft-haynes-nfsv4-flexfiles-v2-delta-writes": "01"
+  }
+}

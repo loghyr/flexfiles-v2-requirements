@@ -27,7 +27,8 @@ def main():
     docs = {}
     errors = []
     for kind in kinds:
-        name = 'trusted-stateids' if kind == 'trusted-stateids' else 'flexfiles-v2-' + kind
+        name = split.repo(kind) if kind in split.KINDS else (
+            'trusted-stateids' if kind == 'trusted-stateids' else 'flexfiles-v2-' + kind)
         directory = args.root / (name + args.work_suffix)
         if kind == 'trusted-stateids' and not directory.exists():
             directory = args.root / name
@@ -75,8 +76,8 @@ def main():
                     errors.append(path.name + ': target absent from HTML ' + token)
         if re.search(r'\{\{I-D\.[^{}]+\}\},\s*sec-[\w-]+', body):
             errors.append(path.name + ': raw external source-anchor pseudo-citation')
-        if re.search(r'I-D\.haynes-nfsv4-flexfiles-v2(?![-\w])', body):
-            errors.append(path.name + ': citation still names the retained parent')
+        if 'I-D.haynes-nfsv4-flexfiles-v2-layout' in body:
+            errors.append(path.name + ': citation still names the retired layout candidate')
         record = path.parent / 'CROSS-REFERENCES.json'
         if record.exists():
             for entry in json.loads(record.read_text())['targets']:
