@@ -307,6 +307,13 @@ def main():
   for old,new in changes:
    if old not in docs[k]:raise ValueError(('missing binding correction source',k,old))
    docs[k]=docs[k].replace(old,new)
+ # Implementation feedback can clarify the extracted protocol independently
+ # of the ownership migration. Keep those changes replayable and explicit.
+ implementation=json.loads(Path(__file__).with_name('implementation-clarifications.json').read_text())
+ for k,changes in implementation.items():
+  for old,new in changes:
+   if old not in docs[k]:raise ValueError(('missing implementation clarification source',k,old))
+   docs[k]=docs[k].replace(old,new)
  # Present the consistency boundary before protocol mechanisms. The
  # detailed discussion remains in Motivation, following this summary.
  for k in CORE_SCOPES:
@@ -459,6 +466,7 @@ remain available in the draft archive and source history.
   provenance['independent_track_rewrites']=track['rewrites']
   provenance['binding_moves']=track['moves']
   if binding_protocol.get(k):provenance['binding_protocol_rewrites']=binding_protocol[k]
+  if implementation.get(k):provenance['implementation_rewrites']=implementation[k]
   (out/'SOURCE-MAP.json').write_text(json.dumps(provenance,indent=2)+'\n')
  req=dest/(repo('requirements')+suffix)
  (req/'ENCODING-TRACK-MAP.json').write_text(json.dumps(track,indent=2)+'\n')

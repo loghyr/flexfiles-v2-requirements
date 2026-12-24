@@ -94,6 +94,9 @@ those changes after the recorded editorial rewrites. Corrections to
 relocated encoding bindings are recorded in
 `tools/encoding-binding-corrections.json` and the source maps'
 `binding_protocol_rewrites`, applied after the ownership migration.
+Implementation-experience clarifications are recorded in
+`tools/implementation-clarifications.json` and replayed as
+`implementation_rewrites` in the affected document's source map.
 
 Check cross-document citations, companion owner-anchor records, and
 rendered section targets across the split family and companions:
