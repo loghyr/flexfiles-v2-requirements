@@ -38,7 +38,12 @@ flowchart LR
 
 Review staging retains the separate Requirements review, followed by
 Base and Chunks, Registry and the encoding specifications, and the
-Proxy/Delta companions. One-way normative references can hold a dependent
+Proxy/Delta companions. Base and Chunks can be considered on separate
+IESG telechats; their circular references require coordinated RFC
+publication, not approval on the same telechat. Their combined page
+count is not a mandatory single-telechat review load.
+
+One-way normative references can hold a dependent
 document until its prerequisite publishes; they do not force the
 prerequisite to wait for the dependent. Requirements may be reviewed
 first without forcing an otherwise independent document to wait for it.

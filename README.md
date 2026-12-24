@@ -90,7 +90,10 @@ recorded in each source map and in tools/publication-wording.json.
 Normative protocol corrections are recorded separately from extraction
 wording in `tools/loose-chunks-rewrites.json` and the source maps'
 `protocol_rewrites` entries. Regeneration and coverage checks apply
-those changes after the recorded editorial rewrites.
+those changes after the recorded editorial rewrites. Corrections to
+relocated encoding bindings are recorded in
+`tools/encoding-binding-corrections.json` and the source maps'
+`binding_protocol_rewrites`, applied after the ownership migration.
 
 Check cross-document citations, companion owner-anchor records, and
 rendered section targets across the split family and companions:

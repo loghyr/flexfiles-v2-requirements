@@ -38,7 +38,9 @@ Requirements goes first. Base and Chunks are one coordinated review
 group; Registry and the six encoding specifications are another.
 The six planned tracks are Trusted Stateids, Requirements, encodings,
 core, Proxy Server, and Delta Writes. Base and Chunks are the only
-multi-document normative cycle. No encoding specification depends on
+multi-document normative cycle. They may be considered on separate
+IESG telechats and wait for coordinated RFC publication; their combined
+page count does not imply a single telechat. No encoding specification depends on
 a consuming protocol; core has no normative Proxy or Delta dependency.
 
 The proxy and delta-write companion sources cite the owning split
@@ -296,6 +298,13 @@ numbers. Six planned tracks organize review without manufacturing
 normative cycles. PUBLICATION-PLAN.json records every edge and
 PUBLICATION-PLAN.md explains the publication ordering.
 
+
+The Mojette chunk-sizing binding also corrects a pre-existing mismatch:
+CHUNK_READ offsets are chunk indices, not byte offsets. Ordinary
+short-read/EOF behavior applies at a projection's end; reading beyond
+that end alone does not establish payload loss. This is recorded as a
+protocol correction in the migration ledger. Encoding mathematics,
+canonical shard bytes, vectors, and all wire assignments are unchanged.
 
 The numbered builds use the versions frozen in tools/family-versions.json.
 All family references identify those revisions and canonical Datatracker

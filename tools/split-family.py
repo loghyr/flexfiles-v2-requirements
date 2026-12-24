@@ -300,6 +300,13 @@ def main():
  spec=importlib.util.spec_from_file_location('independent_codecs',Path(__file__).with_name('independent-codecs.py'))
  independent=importlib.util.module_from_spec(spec);spec.loader.exec_module(independent)
  track=independent.transform(docs,manifest)
+ # Corrections to relocated consuming-protocol bindings are a separately
+ # recorded change after the ownership migration.
+ binding_protocol=json.loads(Path(__file__).with_name('encoding-binding-corrections.json').read_text())
+ for k,changes in binding_protocol.items():
+  for old,new in changes:
+   if old not in docs[k]:raise ValueError(('missing binding correction source',k,old))
+   docs[k]=docs[k].replace(old,new)
  # Present the consistency boundary before protocol mechanisms. The
  # detailed discussion remains in Motivation, following this summary.
  for k in CORE_SCOPES:
@@ -451,6 +458,7 @@ remain available in the draft archive and source history.
   if protocol.get(k):provenance['protocol_rewrites']=protocol[k]
   provenance['independent_track_rewrites']=track['rewrites']
   provenance['binding_moves']=track['moves']
+  if binding_protocol.get(k):provenance['binding_protocol_rewrites']=binding_protocol[k]
   (out/'SOURCE-MAP.json').write_text(json.dumps(provenance,indent=2)+'\n')
  req=dest/(repo('requirements')+suffix)
  (req/'ENCODING-TRACK-MAP.json').write_text(json.dumps(track,indent=2)+'\n')

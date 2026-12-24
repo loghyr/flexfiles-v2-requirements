@@ -77,6 +77,11 @@ def main():
  manifest=json.loads((args.root/('flexfiles-v2-requirements'+args.work_suffix)/'SOURCE-MAP.json').read_text())
  for oldtext,newtext in manifest.get('independent_track_rewrites',[]):
   expected=expected.replace(oldtext,newtext)
+ for kind in KINDS:
+  name='flexfiles-v2' if kind=='layout' else 'flexfiles-v2-'+kind
+  manifest=json.loads((args.root/(name+args.work_suffix)/'SOURCE-MAP.json').read_text())
+  for oldtext,newtext in manifest.get('binding_protocol_rewrites',[]):
+   expected=expected.replace(oldtext,newtext)
  companion=args.root/('flexfiles-v2-proxy-server'+args.work_suffix)/'draft-haynes-nfsv4-flexfiles-v2-proxy-server.md'
  actual.append(companion.read_text().split('--- middle\n',1)[1])
  actual.append((args.root/('flexfiles-v2-requirements'+args.work_suffix)/'DESIGN-NOTES.md').read_text())
