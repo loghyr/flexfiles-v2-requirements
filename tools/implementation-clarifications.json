@@ -119,6 +119,58 @@
     [
       " | NFS4ERR_ENCODING_NOT_SUPPORTED     | CB_CHUNK_REPAIR, LAYOUTGET  |",
       " | NFS4ERR_REP_TOO_BIG | CHUNK_COMMIT, CHUNK_FINALIZE, CHUNK_HEADER_READ, CHUNK_READ, CHUNK_ROLLBACK, CHUNK_WRITE, CHUNK_WRITE_REPAIR |\n | NFS4ERR_ENCODING_NOT_SUPPORTED     | CB_CHUNK_REPAIR, LAYOUTGET  |"
+    ],
+    [
+      "cardinality follows each operation's definition, including its\npermitted empty checksum array.",
+      "cardinality follows each operation's definition, including its\npermitted empty checksum array.\n\nThe nominal chunk payload size in cwa_chunk_size or cwra_chunk_size\nMUST be at least one byte and MUST NOT exceed CHUNK_MAX_PAYLOAD_BYTES.\nThe metadata server MUST choose new chunk-file geometries within this\nrange. The bound applies to the nominal payload size used for chunk\nindexing, even when the request carries only a shorter final chunk.\nIt does not constrain an implementation's physical record size,\nmetadata overhead, or on-disk layout.\n\nA data server MUST reject an out-of-range nominal chunk size with\nNFS4ERR_INVAL before chunk-count arithmetic, allocation, or mutation.\nSuch rejection MUST leave any existing file's bytes, nominal chunk\nsize, and chunk-coordinate mapping unchanged. Retaining a file with\nan older, larger nominal chunk size does not permit that size in a\nnew CHUNK_WRITE or CHUNK_WRITE_REPAIR request. An implementation\nMUST NOT silently resize or reinterpret an existing file to satisfy\nthis bound; a change of its chunk geometry requires an explicit\nmigration."
+    ],
+    [
+      "the session's negotiated `ca_maxresponsesize` ({{Section 18.36 of\nRFC8881}});",
+      "the session's negotiated `ca_maxresponsesize` ({{Section 18.36 of\nRFC8881}}) and that its aggregate chunk payload does not exceed\nCHUNK_MAX_PAYLOAD_BYTES;"
+    ],
+    [
+      "they return NFS4ERR_REP_TOO_BIG. The client splits a batch when\nmultiple entries exceed the available response budget.",
+      "they return NFS4ERR_REP_TOO_BIG. In this document, that status also\nreports a first outstanding chunk that cannot be represented within\nthe protocol's CHUNK_MAX_PAYLOAD_BYTES ceiling, even when the session\ncould accept a larger response. Increasing the session budget does\nnot remove this protocol ceiling. The client splits a batch when\nmultiple entries exceed either response bound."
+    ],
+    [
+      "CHUNK_MAX_* bound, NFS4ERR_REP_TOO_BIG when the response would\nexceed the session-negotiated ca_maxresponsesize\n({{Section 18.36 of RFC8881}}), or NFS4ERR_DELAY when the data",
+      "CHUNK_MAX_* bound, NFS4ERR_REP_TOO_BIG when the response would\nexceed the session-negotiated ca_maxresponsesize\n({{Section 18.36 of RFC8881}}) or protocol reply-payload ceiling,\nor NFS4ERR_DELAY when the data"
+    ],
+    [
+      "For a positive cra_count before EOF, a response-size limit can be\nsatisfied by returning a shorter prefix that fits within the available\nsession response budget, including RPC and COMPOUND overhead. If even\none otherwise valid entry cannot fit, the data server MUST return\nNFS4ERR_REP_TOO_BIG as the top-level operation status, with the void\nerror arm. It MUST NOT substitute zero-length non-EOF success for this\ncapacity error. Reducing cra_count cannot solve a single-entry limit;\nthe client needs a COMPOUND or session with more response budget.",
+      "For a positive cra_count before EOF, the server can satisfy a\nresponse-size limit by returning a shorter contiguous prefix. Both\nthe aggregate cr_chunk bytes and the entire reply must fit the\nprotocol payload ceiling and available session budget, respectively.\nSession accounting includes RPC and COMPOUND overhead. If the first\noutstanding otherwise valid entry cannot fit even in a reply\ncontaining only that entry, the data server MUST return\nNFS4ERR_REP_TOO_BIG as the top-level operation status, with the void\nerror arm. It MUST NOT substitute zero-length non-EOF success for\nthis capacity error.\n\nReducing cra_count cannot solve a single-entry limit. A session\nlimit requires a COMPOUND or session with more response budget; an\nentry exceeding CHUNK_MAX_PAYLOAD_BYTES requires a different chunk\ngeometry. A retained older file can still supply entries that fit\nboth bounds without changing its stored geometry."
+    ],
+    [
+      "There is no persisted generation checksum to validate for this hole.",
+      "There is no persisted generation checksum to validate for this hole.\n\nA retained older file can have a nominal chunk size above\nCHUNK_MAX_PAYLOAD_BYTES. Its synthetic hole still represents the\nentire nominal chunk, so the server MUST NOT shorten that zero-filled\npayload, change its reported length, or report EOF to make it fit.\nThe server MAY first return a fitting prefix before that position.\nWhen the unrepresentable hole is the first outstanding entry, it\nMUST return operation-wide NFS4ERR_REP_TOO_BIG with the void error\narm. This response does not classify the stored data as lost or\ncorrupt and MUST NOT rewrite its bytes or chunk geometry."
+    ],
+    [
+      "NFS4ERR_REP_TOO_BIG:\n:  even one otherwise valid chunk result cannot fit within the\n   available session response budget. The operation returns no\n   per-chunk results; see {{sec-chunk-op-bounds}}.",
+      "NFS4ERR_REP_TOO_BIG:\n:  the first outstanding otherwise valid chunk result cannot fit\n   within the protocol reply-payload ceiling or available session\n   response budget. This includes an oversized synthetic hole in a\n   retained older file. The operation returns no per-chunk results;\n   see {{sec-chunk-op-bounds}}."
+    ],
+    [
+      "cwra_chunk_size:\n:  the nominal chunk size of the reconstructed payload,\n   in bytes.",
+      "cwra_chunk_size:\n:  the nominal chunk size of the reconstructed payload, in bytes.\n   It follows the range and pre-mutation validation rules in\n   {{sec-chunk-op-bounds}}, even for a short final chunk."
+    ],
+    [
+      "payload is ceil(len(cwa_chunks) / cwa_chunk_size).",
+      "payload is ceil(len(cwa_chunks) / cwa_chunk_size). The data server\nvalidates the nominal chunk size under {{sec-chunk-op-bounds}}\nbefore performing this arithmetic, including for an empty payload."
+    ],
+    [
+      " | CHUNK_WRITE        | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_CHUNK_GUARDED, NFS4ERR_CHUNK_LOCKED, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_WRITE        | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_CHUNK_GUARDED, NFS4ERR_CHUNK_LOCKED, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_INVAL, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | CHUNK_WRITE_REPAIR | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_WRITE_REPAIR | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_INVAL, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      "NFS4ERR_NOTSUPP:\n:  the data server does not implement CHUNK_WRITE.\n",
+      "NFS4ERR_INVAL:\n:  an argument is invalid, including an out-of-range nominal chunk\n   size under {{sec-chunk-op-bounds}}. That size failure is an\n   operation-wide rejection before mutation.\n\nNFS4ERR_NOTSUPP:\n:  the data server does not implement CHUNK_WRITE.\n"
+    ],
+    [
+      "NFS4ERR_NOTSUPP:\n:  the data server does not implement\n   CHUNK_WRITE_REPAIR.\n",
+      "NFS4ERR_INVAL:\n:  an argument is invalid, including an out-of-range nominal chunk\n   size under {{sec-chunk-op-bounds}}. That size failure is an\n   operation-wide rejection before mutation.\n\nNFS4ERR_NOTSUPP:\n:  the data server does not implement\n   CHUNK_WRITE_REPAIR.\n"
     ]
   ]
 }
