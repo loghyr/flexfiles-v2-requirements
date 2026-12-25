@@ -59,6 +59,10 @@
     [
       "  |         co_id: 0               |\n  |     cr_payload_id: 1           |",
       "  |         co_id: 0               |\n  |     cr_payload_id: 0           |"
+    ],
+    [
+      "`CHUNK_MAX_OWNERS_PER_OP`, and `CHUNK_MAX_STATUS_PER_OP` bound\nthe co-indexed result and argument arrays with matching\ncardinality; each MUST equal the request's chunk count on\nsuccess, and MUST be present with the requested cardinality on\nfailures for positional correlation.",
+      "`CHUNK_MAX_OWNERS_PER_OP`, and `CHUNK_MAX_STATUS_PER_OP` bound\nthe applicable per-chunk argument and result arrays. Argument-array\ncardinality follows each operation's definition, including its\npermitted empty checksum array.\n\nFor operations whose NFS4_OK result contains one outcome per requested\nchunk, every co-indexed result array MUST contain one entry for every\nrequested chunk. This includes entries whose per-chunk status reports\na failure. A count of successfully processed chunks, such as cwr_count,\ndoes not shorten those arrays. Read operations retain their specified\nreturned-count and end-of-file rules.\n\nThe result union's top-level status selects the reply arm. When the\nselected arm is void, the server MUST encode no operation-specific\nresult fields after that status. There are no arrays or encoded\nzero-length array counts in that arm. The full-cardinality requirement\napplies to per-chunk failures within an NFS4_OK reply, not to a\nwhole-operation error selecting a void arm.\n\nAn error arm that explicitly carries a result retains that result;\nfor example, NFS4ERR_CHUNK_LOCKED in CHUNK_LOCK carries clr_owner.\nThe separate per-range response contract of CB_CHUNK_REPAIR is\nspecified in {{sec-CB_CHUNK_REPAIR}}."
     ]
   ]
 }
