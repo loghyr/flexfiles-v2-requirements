@@ -75,6 +75,50 @@
     [
       "mutation.\n\nOn receiving any of these rejections, a client that wishes to",
       "mutation.\n\nThis short-processing prohibition does not apply to CHUNK_READ.\nIts short-prefix and client-continuation rules are specified in\n{{sec-CHUNK_READ}}.\n\nOn receiving any of these rejections, a client that wishes to"
+    ],
+    [
+      "NFS4ERR_TOOSMALL and MUST NOT partially process the request.  The\nclient is expected to split the request across multiple compounds when\neither bound is reached.",
+      "NFS4ERR_REP_TOO_BIG and MUST NOT partially process the request.\nThe size calculation includes the whole COMPOUND reply and its RPC\nand COMPOUND overhead, as specified in {{Section 2.10.6.4 of RFC8881}}.\nRead operations can instead return a permitted short prefix when\nthat prefix fits. If even one otherwise valid entry cannot fit,\nthey return NFS4ERR_REP_TOO_BIG. The client splits a batch when\nmultiple entries exceed the available response budget."
+    ],
+    [
+      "CHUNK_MAX_* bound, NFS4ERR_TOOSMALL when the response would",
+      "CHUNK_MAX_* bound, NFS4ERR_REP_TOO_BIG when the response would"
+    ],
+    [
+      "normal session sequencing for a new request, not replay of the\ncompleted request.",
+      "normal session sequencing for a new request, not replay of the\ncompleted request.\n\nFor a positive cra_count before EOF, a response-size limit can be\nsatisfied by returning a shorter prefix that fits within the available\nsession response budget, including RPC and COMPOUND overhead. If even\none otherwise valid entry cannot fit, the data server MUST return\nNFS4ERR_REP_TOO_BIG as the top-level operation status, with the void\nerror arm. It MUST NOT substitute zero-length non-EOF success for this\ncapacity error. Reducing cra_count cannot solve a single-entry limit;\nthe client needs a COMPOUND or session with more response budget."
+    ],
+    [
+      "NFS4ERR_NOTSUPP:\n:  the data server does not implement CHUNK_READ.\n",
+      "NFS4ERR_NOTSUPP:\n:  the data server does not implement CHUNK_READ.\n\nNFS4ERR_REP_TOO_BIG:\n:  even one otherwise valid chunk result cannot fit within the\n   available session response budget. The operation returns no\n   per-chunk results; see {{sec-chunk-op-bounds}}.\n"
+    ],
+    [
+      " | CHUNK_COMMIT       | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_INVAL, NFS4ERR_IO, NFS4ERR_NOTSUPP, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_COMMIT       | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_INVAL, NFS4ERR_IO, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | CHUNK_FINALIZE     | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_INVAL, NFS4ERR_IO, NFS4ERR_NOTSUPP, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_FINALIZE     | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_INVAL, NFS4ERR_IO, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | CHUNK_READ         | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOTSUPP, NFS4ERR_PAYLOAD_LOST, NFS4ERR_PAYLOAD_NOT_ATOMIC, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_READ         | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOTSUPP, NFS4ERR_PAYLOAD_LOST, NFS4ERR_PAYLOAD_NOT_ATOMIC, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | CHUNK_ROLLBACK     | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_INVAL, NFS4ERR_NOTSUPP, NFS4ERR_NO_PREDECESSOR, NFS4ERR_SERVERFAULT, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_ROLLBACK     | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_INVAL, NFS4ERR_NOTSUPP, NFS4ERR_NO_PREDECESSOR, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | CHUNK_WRITE        | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_CHUNK_GUARDED, NFS4ERR_CHUNK_LOCKED, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_WRITE        | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_CHUNK_GUARDED, NFS4ERR_CHUNK_LOCKED, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | CHUNK_WRITE_REPAIR | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |",
+      " | CHUNK_WRITE_REPAIR | NFS4_OK, NFS4ERR_ACCESS, NFS4ERR_BADXDR, NFS4ERR_BAD_STATEID, NFS4ERR_DELAY, NFS4ERR_FHEXPIRED, NFS4ERR_IO, NFS4ERR_NOSPC, NFS4ERR_NOTSUPP, NFS4ERR_REP_TOO_BIG, NFS4ERR_SERVERFAULT, NFS4ERR_STALE, NFS4ERR_TRUST_REQUIRED |"
+    ],
+    [
+      " | NFS4ERR_ENCODING_NOT_SUPPORTED     | CB_CHUNK_REPAIR, LAYOUTGET  |",
+      " | NFS4ERR_REP_TOO_BIG | CHUNK_COMMIT, CHUNK_FINALIZE, CHUNK_HEADER_READ, CHUNK_READ, CHUNK_ROLLBACK, CHUNK_WRITE, CHUNK_WRITE_REPAIR |\n | NFS4ERR_ENCODING_NOT_SUPPORTED     | CB_CHUNK_REPAIR, LAYOUTGET  |"
     ]
   ]
 }
