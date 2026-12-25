@@ -171,6 +171,46 @@
     [
       "NFS4ERR_NOTSUPP:\n:  the data server does not implement\n   CHUNK_WRITE_REPAIR.\n",
       "NFS4ERR_INVAL:\n:  an argument is invalid, including an out-of-range nominal chunk\n   size under {{sec-chunk-op-bounds}}. That size failure is an\n   operation-wide rejection before mutation.\n\nNFS4ERR_NOTSUPP:\n:  the data server does not implement\n   CHUNK_WRITE_REPAIR.\n"
+    ],
+    [
+      "In all situations the data server MAY choose to write\nfewer chunks than the client requested; the client must be\nprepared to handle a short write and reissue CHUNK_WRITE\nfor the remaining chunks.",
+      "For an NFS4_OK operation result, the data server MUST evaluate every\nrequested chunk and return full co-indexed cwr_block_status,\ncwr_block_activated, and cwr_owners arrays. Each array has one entry\nper requested chunk, including rejected chunks. The data server MUST\nNOT omit a suffix at its discretion. Operation-wide rejections follow\n{{sec-chunk-op-bounds}} and the result union's selected error arm."
+    ],
+    [
+      "cwr_count:\n:  the number of chunks the data server successfully\n   accepted.  Chunks that failed their guard check, checksum\n   check, or any other local precondition do not\n   contribute to cwr_count.",
+      "cwr_count:\n:  the number of cwr_block_status entries equal to NFS4_OK. Guard,\n   checksum, and other per-chunk failures do not contribute to it.\n   This count does not identify a successfully written prefix. The\n   client uses the per-chunk statuses to determine which positions\n   were accepted and which require error handling. A nonempty batch\n   whose chunks all fail has cwr_count = 0 and full result arrays."
+    ],
+    [
+      "cwr_block_activated:\n:  per-chunk activation flag.  TRUE indicates that the\n   chunk is COMMITTED on return from CHUNK_WRITE -- the\n   activation shortcut described under \"Stability and\n   Activation\" below.  FALSE indicates that the chunk is\n   in the PENDING state and requires a subsequent\n   CHUNK_FINALIZE and CHUNK_COMMIT to become COMMITTED.",
+      "cwr_block_activated:\n:  per-chunk activation flag. For an accepted chunk, TRUE indicates\n   that the activation shortcut left it COMMITTED; FALSE indicates\n   PENDING, requiring CHUNK_FINALIZE and CHUNK_COMMIT. For a rejected\n   chunk, this flag MUST be FALSE and does not establish PENDING\n   state or authorize finalization. The corresponding block status\n   determines whether the write was accepted."
+    ],
+    [
+      "because of a single chunk guard failure.  Per-block reporting\ngives the client the information it needs to construct a\ntargeted CHUNK_ROLLBACK or CHUNK_WRITE retry that covers only\nthe blocks that failed.",
+      "because of a single chunk guard failure. Per-block reporting\nidentifies accepted and rejected positions. The client follows the\napplicable recovery rules for those statuses, including the\ntransaction-wide guard-loss recovery in {{sec-chunk_guard4}};\ncwr_count alone does not identify the recovery range."
+    ],
+    [
+      "NFS4_OK:\n:  the chunks have been written and are in the PENDING\n   state.",
+      "NFS4_OK:\n:  the entire requested batch was evaluated. The per-chunk statuses\n   report acceptance or failure, and activation flags distinguish\n   accepted PENDING chunks from those already COMMITTED."
+    ],
+    [
+      "error, so NFSv4 compound short-circuit ({{Section 2.10.6.4 of\nRFC8881}}) does not stop the trailing ops.  A client that wants\natomic-or-none semantics across multiple chunks MUST examine the\nper-block status returned by each CHUNK_WRITE before issuing the\ncorresponding CHUNK_FINALIZE.",
+      "error, so NFSv4 compound short-circuit ({{Section 2.10.6.4 of\nRFC8881}}) does not stop the trailing ops. Before issuing\nCHUNK_FINALIZE for a cohort, the client MUST inspect every per-block\nstatus from every CHUNK_WRITE for that cohort across the participating\ndata servers and follow the recovery rules in {{sec-chunk_guard4}}."
+    ],
+    [
+      "For multi-chunk pipelines in multiple-writer mode, the\nrecommended pattern is to stagger the three steps across\ncompounds so each trailing operation acts only on chunks whose\npreceding operation's status the client has already inspected:",
+      "For pipelines in multiple-writer mode, the recommended pattern\nstaggers the three steps across compounds. Each label below (a, b,\nc, and d) names an independent cohort. Before advancing one cohort,\nthe client has inspected the preceding operation's results for every\nmember of that cohort across the participating data servers:"
+    ],
+    [
+      "In each compound, the CHUNK_WRITE acts on the trailing chunk\nthe client wants to enqueue next; the CHUNK_FINALIZE operates\non a chunk whose CHUNK_WRITE the client has already inspected\nin a previous compound; the CHUNK_COMMIT operates on a chunk\nwhose CHUNK_FINALIZE the client has already inspected.  If\nany per-block status in compound N reports a guard loss or\nother failure, the client abandons the affected chunk (via\nCHUNK_ROLLBACK in compound N + 1 or later) without ever issuing\nthe trailing FINALIZE / COMMIT for it.",
+      "In each compound, CHUNK_WRITE starts an independent cohort while\nCHUNK_FINALIZE or CHUNK_COMMIT advances an earlier cohort whose\npreceding results have been inspected. The client MUST NOT advance\npart of a cohort while another CHUNK_WRITE result for that same\ncohort remains outstanding. A guard loss requires the client to\nstop advancing the entire affected cohort and roll back its accepted\nwrites across the data servers under {{sec-chunk_guard4}}. Other\nfailures follow their status-specific recovery rules; a rejected\nwrite is not eligible for subsequent FINALIZE or COMMIT."
+    ],
+    [
+      "This pattern adds two compounds of latency between a chunk's\nwrite and its commit (one for the FINALIZE wait, one for the\nCOMMIT wait), but provides the client with the per-step\ninspection point required for atomic-or-none multi-chunk\nwrites under contention.",
+      "This pattern adds two compounds of latency between a cohort's\nwrite and its commit (one for the FINALIZE wait, one for the\nCOMMIT wait) and provides the required result-inspection points.\nIt does not add multi-chunk atomicity beyond the guarantees in\n{{sec-system-model-consistency}}."
+    ],
+    [
+      "error, so NFSv4 compound short-circuit ({{Section 2.10.6.4 of\nRFC8881}}) does not stop the trailing ops. Before issuing\nCHUNK_FINALIZE for a cohort, the client MUST inspect every per-block",
+      "error, so NFSv4 compound short-circuit ({{Section 2.10.6.4 of\nRFC8881}}) does not stop the trailing ops. In multiple-writer mode,\nbefore issuing CHUNK_FINALIZE for a cohort, the client MUST inspect\nevery per-block"
     ]
   ]
 }
