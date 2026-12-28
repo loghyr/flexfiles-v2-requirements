@@ -296,5 +296,11 @@
       "heading": "Mojette chunk sizing",
       "sha256": "ab56cbe443accd81f63e388edb72e48b12fd6b8ab7952e29560a11115ab029fc"
     }
+  ],
+  "implementation_rewrites": [
+    [
+      "The protocol does not\nattempt to make overlapping application writes from\ndifferent clients atomic; that is the province of file\nlocking ({{Section 12 of RFC8881}}) and of application-level\ncoordination.  What the protocol does guarantee is that\nthe shards comprising a given stripe agree on which\nwrite produced them -- expressed on the wire as agreement\non the chunk_guard4 value of every chunk that carries\nthose shards -- so that readers and repair actors never\nobserve a half-applied stripe.  Readers who need\ncross-write ordering beyond a single stripe MUST use the\nexisting NFSv4 locking primitives.",
+      "The protocol does not make overlapping application writes from\ndifferent clients atomic. File locking ({{Section 12 of RFC8881}})\nand application-level coordination provide that ordering. Readers\nand repair actors identify a write through the cohort pair in\neach returned chunk_owner4 and select compatible shard generations;\na chunk_guard4 is CAS state, not the returned payload's transaction\nidentity. The chunk protocol defines these identities and the\nper-chunk consistency boundary in {{sec-chunk_owner4}} and\n{{sec-system-model-consistency}}. This does not provide atomic\nvisibility across arbitrary application writes."
+    ]
   ]
 }

@@ -317,18 +317,16 @@ happen while the file remains readable.  The deployment
 cases that drive the allowance are catalogued in
 {{sec-use-cases}}.
 
-The protocol does not
-attempt to make overlapping application writes from
-different clients atomic; that is the province of file
-locking ({{Section 12 of RFC8881}}) and of application-level
-coordination.  What the protocol does guarantee is that
-the shards comprising a given stripe agree on which
-write produced them -- expressed on the wire as agreement
-on the chunk_guard4 value of every chunk that carries
-those shards -- so that readers and repair actors never
-observe a half-applied stripe.  Readers who need
-cross-write ordering beyond a single stripe MUST use the
-existing NFSv4 locking primitives.
+The protocol does not make overlapping application writes from
+different clients atomic. File locking ({{Section 12 of RFC8881}})
+and application-level coordination provide that ordering. Readers
+and repair actors identify a write through the cohort pair in
+each returned chunk_owner4 and select compatible shard generations;
+a chunk_guard4 is CAS state, not the returned payload's transaction
+identity. The chunk protocol defines these identities and the
+per-chunk consistency boundary in {{Section 10.3 of I-D.haynes-nfsv4-flexfiles-v2-chunks}} and
+{{Section 6.8 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}. This does not provide atomic
+visibility across arbitrary application writes.
 
 #  Use Cases {#sec-use-cases}
 
