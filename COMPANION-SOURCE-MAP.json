@@ -108,6 +108,10 @@
       [
         "-  Proxy: issues `CHUNK_READ` (or v3 `READ` if the data server is\n   NFSv3) against the real data servers, decodes the shards back to\n   plaintext.\n-  Proxy: returns the plaintext bytes in the NFSv3 READ\n   reply.",
         "-  Proxy: for PASSTHROUGH, issues ordinary NFS READ using the\n   backing data server's selected NFS version. For a chunked\n   encoding, issues CHUNK_READ and decodes the returned payloads.\n-  Proxy: returns the plaintext bytes in the NFSv3 READ\n   reply.\n\nPASSTHROUGH read continuation and mirror selection follow\n{{sec-select-mirror}}. The proxy server applies those rules to its\nbacking reads when forming the client-facing count and EOF result."
+      ],
+      [
+        "PASSTHROUGH read continuation and mirror selection follow\n{{sec-select-mirror}}. The proxy server applies those rules to its\nbacking reads when forming the client-facing count and EOF result.",
+        "PASSTHROUGH read continuation and mirror selection follow\n{{sec-select-mirror}}. The proxy server applies those rules to its\nbacking reads when forming the client-facing count and EOF result.\n\nREPLICATED backing reads follow the replica-disagreement rules in\n{{sec-ffv2-replicated-binding}}. When those rules prevent selecting\ncontent, the proxy server MUST fail the client-facing read after\nbounded recovery rather than return an arbitrary replica's bytes."
       ]
     ]
   },
