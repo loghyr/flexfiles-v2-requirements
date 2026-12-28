@@ -7,6 +7,10 @@
     [
       "The client handles proxy-server-side errors (NFS4ERR_DELAY, connection\nloss, NFS4ERR_BAD_STATEID) exactly as it would any other data server",
       "Missing trusted registration follows the bounded recovery rules in\n{{sec-tight-coupling-trust-gap}}, including NFS4ERR_TRUST_REQUIRED;\nit does not select the generic storage-error fallback below.\n\nThe client handles proxy-server-side errors (NFS4ERR_DELAY, connection\nloss, NFS4ERR_BAD_STATEID) exactly as it would any other data server"
+    ],
+    [
+      "-  Proxy: issues `CHUNK_READ` (or v3 `READ` if the data server is\n   NFSv3) against the real data servers, decodes the shards back to\n   plaintext.\n-  Proxy: returns the plaintext bytes in the NFSv3 READ\n   reply.",
+      "-  Proxy: for PASSTHROUGH, issues ordinary NFS READ using the\n   backing data server's selected NFS version. For a chunked\n   encoding, issues CHUNK_READ and decodes the returned payloads.\n-  Proxy: returns the plaintext bytes in the NFSv3 READ\n   reply.\n\nPASSTHROUGH read continuation and mirror selection follow\n{{sec-select-mirror}}. The proxy server applies those rules to its\nbacking reads when forming the client-facing count and EOF result."
     ]
   ],
   "delta-writes": [
