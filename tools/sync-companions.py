@@ -57,6 +57,14 @@ def main():
             raise ValueError('Proxy security insertion marker is not unique')
         proxy['text'] = proxy['text'].replace(marker,
             '# Mixed-Encoding Layout Binding {#sec-mixed-encoding-binding}\n\n' + moved + '\n\n' + marker)
+    implementation = json.loads(Path(__file__).with_name(
+        'companion-implementation-clarifications.json').read_text())
+    for doc in docs.values():
+        for old, new in implementation.get(doc['kind'], []):
+            if doc['text'].count(old) != 1:
+                raise ValueError(('missing or ambiguous companion clarification',
+                                  doc['kind'], old))
+            doc['text'] = doc['text'].replace(old, new)
     owners = {}
     for tag, doc in docs.items():
         counts = [0] * 6
@@ -141,7 +149,8 @@ def main():
             {'targets': sorted(unique.values(), key=lambda entry: (entry['document'], entry['anchor']))}, indent=2) + '\n')
         changes[doc['kind']] = {'source_commit': BASELINES[doc['kind']],
             'source_sha256': doc['source_sha256'],
-            'citation_updates': replacements}
+            'citation_updates': replacements,
+            'implementation_rewrites': implementation.get(doc['kind'], [])}
     (req / 'COMPANION-SOURCE-MAP.json').write_text(json.dumps(changes, indent=2) + '\n')
     print('Updated Proxy and Delta bindings and stable section citations')
 

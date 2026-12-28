@@ -95,6 +95,16 @@
         "{{Section 8.4 of I-D.haynes-nfsv4-trusted-stateids}}",
         "{{Section 8.4 of I-D.haynes-nfsv4-trusted-stateids}}"
       ]
+    ],
+    "implementation_rewrites": [
+      [
+        "The proxy server enforces chunk_guard4 CAS on the destination mirror\nset on behalf of clients.  The proxy server MAY use the same guard\nvalues client writes carry through it, or generate fresh\nguard values on the destination side, provided uniqueness on\nthe destination is preserved.",
+        "The proxy server enforces chunk_guard4 CAS independently on each\nleg under {{sec-chunk_guard4}}. When a backing CHUNK_WRITE sets\ncwa_guard.cwg_check to TRUE, it uses the expected prior guard\nobserved for the destination chunk in that data file's CAS\nnamespace. For that check, the proxy server MUST NOT substitute\na source-side guard or invent a destination prior guard. The\nsingle-writer path can omit the CAS check under the base rules.\nThe destination data server assigns the accepted generation's\nguard under the chunk protocol.\n\nThe proxy server computes each backing request's checksum over\nthat request's actual guard, owner, payload identifier, length,\nand payload under {{sec-checksum4}}. A checksum from the incoming\nrequest cannot be reused for a different translated request."
+      ],
+      [
+        "The client handles proxy-server-side errors (NFS4ERR_DELAY, connection\nloss, NFS4ERR_BAD_STATEID) exactly as it would any other data server",
+        "Missing trusted registration follows the bounded recovery rules in\n{{sec-tight-coupling-trust-gap}}, including NFS4ERR_TRUST_REQUIRED;\nit does not select the generic storage-error fallback below.\n\nThe client handles proxy-server-side errors (NFS4ERR_DELAY, connection\nloss, NFS4ERR_BAD_STATEID) exactly as it would any other data server"
+      ]
     ]
   },
   "delta-writes": {
@@ -156,6 +166,20 @@
       [
         "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-xor-parity}}",
         "{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-xor-parity}}"
+      ]
+    ],
+    "implementation_rewrites": [
+      [
+        "- The chunk_header portion changes because CHUNK_FINALIZE assigns a\n  new chunk generation identifier to the finalized chunk, updating\n  header fields.",
+        "- The chunk_header portion identifies the delta epoch's resulting\n  generation. EPOCH_OPEN installs cxda_guard as its PENDING guard;\n  CHUNK_FINALIZE preserves that guard rather than assigning another.\n  The stored-generation checksum covers the canonical stored header\n  and payload under {{sec-checksum4}}, with the checksum value bytes\n  treated as zero."
+      ],
+      [
+        "At CHUNK_FINALIZE time the data server MUST include the newly computed\nenvelope checksum in its response, in the same field\n{{I-D.haynes-nfsv4-flexfiles-v2-chunks}} uses for CHUNK_WRITE-driven\nfinalization.  A client that participated in the epoch SHOULD verify\nthis against its own predicted post-delta checksum computed from D_old\nand the delta sequence (using the same affine identity above); a\nclient that performs this verification MUST treat a mismatch as chunk\ncorruption (the same treatment applied to a CHUNK_READ checksum\nmismatch on COMMITTED data).  End-to-end verification is SHOULD rather\nthan MUST because the data server's checksum is itself protected by\nthe base checksum-registry semantics; the client-side check adds a\nsecond, independent detector for lost-or-corrupt-delta cases that the\ndata server side alone cannot detect.",
+        "CHUNK_FINALIZE persists the computed stored-generation checksum\nunder {{sec-CHUNK_FINALIZE}}. Its result carries per-chunk statuses,\nnot a checksum field; this extension adds no field to that result.\n\nA participating client SHOULD verify a visible resulting generation\nthrough CHUNK_READ. The response checksum covers the transmitted\nresponse header and payload under {{sec-checksum4}}, including the\nreturned current cr_guard; it need not equal the stored-generation\nchecksum. A client performing this verification MUST treat a\nchecksum mismatch as chunk corruption. It can separately compare\nthe returned payload with its expected post-delta bytes to detect\nlost or incorrect edits."
+      ],
+      [
+        "- Compute the new envelope checksum per {{sec-checksum}}\n- Assign the new chunk generation identifier\n- Transition the chunk to FINALIZED",
+        "- Compute and persist the stored-generation checksum per\n  {{sec-checksum}} using the epoch's installed guard and resulting\n  generation metadata.\n- Preserve the generation guard installed by EPOCH_OPEN.\n- Transition the chunk to FINALIZED."
       ]
     ]
   }
