@@ -15,6 +15,10 @@
     [
       "PASSTHROUGH read continuation and mirror selection follow\n{{sec-select-mirror}}. The proxy server applies those rules to its\nbacking reads when forming the client-facing count and EOF result.",
       "PASSTHROUGH read continuation and mirror selection follow\n{{sec-select-mirror}}. The proxy server applies those rules to its\nbacking reads when forming the client-facing count and EOF result.\n\nREPLICATED backing reads follow the replica-disagreement rules in\n{{sec-ffv2-replicated-binding}}. When those rules prevent selecting\ncontent, the proxy server MUST fail the client-facing read after\nbounded recovery rather than return an arbitrary replica's bytes."
+    ],
+    [
+      "REPLICATED backing reads follow the replica-disagreement rules in\n{{sec-ffv2-replicated-binding}}. When those rules prevent selecting\ncontent, the proxy server MUST fail the client-facing read after\nbounded recovery rather than return an arbitrary replica's bytes.",
+      "REPLICATED backing reads follow the replica-disagreement rules in\n{{sec-ffv2-replicated-binding}}. When those rules prevent selecting\ncontent, the proxy server MUST fail the client-facing read after\nbounded recovery rather than return an arbitrary replica's bytes.\n\nA proxy-marked layout entry directs data I/O to that endpoint; it\ndoes not establish ordinary I/O forwarding through the metadata\nserver. Chunked metadata-server fallback requires the explicitly\nestablished translation route and recovery conditions in\n{{sec-io-error-retry-chunked}}."
     ]
   ],
   "delta-writes": [
